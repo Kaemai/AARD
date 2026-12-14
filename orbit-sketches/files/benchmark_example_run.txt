@@ -1,0 +1,18 @@
+A MATRIX OF YOUR OWN: orbit_sketch_benchmark_example.txt, read modulo 3
+   n = 15, rank 14, rank of A^n 13: without a multiplier the solver answers one right-hand side in 3
+   in the column space.
+   modulus of the field multiplier: 2 + t^2 + t^15; 300 draws for each family
+     multiplier   answer probability   failing multipliers   prediction for the failing share
+     none              0.333                1 of 1           
+     diagonal          0.725              107 of 300         
+     sparse            0.703              118 of 300         
+     shift             0.720              113 of 300         
+     circulant         0.333              300 of 300         
+     field             0.763               94 of 300         exactly 0.3333 (Proposition 34 (i))
+     dense             0.774               88 of 300         exactly 0.3333 (Proposition 34 (iii))
+   check: field: the failures are consistent with the bound of Theorem 23 -- ok
+   check: field: consistent with the exact value for rank 1 or n - 1 -- ok
+   check: dense: consistent with failure probability exactly kappa -- ok
+
+3 checks
+RESULT: every check of the benchmark passed

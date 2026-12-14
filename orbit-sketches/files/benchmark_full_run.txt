@@ -1,0 +1,256 @@
+1. EVERY PAIR OF SUBSPACES, EXACTLY  (Theorem 23, Proposition 34)
+   K = F_p[t]/(g).  A multiplier h FAILS on (C, N), of dimensions a and n - a, when hC meets N.  The
+   number of failing h is the number of distinct quotients nu/c; every pair is taken, up to scaling.
+     p   n   a   b     pairs   largest share   Theorem 23   mean = kappa   smallest share
+     2   4   1   3         7      0.4667        0.4667       0.4667         0.4667
+     2   4   2   2        49      0.6000        0.6000       0.5429         0.2000
+     2   5   1   4        15      0.4839        0.4839       0.4839         0.4839
+     2   5   2   3       525      0.6129        0.6774       0.5871         0.4839
+     2   6   1   5        31      0.4921        0.4921       0.4921         0.4921
+     2   6   2   4      4805      0.6190        0.7143       0.6068         0.2381
+     2   6   3   3     24025      0.7778        0.7778       0.6330         0.1111
+     2   7   1   6        63      0.4961        0.4961       0.4961         0.4961
+     2   7   2   5     41013      0.6220        0.7323       0.6160         0.4961
+     2   7   3   4    908145      0.7165        0.8268       0.6532         0.4961
+     3   3   1   2         4      0.3077        0.3077       0.3077         0.3077
+     3   4   1   3        13      0.3250        0.3250       0.3250         0.3250
+     3   4   2   2       169      0.4000        0.4000       0.3769         0.1000
+     3   5   1   4        40      0.3306        0.3306       0.3306         0.3306
+     3   5   2   3      5200      0.4050        0.4298       0.3975         0.3306
+     5   3   1   2         6      0.1935        0.1935       0.1935         0.1935
+     5   4   1   3        31      0.1987        0.1987       0.1987         0.1987
+     5   4   2   2       961      0.2308        0.2308       0.2246         0.0385
+     7   3   1   2         8      0.1404        0.1404       0.1404         0.1404
+     2   8   1   7       127      0.4980        0.4980       0.4980         0.4980
+     2   8   2   6    338709      0.6235        0.7412       0.6206         0.2471
+   check: no pair has more failing multipliers than (p^a - 1)(p^b - 1)/(p - 1)  [1323946 pairs] -- ok
+   check: no pair has fewer than p^b - 1, and for n = 2a some pair has exactly p^a - 1 (Proposition 34 (i), (ii)) -- ok
+   check: a = 1: the two ends agree, and every pair has exactly p^b - 1 (Proposition 34 (i)) -- ok
+   check: the mean over the pairs is kappa(p, n, a), as fractions (Proposition 34 (iv)) -- ok
+   check: n = 2a: the largest share over the pairs is the bound itself (Proposition 34 (ii)) -- ok
+   check: observed: for a >= 2 and n not 2a the largest share is below the bound, in these cases -- ok
+   check: C = subfield, N = {x + t x^p}: exactly (p^a - 1)^2/(p - 1) multipliers fail, each on a line -- ok
+   One matrix with these two spaces as column space and null space, and every multiplier h: the share
+   that fails, by ranks; the multipliers by the rank that (A M_h)^n has lost; the answer probability.
+     p   n   failing share   lost 0, 1, 2, ...                         answer probability   1 - p/(p^2-1)
+     2   4      0.6000       6 6 3                                         0.6500            0.3333
+     2   6      0.7778       14 28 21 0                                    0.5278            0.3333
+     2   8      0.8824       30 120 62 27 16                               0.4309            0.3333
+     2  10      0.9394       62 496 246 133 58 28                          0.3838            0.3333
+     2  12      0.9692       126 2016 1000 502 258 121 72                  0.3584            0.3333
+     2  14      0.9845       254 8128 4024 2062 1082 464 247 122           0.3460            0.3333
+     3   4      0.4000       24 12 4                                       0.7111            0.6250
+     3   6      0.4643       195 117 42 10                                 0.6567            0.6250
+     3   8      0.4878       1680 1080 366 104 50                          0.6357            0.6250
+     3  10      0.4959       14883 9801 3324 1032 369 115                  0.6287            0.6250
+     5   4      0.2308       120 30 6                                      0.8092            0.7917
+     5   6      0.2460       2945 775 149 37                               0.7953            0.7917
+   check: the failing share of that matrix, counted by ranks, is the bound of Theorem 23 again -- ok
+   check: observed: its answer probability falls as n grows and stays above 1 - p/(p^2 - 1), in these cases -- ok
+
+2. WHEN THE SOLVER ANSWERS  (Proposition 33)
+   Every nonzero multiplier h and every right-hand side b in the column space, for small matrices:
+   step 2 of Algorithm S is run on B = A M_h, and the outcome is compared with membership of b in the
+   column space of B^n.
+   29284 runs, 22896 answered; then 912 runs with uniform matrices P as multipliers, 65 of them singular
+   check: the solver answers exactly when b lies in the column space of (A M_h)^n -- ok
+   check: every answer y satisfies A M_h y = b -- ok
+   check: so the share of right-hand sides answered is p^(rank((A M_h)^n) - rank(A)), for every h -- ok
+   check: any matrix P as multiplier: an answer exactly when b is in the column space of (A P)^n; then A P y = b -- ok
+
+3. MULTIPLIERS THAT FAIL ON SOME MATRIX, WHATEVER IS DRAWN  (Proposition 35)
+     p   modulus                 units   failing on the witness   failing for an irreducible modulus
+     2   t^5                       16           16                          15 of 31
+     3   t^4                       54           54                          26 of 80
+     2   t^6 - 1                   24           24                          31 of 63
+     3   t^4 - 1                   32           32                          26 of 80
+     5   t^3 - 1                   96           96                          24 of 124
+     2   (t^2+t+1)(t^4+t^3+1)      45           45                          31 of 63
+     3   (t^2+1)(t^2+t+2)          64           64                          26 of 80
+   check: each modulus is the product of the two factors named, and is reducible -- ok
+   check: reducible modulus: a matrix on which EVERY unit multiplier leaves a nilpotent block -- ok
+   check: irreducible modulus: M_h is invertible for every nonzero h, so these matrices form a field -- ok
+   check: the same matrices with an irreducible modulus: within the bound of Theorem 23 -- ok
+   check: Jordan block times any invertible diagonal matrix: nilpotent (every diagonal, three cases) -- ok
+   check: Jordan block times any unit triangular Toeplitz matrix: nilpotent (every unit modulo t^n) -- ok
+
+4. SEVEN FAMILIES OF MULTIPLIERS ON TEN MATRICES
+   n = 16, 1000 draws for each entry.  Each entry: the ANSWER PROBABILITY, the chance that one multiplier
+   leads to an answer for a random right-hand side in the column space; then the percentage of the
+   multipliers that FAIL (nilpotent block of size above 1, or lost rank), without the percent sign.
+   Random elements for one multiplier: none 0; diagonal, shift, circulant, field n; sparse 2n; dense n^2.
+   Operations for one product by it: diagonal n; sparse 3n; shift, circulant, field one multiplication of
+   polynomials of degree below n; dense n^2.
+   The test of a sampled prediction: with 1000 draws, a share that exceeds a predicted 0.5 by 0.076 or more
+   is refused; finer statements are left to the exact parts 1 to 3.
+   check: the binomial test itself: exact tails in a small case; clear violations refused, agreement accepted -- ok
+   check: failures and answer probability in four cases worked by hand, two with a multiplier that loses rank -- ok
+   F_2, modulus of the field multiplier: 1 + t^1 + t^3 + t^5 + t^16
+     matrix                 rank  none      diagonal  sparse    shift     circulant field     dense     field F_4
+     random, rank n/2         8   1.000   0 1.000   0 0.514  69 0.501  71 0.498  72 0.501  72 0.497  72 0.748  31
+     random, rank n-1        15   0.500 100 0.500 100 0.498  71 0.670  48 0.673  49 0.676  49 0.666  49 0.812  24
+     no nilpotent block       8   1.000   0 1.000   0 0.677  44 1.000   0 0.607  46 0.636  50 0.486  74 0.807  24
+     Jordan block            15   0.000 100 0.000 100 0.436  79 0.000 100 0.656  51 0.674  48 0.674  50 0.787  27
+     two Jordan blocks       14   0.000 100 0.000 100 0.395  82 0.000 100 0.547  52 0.639  50 0.577  62 0.748  32
+     triangular, sparse      11   0.000 100 0.000 100 0.282  91 0.000 100 0.527  67 0.511  70 0.509  70 0.742  32
+     square zero              8   0.004 100 0.004 100 0.062 100 0.004 100 0.551  52 0.652  49 0.485  73 0.791  26
+     witness for circulants  15   0.250 100 0.250 100 0.474  74 0.638  54 0.333 100 0.671  49 0.679  49 0.796  26
+     scattered pair           8   1.000   0 1.000   0 0.497  73 0.518  68 0.512  70 0.335 100 0.513  70 0.756  30
+     Laplacian of a path     15   0.000 100 0.000 100 0.229 100 0.665  50 0.002 100 0.631  49 0.672  50 0.794  26
+     smallest in the column       0.000     0.000     0.062     0.000     0.002     0.335     0.485     0.742    
+     Theorem 23 for the field multiplier: at most 0.9922 (rank n/2), exactly 0.5000 (rank n-1);
+     a uniform invertible matrix: exactly kappa = 0.7089 (rank n/2), 0.5000 (rank n-1)
+     field F_4: the matrix over F_2 is read over F_4 and multiplied in the field with 4^n elements;
+     Theorem 23 with q = 4: at most 0.3333 (rank n/2), 0.2500 (rank n-1); a product by A costs two.
+     Multipliers tried for one answer when each right-hand side is tried once (the inverse of the
+     entry), times the cost of a product by A: field 1.5 to 3.0 over these matrices (nothing is
+     proved over F_2); field F_4 2.5 to 2.7 (Theorem 26: below 3).
+   F_3, modulus of the field multiplier: 2 + t^4 + t^16
+     matrix                 rank  none      diagonal  sparse    shift     circulant field     dense    
+     random, rank n/2         8   1.000   0 0.646  47 0.665  44 0.653  45 0.694  40 0.653  46 0.691  41
+     random, rank n-1        15   1.000   0 0.748  34 0.667  44 0.741  34 0.747  34 0.742  34 0.750  33
+     no nilpotent block       8   1.000   0 1.000   0 0.780  29 1.000   0 0.737  34 0.728  35 0.675  43
+     Jordan block            15   0.000 100 0.000 100 0.551  57 0.000 100 0.757  32 0.755  33 0.732  36
+     two Jordan blocks       14   0.000 100 0.000 100 0.486  65 0.000 100 0.546  57 0.759  32 0.674  43
+     triangular, sparse       9   0.000 100 0.000 100 0.248  88 0.000 100 0.680  42 0.664  44 0.650  46
+     square zero              8   0.000 100 0.000 100 0.020 100 0.000 100 0.746  33 0.737  34 0.680  42
+     witness for circulants  15   0.333 100 0.619  51 0.627  49 0.757  33 0.250 100 0.749  34 0.749  34
+     scattered pair           8   1.000   0 1.000   0 0.634  48 0.511  63 0.664  45 0.622  50 0.670  44
+     Laplacian of a path     15   1.000   0 0.785  29 0.655  45 0.752  32 1.000   0 0.761  32 0.771  31
+     smallest in the column       0.000     0.000     0.020     0.000     0.250     0.622     0.650    
+     Theorem 23 for the field multiplier: at most 0.4998 (rank n/2), exactly 0.3333 (rank n-1);
+     a uniform invertible matrix: exactly kappa = 0.4398 (rank n/2), 0.3333 (rank n-1)
+   F_5, modulus of the field multiplier: 3 + t^16
+     matrix                 rank  none      diagonal  sparse    shift     circulant field     dense    
+     random, rank n/2         8   0.200 100 0.785  26 0.791  25 0.802  24 0.796  24 0.807  23 0.798  24
+     random, rank n-1        15   1.000   0 0.838  20 0.791  25 0.827  21 0.848  18 0.808  23 0.820  22
+     no nilpotent block       8   1.000   0 1.000   0 0.869  16 1.000   0 0.815  22 0.822  21 0.819  22
+     Jordan block            15   0.000 100 0.000 100 0.653  41 0.000 100 0.840  19 0.834  20 0.826  21
+     two Jordan blocks       14   0.000 100 0.000 100 0.509  57 0.000 100 0.693  36 0.962   4 0.823  21
+     triangular, sparse      11   0.000 100 0.000 100 0.296  78 0.000 100 0.799  24 0.811  23 0.796  24
+     square zero              8   0.000 100 0.000 100 0.008 100 0.000 100 0.829  20 0.836  19 0.797  24
+     witness for circulants  15   0.200 100 0.793  25 0.776  27 0.843  19 0.162 100 0.848  18 0.838  20
+     scattered pair           8   1.000   0 1.000   0 0.751  30 0.627  44 0.805  23 0.802  24 0.804  24
+     Laplacian of a path     15   1.000   0 0.831  20 0.787  25 0.828  21 1.000   0 0.835  20 0.844  19
+     smallest in the column       0.000     0.000     0.008     0.000     0.162     0.802     0.796    
+     Theorem 23 for the field multiplier: at most 0.2500 (rank n/2), exactly 0.2000 (rank n-1);
+     a uniform invertible matrix: exactly kappa = 0.2397 (rank n/2), 0.2000 (rank n-1)
+   check: field: each modulus passes Rabin's test, and M_h v is the product h v modulo it -- ok
+   check: field: the failures are consistent with the bound of Theorem 23 on every matrix -- ok
+   check: field: consistent with the exact values for rank n-1 and for the scattered pair -- ok
+   check: dense: consistent with failure probability exactly kappa on every matrix -- ok
+   check: none, diagonal, shift on the four nilpotent matrices: nilpotent, answer probability p^-rank -- ok
+   check: circulant on its witness: every invertible circulant fails (Proposition 35 (i)) -- ok
+   check: circulant on the Laplacian of a path: every one fails when p divides n, and none otherwise -- ok
+   check: none on the two matrices without a nilpotent block: answer probability 1 -- ok
+   check: through F_4, every multiplier, n = 3 and 4: the lifted matrix is A on F_2^n and linear over F_4; within Theorem 23 for q = 4 -- ok
+   check: through F_4, n = 16: the same two properties; the failures are consistent with Theorem 23 for q = 4 -- ok
+
+5. ALGORITHM S END TO END, WITH EVERY PRODUCT BY A COUNTED
+   F_5, n = 128, sparse black boxes; field multiplier modulo t^128 - 2 (irreducible by Rabin's test).
+   A solve stops after 6 multipliers.  Products by A are counted over all multipliers, the discarded ones too.
+     multiplier  matrix                   answered   multipliers   rounds   products by A, mean per solve
+     none        Jordan block             0 of 8       6.0          6.0        1530
+     none        triangular, sparse       0 of 8       6.0          6.0        1530
+     none        sparse, five zero rows   0 of 8       6.0          7.0        1891
+     diagonal    Jordan block             0 of 8       6.0          6.0        1530
+     diagonal    triangular, sparse       0 of 8       6.0          6.0        1530
+     diagonal    sparse, five zero rows   0 of 8       6.0          7.0        1846
+     shift       Jordan block             0 of 8       6.0          6.0        1530
+     shift       triangular, sparse       0 of 8       6.0          6.0        1530
+     shift       sparse, five zero rows   8 of 8       1.2          1.4         488
+     circulant   Jordan block             8 of 8       1.4          1.6         540
+     circulant   triangular, sparse       8 of 8       1.0          1.0         354
+     circulant   sparse, five zero rows   8 of 8       1.2          1.5         505
+     field       Jordan block             8 of 8       1.0          1.1         413
+     field       triangular, sparse       8 of 8       1.8          2.0         621
+     field       sparse, five zero rows   8 of 8       1.4          1.5         505
+     dense       Jordan block             2 of 2       1.0          1.0         382
+     dense       triangular, sparse       2 of 2       1.0          1.0         354
+     dense       sparse, five zero rows   2 of 2       1.0          1.0         378
+   field: 1.12 rounds per multiplier (Theorem 26: at most 2.27 on average); 513 products per solve
+   (Theorem 26: at most 1164 on average); 1.38 multipliers per solve.
+   check: the product by one multiplication of long integers is the product modulo t^n, t^n - 1, t^n - 2 -- ok
+   check: every answer returned, by any family, satisfies A x = b -- ok
+   check: no round used more than 3n - 1 products by A -- ok
+   check: field: every solve was answered within 6 multipliers -- ok
+   check: none, diagonal, shift: no answer on the two nilpotent matrices (Proposition 35 (ii)) -- ok
+   check: the constant phi(q), the product of the 1 - q^-j, in those bounds: equal to Euler's pentagonal series -- ok
+   check: field: the mean rounds and the mean products are within the bounds of Theorem 26 (a) -- ok
+
+6. THE SAMPLER, THE RANK, AND A CERTIFICATE FOR AN INCONSISTENT SYSTEM  (Theorem 26, Proposition 36)
+   F_3, n = 24, nullity 3: 1080 samples v - S(Av); the 27 null vectors were drawn between 30 and 49 times
+   the rank from 4 samples: right in 229 of 270 groups (Theorem 26 (c): probability 0.8454), never too small
+   inconsistent right-hand side: 102 of 300 left null vectors w had w b = 0 (Proposition 36: probability 1/3)
+   check: every sample lies in the null space (of A, and of its transpose) -- ok
+   check: the counts of the null vectors are consistent with the uniform distribution (Theorem 26 (b)) -- ok
+   check: the rank estimate is never too small and is right with the probability of Theorem 26 (c) -- ok
+   check: a uniform left null vector misses an inconsistent right-hand side with probability 1/p -- ok
+   40 systems, every second one inconsistent: all decided, after 1.48 attempts on average
+   check: each system is settled by a solution or by a certificate, both verified, and never by the wrong one -- ok
+
+7. A PUBLISHED PRECONDITIONER: MULDERS (2000)
+   Mulders preconditions a singular system for Wiedemann's method with a product P = Q Q^ of two sparse
+   random matrices with entries 0 and 1, over a field of any size.  P is 'good' for A when the column
+   space of P A and the null space of A span the space; then A P and P A have no nilpotent block of size
+   above 1 (his Lemmas 2.2 to 2.5).  Here his P is one more family of multipliers, with lambda = 3.
+   Small cases: 800 draws of his P on matrices of every rank over F_2 and F_3, 326 of them good.
+   check: his Lemma 2.4: P is good for A exactly when the row space of A P and the left null space span -- ok
+   check: his Lemmas 2.3 and 2.5: for a good P neither A P nor P A fails, and the rank is kept -- ok
+   check: for every multiplier tried: good in his sense = does not fail (Section 16) = rank(A P A) is rank(A) -- ok
+   The ten matrices of part 4, n = 16, 1000 draws.  An entry is the answer probability, then the share
+   of multipliers that fail, in per cent.  For his P, to fail is to be not good.
+   F_2
+     matrix                 rank   field        dense        field F_4     Mulders
+     random, rank n/2         8    0.489  72    0.505  71    0.745  32     0.506  71
+     random, rank n-1        15    0.680  48    0.672  50    0.800  25     0.389  83
+     no nilpotent block       8    0.635  50    0.502  71    0.801  24     0.481  73
+     Jordan block            15    0.662  49    0.668  50    0.797  26     0.385  83
+     two Jordan blocks       14    0.638  49    0.582  61    0.745  32     0.422  80
+     triangular, sparse      10    0.485  72    0.510  72    0.760  30     0.505  70
+     square zero              8    0.640  50    0.499  71    0.815  23     0.502  72
+     witness for circulants  15    0.649  52    0.675  50    0.797  25     0.389  83
+     scattered pair           8    0.336  99    0.502  71    0.747  31     0.523  69
+     Laplacian of a path     15    0.618  51    0.670  49    0.802  25     0.381  84
+     smallest and largest answer probability: field 0.336 to 0.680; dense 0.499 to 0.675; field F_4 0.745 to 0.815; Mulders 0.381 to 0.523
+     Q and Q^ have 256 nonzero entries together on average, of 512: at this size they are not sparse.
+   F_3
+     matrix                 rank   field        dense         Mulders
+     random, rank n/2         8    0.670  44    0.667  44     0.652  45
+     random, rank n-1        15    0.751  34    0.754  32     0.588  53
+     no nilpotent block       8    0.753  32    0.663  44     0.687  41
+     Jordan block            15    0.771  30    0.754  33     0.607  52
+     two Jordan blocks       14    0.742  33    0.699  40     0.639  47
+     triangular, sparse       7    0.669  44    0.676  43     0.668  44
+     square zero              8    0.743  33    0.683  42     0.653  46
+     witness for circulants  15    0.755  33    0.743  34     0.593  53
+     scattered pair           8    0.637  48    0.663  44     0.681  42
+     Laplacian of a path     15    0.751  33    0.776  30     0.587  54
+     smallest and largest answer probability: field 0.637 to 0.771; dense 0.663 to 0.776; Mulders 0.587 to 0.687
+     Q and Q^ have 256 nonzero entries together on average, of 512: at this size they are not sparse.
+   F_5
+     matrix                 rank   field        dense         Mulders
+     random, rank n/2         8    0.813  22    0.794  25     0.809  23
+     random, rank n-1        15    0.846  18    0.849  18     0.768  28
+     no nilpotent block       8    0.833  20    0.800  24     0.802  24
+     Jordan block            15    0.834  20    0.843  19     0.745  30
+     two Jordan blocks       14    0.964   4    0.835  20     0.792  25
+     triangular, sparse       8    0.793  25    0.810  23     0.798  24
+     square zero              8    0.830  20    0.803  24     0.787  26
+     witness for circulants  15    0.828  21    0.825  21     0.759  29
+     scattered pair           8    0.801  24    0.772  27     0.787  26
+     Laplacian of a path     15    0.836  20    0.830  20     0.772  27
+     smallest and largest answer probability: field 0.793 to 0.964; dense 0.772 to 0.849; Mulders 0.745 to 0.809
+     Q and Q^ have 256 nonzero entries together on average, of 512: at this size they are not sparse.
+   check: the share of good P is consistent with his proved bound, at least 1/32, on every matrix -- ok
+   Over F_2, the matrix with the pair of Proposition 34 (ii), 100 draws: answer probability, failing share.
+       n   field         Mulders
+      12   0.368  98     0.553  65
+      16   0.304  99     0.507  68
+      20   0.332 100     0.485  72
+      24   0.313 100     0.486  72
+   The field multiplier was behind his P in 4 of these 4 sizes (an observation; nothing is proved for the
+   field multiplier over F_2 without the extension to F_4, and his P has a proof over every field).
+
+47 checks
+RESULT: every check of the benchmark passed

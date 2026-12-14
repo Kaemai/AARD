@@ -1,0 +1,106 @@
+[← All findings](../README.md)
+
+# Preservation, loss and recovery under parameterized transformations
+
+This folder holds one mathematical investigation, the checks that were run on it, and the earlier
+statements it started from. Those statements are the results of the paper in
+[`../orbit-sketches/`](../orbit-sketches/).
+
+**The question.** Can the preservation, loss and recovery of algebraic information under parameterized
+transformations be characterized through a common mathematical mechanism?
+
+**The setting.** A linear family of maps over a finite field or over Z/N, with a parameter that is drawn at
+random or chosen. The leading example is the Krylov sketch of a matrix Z: its rows are s, sZ, …, sZ^(k−1), and
+its parameter is the seed s. A subspace is *preserved* by a parameter when the map is injective on it.
+
+**The answer of the report.** No single mechanism produces all the results. One accounting rule is shared by
+every result: preservation says that a relative kernel is zero, loss is the dimension of that kernel, and
+recovery is exact when it is zero. Four mechanisms then supply what the others cannot: counting with a uniform
+parameter, the algebra of the family, generic position, and symmetry. Unification stops at three boundaries:
+parameter sets that are not linear (the windows of one sequence), small fields, and simultaneous events. The
+division into mechanisms is a classification made in the report, not a theorem.
+
+The work was produced using Claude to execute and run the generator architecture built by Kareem Ibrahem
+(AARD, Arithmetic Abstraction and Relational Discovery).
+
+![Mechanism map](docs/figures/mechanism-map.png)
+
+## What is here
+
+| Path | Contents |
+| --- | --- |
+| [`docs/report.md`](docs/report.md) | The report: 68 numbered results R1 to R68, each a theorem, a counterexample or a labelled observation, with the tests, the formal verification, the status of every claim, related work, open questions and sources |
+| [`docs/proofs.md`](docs/proofs.md) | The written proofs |
+| [`docs/theorem-index.md`](docs/theorem-index.md) | The 37 earlier AARD statements one by one: the theorem of the report that contains each, its proof, its Lean reference |
+| [`docs/general-theorems.md`](docs/general-theorems.md) | The named general theorems behind the results, with their place in Mathlib |
+| [`docs/referee-review.md`](docs/referee-review.md) | A literature review and a referee's reading of the report: sixteen weak points and what was done about each |
+| [`docs/pdf/`](docs/pdf/) | The same five documents typeset, with formulas rendered |
+| [`aard/`](aard/) | The earlier AARD findings as statements: results A1 to A37 of version 9 of the paper *Random Krylov matrices of a nonderogatory matrix: independent minors and rank preservation*, the literature it cites, and the one hypothesis it assumes |
+| [`lean/`](lean/) | A Lean 4 project: 127 theorems in 14 files, proved from Mathlib |
+| `tests/` | 48 Python scripts, E1 to E47, with their helper modules and the full log of one run. **Not in this commit yet**; they are added in the next one |
+
+## Standing of the results
+
+Read this before relying on a result.
+
+1. **No independent review.** Claude wrote the proofs. No mathematician has reviewed them independently, and
+   nothing here has been peer reviewed.
+2. **"Derived here" is not a claim of novelty.** The report labels a result "derived here" when it is proved in
+   the report and absent from the earlier AARD statements. A literature search of 11 December 2026 found
+   published work that contains or anticipates fifteen of the results. The search was not exhaustive. The
+   report's Related work section sets each of those results against the work found.
+3. **The formal verification is partial.** The Lean project states four results in full (the kill law R1, the
+   kernel law R2, the counterexample R25 and the equivalence in R21) and checks proof steps of thirty-one more.
+   Thirty-three results have no Lean theorem. The report's Formal verification section lists the coverage result by
+   result.
+4. **A test is not a proof.** The scripts enumerate every parameter value over the small sizes named in the
+   report's Tests section and compare exact fractions; some tests sample, and the report says which.
+5. **One result is conditional.** A32(a) and (b), derived in R35, assume Hypothesis S. It is an assumption: it
+   implies that the Skolem problem for integer sequences is decidable, which is open.
+6. **Not every earlier statement is recovered.** 35 of the 37 AARD statements follow from the theorems of the
+   report as special cases, at least in part. A28 is not derived. For A37 two variants are proved, and the
+   lemma itself awaits a comparison with the paper.
+7. **The referee review leaves work open.** Of its sixteen weak points, four are closed and twelve leave
+   something that an edit cannot supply. Its last section says which.
+
+## Which list each part uses
+
+The earlier statements come as three lists that do not have the same standing ([`aard/`](aard/)). The rule set
+with them is that anything derived from them says which list it used, and that a result that uses anything from
+list C is conditional and is marked so.
+
+- **List A**, the statements proved in the paper. The report assumes none of them. It proves its results from
+  two classical principles, written P1 and P2, and from named general theorems, and then reads the statements
+  of list A as special cases. AARD numbers in the report are cross-references.
+- **List B**, the literature cited by the paper. The report has its own Sources section, which says for each
+  source how it was read.
+- **List C**, what is assumed. Only item C0, Hypothesis S, is used, in R35, and the results that depend on it
+  are marked conditional. The other items of list C are not used and are not reproduced here.
+
+## Checking the work
+
+**Lean.** With [elan](https://github.com/leanprover/elan) installed:
+
+```
+cd lean
+lake exe cache get
+lake build
+lake env lean Aard/Axioms.lean
+```
+
+The first command fetches Mathlib's prebuilt files, the second builds the 14 files, and the third prints the
+axioms that 86 of the theorems depend on: none beyond `propext`, `Classical.choice` and `Quot.sound`.
+[`lean/README.md`](lean/README.md) says what was run to check this copy, and
+[`lean/THEOREMS.md`](lean/THEOREMS.md) lists every theorem with the result it supports.
+
+**Tests.** The scripts and the command that runs them all arrive with the `tests/` folder. The report's Tests
+section describes each test and its result.
+
+## Not in this folder
+
+- The paper itself, version 9 of *Random Krylov matrices of a nonderogatory matrix: independent minors and
+  rank preservation*, with its tests and its own Lean files. They are in
+  [`../orbit-sketches/`](../orbit-sketches/); `aard/` here holds its statements only.
+- Items C1 to C41 of list C. They name formal statements from an archive that was supplied to the author. No
+  result here uses them.
+- The works cited. The Sources section of the report gives a reference for each.

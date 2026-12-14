@@ -1,0 +1,76 @@
+$ ./jacobi_trudi_search 2 18 1 5
+  sharper candidate fails: lambda = (6,3,3,2,1), D = 3: singular 704 of 2^10
+field F_2, partitions with lambda_1 + k - 1 <= 18, 1 <= k <= 5, k <= lambda_1
+  shapes: 12539   tuples enumerated: 1375719614
+  corank > Durfee size: 0 shapes   (Proposition 27(i) says 0)
+  mean identity fails: 0 shapes   (Proposition 27(ii) says 0)
+  P > p^-1 + ... + p^-D: 0 shapes   (Proposition 27(iii) says 0)
+  distinct Durfee hook lengths: 2069 shapes, of which P = 1 - prod_{i<=D}(1 - p^-i): 2069   (Proposition 28 says all)
+  conjectured bound, j = min(k, lambda_1): violated by 0 shapes, attained by 373
+     of those that attain it, 373 have distinct Durfee hook lengths and D = j (the shapes of Proposition 28)
+  sharper candidate with j = D: violated by 1 shapes
+RESULT: Propositions 27 and 28 confirmed on every shape
+
+$ ./jacobi_trudi_search 2 18 6 9
+  sharper candidate fails: lambda = (6,6,6,2,2,1), D = 3: singular 1392 of 2^11
+  sharper candidate fails: lambda = (6,5,3,3,3,3), D = 3: singular 1392 of 2^11
+  sharper candidate fails: lambda = (6,3,3,1,1,1), D = 3: singular 1408 of 2^11
+  sharper candidate fails: lambda = (7,6,3,3,3,3), D = 3: singular 2784 of 2^12
+  sharper candidate fails: lambda = (8,6,3,3,3,2), D = 3: singular 5536 of 2^13
+  sharper candidate fails: lambda = (8,4,4,2,1,1), D = 3: singular 5632 of 2^13
+  sharper candidate fails: lambda = (8,4,3,2,2,2), D = 3: singular 5568 of 2^13
+  sharper candidate fails: lambda = (8,4,3,1,1,1), D = 3: singular 5632 of 2^13
+  sharper candidate fails: lambda = (9,7,3,3,3,2), D = 3: singular 11072 of 2^14
+  sharper candidate fails: lambda = (9,6,5,3,1,1), D = 3: singular 11136 of 2^14
+  sharper candidate fails: lambda = (9,6,4,3,2,1), D = 3: singular 11136 of 2^14
+  sharper candidate fails: lambda = (9,6,3,3,2,2), D = 3: singular 11072 of 2^14
+field F_2, partitions with lambda_1 + k - 1 <= 18, 6 <= k <= 9, k <= lambda_1
+  shapes: 127321   tuples enumerated: 22434512896
+  corank > Durfee size: 0 shapes   (Proposition 27(i) says 0)
+  mean identity fails: 0 shapes   (Proposition 27(ii) says 0)
+  P > p^-1 + ... + p^-D: 0 shapes   (Proposition 27(iii) says 0)
+  distinct Durfee hook lengths: 3074 shapes, of which P = 1 - prod_{i<=D}(1 - p^-i): 3074   (Proposition 28 says all)
+  conjectured bound, j = min(k, lambda_1): violated by 0 shapes, attained by 0
+     of those that attain it, 0 have distinct Durfee hook lengths and D = j (the shapes of Proposition 28)
+  sharper candidate with j = D: violated by 177 shapes
+RESULT: Propositions 27 and 28 confirmed on every shape
+
+$ ./jacobi_trudi_search 3 12
+  sharper candidate fails: lambda = (6,3,3,2,1), D = 3: singular 25515 of 3^10
+  sharper candidate fails: lambda = (6,3,3,1,1,1), D = 3: singular 76545 of 3^11
+  sharper candidate fails: lambda = (7,5,4,3,2,2), D = 3: singular 228501 of 3^12
+field F_3, partitions with lambda_1 + k - 1 <= 12, 1 <= k <= 15, k <= lambda_1
+  shapes: 2223   tuples enumerated: 676066755
+  corank > Durfee size: 0 shapes   (Proposition 27(i) says 0)
+  mean identity fails: 0 shapes   (Proposition 27(ii) says 0)
+  P > p^-1 + ... + p^-D: 0 shapes   (Proposition 27(iii) says 0)
+  distinct Durfee hook lengths: 411 shapes, of which P = 1 - prod_{i<=D}(1 - p^-i): 411   (Proposition 28 says all)
+  conjectured bound, j = min(k, lambda_1): violated by 0 shapes, attained by 77
+     of those that attain it, 77 have distinct Durfee hook lengths and D = j (the shapes of Proposition 28)
+  sharper candidate with j = D: violated by 3 shapes
+RESULT: Propositions 27 and 28 confirmed on every shape
+
+$ ./jacobi_trudi_search 5 9
+field F_5, partitions with lambda_1 + k - 1 <= 9, 1 <= k <= 15, k <= lambda_1
+  shapes: 305   tuples enumerated: 346927905
+  corank > Durfee size: 0 shapes   (Proposition 27(i) says 0)
+  mean identity fails: 0 shapes   (Proposition 27(ii) says 0)
+  P > p^-1 + ... + p^-D: 0 shapes   (Proposition 27(iii) says 0)
+  distinct Durfee hook lengths: 116 shapes, of which P = 1 - prod_{i<=D}(1 - p^-i): 116   (Proposition 28 says all)
+  conjectured bound, j = min(k, lambda_1): violated by 0 shapes, attained by 31
+     of those that attain it, 31 have distinct Durfee hook lengths and D = j (the shapes of Proposition 28)
+  sharper candidate with j = D: violated by 0 shapes
+RESULT: Propositions 27 and 28 confirmed on every shape
+
+$ ./jacobi_trudi_search 7 7
+field F_7, partitions with lambda_1 + k - 1 <= 7, 1 <= k <= 15, k <= lambda_1
+  shapes: 78   tuples enumerated: 36666756
+  corank > Durfee size: 0 shapes   (Proposition 27(i) says 0)
+  mean identity fails: 0 shapes   (Proposition 27(ii) says 0)
+  P > p^-1 + ... + p^-D: 0 shapes   (Proposition 27(iii) says 0)
+  distinct Durfee hook lengths: 44 shapes, of which P = 1 - prod_{i<=D}(1 - p^-i): 44   (Proposition 28 says all)
+  conjectured bound, j = min(k, lambda_1): violated by 0 shapes, attained by 17
+     of those that attain it, 17 have distinct Durfee hook lengths and D = j (the shapes of Proposition 28)
+  sharper candidate with j = D: violated by 0 shapes
+RESULT: Propositions 27 and 28 confirmed on every shape
+

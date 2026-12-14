@@ -1,0 +1,9 @@
+# Lean build output and fetched packages
+.lake/
+
+# Python
+__pycache__/
+*.pyc
+
+# macOS
+.DS_Store
