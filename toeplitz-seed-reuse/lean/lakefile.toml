@@ -1,0 +1,25 @@
+name = "toeplitz"
+defaultTargets = ["Toeplitz", "ToeplitzExtra", "ToeplitzPairs", "ToeplitzSolutions", "ToeplitzRandom", "ToeplitzGeneral"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.14.0"
+
+[[lean_lib]]
+name = "Toeplitz"
+
+[[lean_lib]]
+name = "ToeplitzExtra"
+
+[[lean_lib]]
+name = "ToeplitzPairs"
+
+[[lean_lib]]
+name = "ToeplitzSolutions"
+
+[[lean_lib]]
+name = "ToeplitzRandom"
+
+[[lean_lib]]
+name = "ToeplitzGeneral"

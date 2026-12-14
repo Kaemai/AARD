@@ -1,0 +1,10 @@
+name = "orbit_sketch"
+defaultTargets = ["OrbitSketch"]
+
+[[require]]
+name = "TauCeti"
+git = "https://github.com/TauCetiProject/TauCeti.git"
+rev = "2fb1468cbbede9e142a727e007e07dc2044920b8"
+
+[[lean_lib]]
+name = "OrbitSketch"

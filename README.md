@@ -1,102 +1,42 @@
-# Preservation, loss and recovery under parameterized transformations
+# AARD project: findings
 
-This repository holds one mathematical investigation, the checks that were run on it, and the earlier
-statements it started from.
+Three pieces of work on random structured matrices over finite fields, by Kareem Ibrahem (AARD project).
+Each folder gives the statements, the proofs, the scripts that test them and the Lean files that check parts
+of them, and says what a third party needs to verify the work without relying on the author.
 
-**The question.** Can the preservation, loss and recovery of algebraic information under parameterized
-transformations be characterized through a common mathematical mechanism?
+| Folder | Finding | Date | Contents |
+| --- | --- | --- | --- |
+| [`orbit-sketches/`](orbit-sketches/) | **Random Krylov matrices of a nonderogatory matrix: independent minors and rank preservation.** The Krylov matrix with rows s, sZ, …, sZ^(k−1), for a random row s, contains the triangular Toeplitz and the f-circulant matrices used as random multipliers before elimination without pivoting. Every nonderogatory Z can take their place, and no other can | Version 9, 8 December 2026 | Proof (59 pages) and summary, 8 Python scripts and 2 C programs, Lean 4 project (14 files), literature notes |
+| [`toeplitz-seed-reuse/`](toeplitz-seed-reuse/) | **Reusing one Toeplitz seed: an exact rule for joint uniformity.** When one random Toeplitz seed hashes several fixed inputs, the outputs are jointly uniform exactly when the inputs satisfy no polynomial relation of degree below the output length | 2 December 2026 | Proof (14 pages) and summary, 3 Python scripts, Lean 4 project (6 files) |
+| [`preservation-mechanisms/`](preservation-mechanisms/) | **Preservation, loss and recovery under parameterized transformations.** A follow-up investigation that starts from the statements of the first finding and asks whether one mechanism explains them. Its answer: one accounting rule and four mechanisms, with three boundaries | 11 December 2026 | Report with 54 numbered results, written proofs, a referee's review, Lean 4 project (127 theorems) |
 
-**The setting.** A linear family of maps over a finite field or over Z/N, with a parameter that is drawn at
-random or chosen. The leading example is the Krylov sketch of a matrix Z: its rows are s, sZ, …, sZ^(k−1), and
-its parameter is the seed s. A subspace is *preserved* by a parameter when the map is injective on it.
+The first two findings are independent of each other. The third rests on the statements of the first.
 
-**The answer of the report.** No single mechanism produces all the results. One accounting rule is shared by
-every result: preservation says that a relative kernel is zero, loss is the dimension of that kernel, and
-recovery is exact when it is zero. Four mechanisms then supply what the others cannot: counting with a uniform
-parameter, the algebra of the family, generic position, and symmetry. Unification stops at three boundaries:
-parameter sets that are not linear (the windows of one sequence), small fields, and simultaneous events. The
-division into mechanisms is a classification made in the report, not a theorem.
+## Standing
 
-The work was produced using Claude to execute and run the generator architecture built by Kareem Ibrahem
-(AARD, Arithmetic Abstraction and Relational Discovery).
+- **For independent review.** None of this is peer reviewed. The pages of the first two findings were written
+  for reviewers. For the third, Claude wrote the proofs and no mathematician has reviewed them independently.
+- **"Not located" and "derived here" are not claims of novelty.** Each finding says which of its results are
+  known, which extend published theorems, and which were not found in the sources read. The searches were not
+  exhaustive, and earlier versions missed published work that later versions cite.
+- **One assumption.** Corollary 32 (a), (b) of the first finding, and the results of the third that depend on
+  it, assume Hypothesis S, an effective solution of the Skolem problem. It is not proved here, and the Skolem
+  problem is open.
+- **Machine-checked parts.** Each folder says which statements have Lean proofs and which do not, and what the
+  check trusts.
 
-![Mechanism map](docs/figures/mechanism-map.png)
+## Verifying
 
-## What is here
+Each folder's README gives the commands. The scripts are plain Python 3 without packages; `files/SHA256SUMS.txt`
+in the first two folders lists a fingerprint for every file, so a copy received elsewhere can be matched to
+this one. In those two folders `files/` holds the materials as they were published for review, and `lean/` is
+the unpacked copy of the Lean project archive in `files/`.
 
-| Path | Contents |
-| --- | --- |
-| [`docs/report.md`](docs/report.md) | The report: 54 numbered results R1 to R54, each a theorem, a counterexample or a labelled observation, with the tests, the formal verification, the status of every claim, related work, open questions and sources |
-| [`docs/proofs.md`](docs/proofs.md) | The written proofs |
-| [`docs/theorem-index.md`](docs/theorem-index.md) | The 37 earlier AARD statements one by one: the theorem of the report that contains each, its proof, its Lean reference |
-| [`docs/general-theorems.md`](docs/general-theorems.md) | The named general theorems behind the results, with their place in Mathlib |
-| [`docs/referee-review.md`](docs/referee-review.md) | A literature review and a referee's reading of the report: sixteen weak points and what was done about each |
-| [`docs/pdf/`](docs/pdf/) | The same five documents typeset, with formulas rendered |
-| [`aard/`](aard/) | The earlier AARD findings as statements: results A1 to A37 of version 9 of the paper *Random Krylov matrices of a nonderogatory matrix: independent minors and rank preservation*, the literature it cites, and the one hypothesis it assumes |
-| [`lean/`](lean/) | A Lean 4 project: 127 theorems in 14 files, proved from Mathlib |
-| `tests/` | 47 Python scripts, E1 to E46, with their helper modules and the full log of one run. **Not in this commit yet**; they are added in the next one |
+## Declaration on the use of AI tools
 
-## Standing of the results
-
-Read this before relying on a result.
-
-1. **No independent review.** Claude wrote the proofs. No mathematician has reviewed them independently, and
-   nothing here has been peer reviewed.
-2. **"Derived here" is not a claim of novelty.** The report labels a result "derived here" when it is proved in
-   the report and absent from the earlier AARD statements. A literature search of 11 December 2026 found
-   published work that contains or anticipates fifteen of the results. The search was not exhaustive. The
-   report's Related work section sets each of those results against the work found.
-3. **The formal verification is partial.** The Lean project states four results in full (the kill law R1, the
-   kernel law R2, the counterexample R25 and the equivalence in R21) and checks proof steps of thirty more.
-   Twenty results have no Lean theorem. The report's Formal verification section lists the coverage result by
-   result.
-4. **A test is not a proof.** The scripts enumerate every parameter value over the small sizes named in the
-   report's Tests section and compare exact fractions; some tests sample, and the report says which.
-5. **One result is conditional.** A32(a) and (b), derived in R35, assume Hypothesis S. It is an assumption: it
-   implies that the Skolem problem for integer sequences is decidable, which is open.
-6. **Not every earlier statement is recovered.** 35 of the 37 AARD statements follow from the theorems of the
-   report as special cases, at least in part. A28 is not derived. For A37 two variants are proved, and the
-   lemma itself awaits a comparison with the paper.
-7. **The referee review leaves work open.** Of its sixteen weak points, four are closed and twelve leave
-   something that an edit cannot supply. Its last section says which.
-
-## Which list each part uses
-
-The earlier statements come as three lists that do not have the same standing ([`aard/`](aard/)). The rule set
-with them is that anything derived from them says which list it used, and that a result that uses anything from
-list C is conditional and is marked so.
-
-- **List A**, the statements proved in the paper. The report assumes none of them. It proves its results from
-  two classical principles, written P1 and P2, and from named general theorems, and then reads the statements
-  of list A as special cases. AARD numbers in the report are cross-references.
-- **List B**, the literature cited by the paper. The report has its own Sources section, which says for each
-  source how it was read.
-- **List C**, what is assumed. Only item C0, Hypothesis S, is used, in R35, and the results that depend on it
-  are marked conditional. The other items of list C are not used and are not reproduced here.
-
-## Checking the work
-
-**Lean.** With [elan](https://github.com/leanprover/elan) installed:
-
-```
-cd lean
-lake exe cache get
-lake build
-lake env lean Aard/Axioms.lean
-```
-
-The first command fetches Mathlib's prebuilt files, the second builds the 14 files, and the third prints the
-axioms that 86 of the theorems depend on: none beyond `propext`, `Classical.choice` and `Quot.sound`.
-[`lean/README.md`](lean/README.md) says what was run to check this copy, and
-[`lean/THEOREMS.md`](lean/THEOREMS.md) lists every theorem with the result it supports.
-
-**Tests.** The scripts and the command that runs them all arrive with the `tests/` folder. The report's Tests
-section describes each test and its result.
-
-## Not in this repository
-
-- The paper itself, version 9 of *Random Krylov matrices of a nonderogatory matrix: independent minors and
-  rank preservation*, and its own Lean files. `aard/` holds its statements only.
-- Items C1 to C41 of list C. They name formal statements from an archive that was supplied to the author. No
-  result here uses them.
-- The works cited. The Sources section of the report gives a reference for each.
+The results were found with AARD (Arithmetic Abstraction and Relational Discovery), a prompting protocol in
+which a language model proposes candidate constructions, a fixed series of checks filters them, and the
+survivors are analysed recursively. The work was produced using Claude to execute and run the generator
+architecture built by Kareem Ibrahem: the language model Claude Mythos 5.2 (Anthropic) ran the protocol,
+drafted and revised the proofs and the text, wrote and ran the Lean formalizations and the test files, and
+searched and read the literature. The author is responsible for the content.

@@ -18,7 +18,8 @@ a result that uses anything from list C is conditional and should be marked so.
 
 ## What this copy leaves out
 
-- The paper itself. This folder holds its statements, not its proofs.
+- The paper itself. This folder holds its statements, not its proofs; the paper, its tests and its Lean
+  files are in [`../../orbit-sketches/`](../../orbit-sketches/).
 - Items C1 to C41 of list C, with the notes on them. They name forty-one formal statements from an archive
   that was supplied to the author. No result in this repository uses any of them. The place where they stood
   is marked in the file, and one clause that pointed to them is replaced by \[…\].

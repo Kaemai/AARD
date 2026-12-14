@@ -1,0 +1,113 @@
+1. COMPOUND RECURRENCE  (Proposition 29 (i))
+   16 random integer cases, n = 3..6: D(m) compared with the compound form, and the recurrence of
+   order N = binomial(n, k) tested on 2N + 3 terms
+   check: D(m) = c(O_k(Z,s)) C^m c(B) for the k-th compound matrix C of Z -- ok
+   check: D satisfies the recurrence of the characteristic polynomial of C, of order binomial(n, k) -- ok
+   check: for an integer matrix Z that polynomial has integer coefficients -- ok
+   check: W spanned by x, Zx, ..., Z^(k-1)x: D(m) is the Hankel determinant det(a(m+i+j)), a(i) = sZ^ix -- ok
+
+2. RUNS OF FAILING WINDOWS  (Proposition 29 (ii)-(iv) and the remark on the longest run)
+   check: D(m) = sum over the k-subsets I of sigma_I V_I p_I lambda_I^m, for diagonal Z -- ok
+   check: diag(2,3,5,7,11), seed (1,...,1): the Pluecker vectors of N consecutive windows are independent -- ok
+   check: the same over F_p for the nine primitive moduli of part 3 and every k -- ok
+   check: so no subspace fails N consecutive windows (tried: the subspace of the next check, random ones) -- ok
+   check: the common kernel of rows k-1, ..., n-2 fails the n - 1 windows 0, ..., n-2 and not window n-1 -- ok
+   check: diag(1,-1,2,-2), cyclic seed (1,1,1,1), equal products: every window fails on one plane -- ok
+   The longest run for n = 4, k = 2.  A run of 5 exists exactly when the one vector orthogonal to the
+   Pluecker vectors of windows 0..4 is the coordinate vector of a plane.
+     F_2:   2 primitive quartics, a run of 5 for   2 of them
+     F_3:   8 primitive quartics, a run of 5 for   4 of them
+     F_5:  48 primitive quartics, a run of 5 for  16 of them
+     F_7: 160 primitive quartics, a run of 5 for  40 of them
+     F_2, by a search over every plane (two seeds each): longest run 5 in 4 searches
+     F_3, by a search over every plane (two seeds each): longest run 4 in 8 searches, 5 in 8 searches
+   check: over F_2 and F_3 a search over every plane finds a run of 5 exactly when the criterion holds -- ok
+   check: there the longest run is 3, 4 or 5 and is the same for two different seeds -- ok
+   check: a run of 5 for 2 of 2, 4 of 8, 16 of 48, 40 of 160 primitive quartics over F_2, F_3, F_5, F_7 -- ok
+   check: six diagonal Z over Q: a rational plane fails windows 0-3 only; no plane fails five in a row -- ok
+
+3. FINITE FIELDS, PRIMITIVE CHARACTERISTIC POLYNOMIAL  (Proposition 30 (i), (ii); Theorem 23)
+   Every subspace of every dimension, every shift of one period, every nonzero seed.
+     p   n   k   subspaces   period   most failing shifts   bound   longest run   n-1   N-1
+     2   3   1        7         7             3                3         2          2     2
+     2   3   2        7         7             3                3         2          2     2
+     2   4   1       15        15             7                7         3          3     3
+     2   4   2       35        15             9                9         5          3     5
+     2   4   3       15        15             7                7         3          3     3
+     2   5   1       31        31            15               15         4          4     4
+     2   5   2      155        31            19               21         9          4     9
+     2   5   3      155        31            19               21         9          4     9
+     2   5   4       31        31            15               15         4          4     4
+     2   6   1       63        63            31               31         5          5     5
+     2   6   2      651        63            39               45        14          5    14
+     2   6   3     1395        63            49               49        17          5    19
+     2   6   4      651        63            39               45        14          5    14
+     2   6   5       63        63            31               31         5          5     5
+     3   3   1       13        26             8                8         2          2     2
+     3   3   2       13        26             8                8         2          2     2
+     3   4   1       40        80            26               26         3          3     3
+     3   4   2      130        80            32               32         5          3     5
+     3   4   3       40        80            26               26         3          3     3
+     5   3   1       31       124            24               24         2          2     2
+     5   3   2       31       124            24               24         2          2     2
+     7   2   1        8        48             6                6         1          1     1
+     7   3   1       57       342            48               48         2          2     2
+     7   3   2       57       342            48               48         2          2     2
+   check: the nine moduli are primitive (the powers of t run through all nonzero residues) -- ok
+   check: the seeds s Z^m, 0 <= m < q^n - 1, are distinct and return to s: every nonzero seed once -- ok
+   check: every subspace is enumerated: the counts are the Gaussian binomial coefficients -- ok
+   check: for each of the 3694 subspaces: failing shifts in a period = failing nonzero seeds -- ok
+   check: they number at most (q^k - 1)(q^(n-k) - 1)/(q - 1), the bound of Theorem 23 -- ok
+   check: the bound is attained except for (p, n, k) = (2,5,2), (2,5,3), (2,6,2), (2,6,4) -- ok
+   check: the longest run of failing windows lies between n - 1 and binomial(n, k) - 1 in every case -- ok
+   check: observed: the longest run is N - 1 in every case above except (p, n, k) = (2, 6, 3), where it is 17 -- ok
+
+4. TRANSFER TO THE INTEGERS  (Proposition 30 (iii))
+   Z = companion matrix of g, seed (1, 0, ..., 0), failures planted at k chosen shifts.
+     g                 k   planted      failing over Q (shifts below T)    T      p   most per block   bound
+     t^3 - t + 1       1   34           34                                 52     2     3 of 7           3
+     t^3 - t + 1       1   34           34                                 52     3     8 of 26          8
+     t^3 - t + 1       2   14,29        14,29                              52     2     3 of 7           3
+     t^3 - t + 1       2   14,29        14,29                              52     3     8 of 26          8
+     t^3 - t - 3       1   11           2,11                               248    2     3 of 7           3
+     t^3 - t - 3       1   11           2,11                               248    5    24 of 124        24
+     t^3 - t - 3       2   28,36        28,36                              248    2     3 of 7           3
+     t^3 - t - 3       2   28,36        28,36                              248    5    24 of 124        24
+     t^3 - t - 2       1   34           4,34                               248    3     8 of 26          8
+     t^3 - t - 2       1   34           4,34                               248    5    24 of 124        24
+     t^3 - t - 2       2   4,19         4,19                               248    3     8 of 26          8
+     t^3 - t - 2       2   4,19         4,19                               248    5    24 of 124        24
+     t^4 + t - 1       1   34           5,34                               160    2     7 of 15          7
+     t^4 + t - 1       1   34           5,34                               160    3    26 of 80         26
+     t^4 + t - 1       2   18,39        18,39                              160    2     9 of 15          9
+     t^4 + t - 1       2   18,39        18,39                              160    3    32 of 80         32
+     t^4 + t - 1       3   19,21,38     19,21,33,38                        160    2     7 of 15          7
+     t^4 + t - 1       3   19,21,38     19,21,33,38                        160    3    26 of 80         26
+     t^2 + 2t + 3      1   7            7                                  96     5     4 of 24          4
+     t^2 + 2t + 3      1   7            7                                  96     7     6 of 48          6
+   check: each g is primitive modulo each of its primes -- ok
+   check: the planted shifts fail over Q -- ok
+   check: every shift that fails over Q fails modulo p -- ok
+   check: modulo p the failures are periodic with period p^n - 1 -- ok
+   check: every block of p^n - 1 consecutive shifts has at most (p^k-1)(p^(n-k)-1)/(p-1) failures -- ok
+
+5. CHARACTERISTIC ZERO  (Proposition 31)
+   check: modulus t^n - f: D(m + n) = f^k D(m), so the failing shifts are whole residue classes modulo n -- ok
+   check: diag(1, -1, 2), seed (1,1,1), W spanned by (1,1,0): the failing shifts are exactly the odd numbers -- ok
+   Z = P^-1 diag(2, 3, 5, 7) P with integer entries, cyclic seed; failures planted at chosen shifts.
+     k = 1: planted [11]           all failing shifts: [11]           (none from 12 on; 4 terms: at most 3 zeros)
+     k = 2: planted [3, 26]        all failing shifts: [3, 26]        (none from 48 on; 6 terms: at most 5 zeros)
+     k = 3: planted [13, 14, 29]   all failing shifts: [13, 14, 29]   (none from 30 on; 4 terms: at most 3 zeros)
+   check: positive eigenvalues: the failing shifts are found completely, at most (number of terms) - 1 -- ok
+     k = 1: the line orthogonal to rows [6, 14, 19] fails at exactly [6, 14, 19]
+     k = 3: planted [9, 14, 28], fails at exactly [9, 14, 28]
+   check: k = 1 and k = n - 1: n - 1 prescribed shifts fail and no others; the bound N - 1 is attained -- ok
+
+6. THE SKOLEM PROBLEM INSIDE  (Corollary 32 (c))
+   check: k = 1, companion matrix, seed e_1, W spanned by the initial values: D(m) is the m-th term -- ok
+   check: u(m+3) = 2u(m+2) - 4u(m+1) + 4u(m), u = 0, 0, 1, ...: zeros below 6000 exactly at 0, 1, 4, 6, 13, 52 -- ok
+   Whether a sequence like the last one has a zero beyond the range searched is the Skolem problem.
+   Corollary 32 (a), (b) assumes that it can be decided (Hypothesis S); that is not tested here.
+
+33 checks
+RESULT: every check of the sliding-window section passed

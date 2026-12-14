@@ -1,0 +1,208 @@
+p=2 n=3 k=1 modulus t^3: 7 subspaces, 8 seeds, 4 nonsingular
+   largest number of failing seeds: 4 of 8 = 0.500000
+   largest number of failing nonsingular seeds: 2 of 4 = 0.500000
+p=2 n=3 k=2 modulus t^3: 7 subspaces, 8 seeds, 4 nonsingular
+   largest number of failing seeds: 6 of 8 = 0.750000
+   largest number of failing nonsingular seeds: 2 of 4 = 0.500000
+p=2 n=4 k=1 modulus t^4: 15 subspaces, 16 seeds, 8 nonsingular
+   largest number of failing seeds: 8 of 16 = 0.500000
+   largest number of failing nonsingular seeds: 4 of 8 = 0.500000
+p=2 n=4 k=2 modulus t^4: 35 subspaces, 16 seeds, 8 nonsingular
+   largest number of failing seeds: 12 of 16 = 0.750000
+   largest number of failing nonsingular seeds: 6 of 8 = 0.750000
+p=2 n=4 k=3 modulus t^4: 15 subspaces, 16 seeds, 8 nonsingular
+   largest number of failing seeds: 12 of 16 = 0.750000
+   largest number of failing nonsingular seeds: 4 of 8 = 0.500000
+p=2 n=5 k=1 modulus t^5: 31 subspaces, 32 seeds, 16 nonsingular
+   largest number of failing seeds: 16 of 32 = 0.500000
+   largest number of failing nonsingular seeds: 8 of 16 = 0.500000
+p=2 n=5 k=2 modulus t^5: 155 subspaces, 32 seeds, 16 nonsingular
+   largest number of failing seeds: 24 of 32 = 0.750000
+   largest number of failing nonsingular seeds: 12 of 16 = 0.750000
+p=2 n=5 k=3 modulus t^5: 155 subspaces, 32 seeds, 16 nonsingular
+   largest number of failing seeds: 28 of 32 = 0.875000
+   largest number of failing nonsingular seeds: 12 of 16 = 0.750000
+p=2 n=5 k=4 modulus t^5: 31 subspaces, 32 seeds, 16 nonsingular
+   largest number of failing seeds: 24 of 32 = 0.750000
+   largest number of failing nonsingular seeds: 8 of 16 = 0.500000
+p=2 n=6 k=1 modulus t^6: 63 subspaces, 64 seeds, 32 nonsingular
+   largest number of failing seeds: 32 of 64 = 0.500000
+   largest number of failing nonsingular seeds: 16 of 32 = 0.500000
+p=2 n=6 k=2 modulus t^6: 651 subspaces, 64 seeds, 32 nonsingular
+   largest number of failing seeds: 48 of 64 = 0.750000
+   largest number of failing nonsingular seeds: 24 of 32 = 0.750000
+p=2 n=6 k=3 modulus t^6: 1395 subspaces, 64 seeds, 32 nonsingular
+   largest number of failing seeds: 56 of 64 = 0.875000
+   largest number of failing nonsingular seeds: 24 of 32 = 0.750000
+p=2 n=6 k=4 modulus t^6: 651 subspaces, 64 seeds, 32 nonsingular
+   largest number of failing seeds: 56 of 64 = 0.875000
+   largest number of failing nonsingular seeds: 24 of 32 = 0.750000
+p=2 n=6 k=5 modulus t^6: 63 subspaces, 64 seeds, 32 nonsingular
+   largest number of failing seeds: 48 of 64 = 0.750000
+   largest number of failing nonsingular seeds: 16 of 32 = 0.500000
+p=2 n=7 k=1 modulus t^7: 127 subspaces, 128 seeds, 64 nonsingular
+   largest number of failing seeds: 64 of 128 = 0.500000
+   largest number of failing nonsingular seeds: 32 of 64 = 0.500000
+p=2 n=7 k=2 modulus t^7: 2667 subspaces, 128 seeds, 64 nonsingular
+   largest number of failing seeds: 96 of 128 = 0.750000
+   largest number of failing nonsingular seeds: 48 of 64 = 0.750000
+p=2 n=7 k=3 modulus t^7: 11811 subspaces, 128 seeds, 64 nonsingular
+   largest number of failing seeds: 112 of 128 = 0.875000
+   largest number of failing nonsingular seeds: 48 of 64 = 0.750000
+p=2 n=7 k=4 modulus t^7: 11811 subspaces, 128 seeds, 64 nonsingular
+   largest number of failing seeds: 112 of 128 = 0.875000
+   largest number of failing nonsingular seeds: 48 of 64 = 0.750000
+p=2 n=7 k=5 modulus t^7: 2667 subspaces, 128 seeds, 64 nonsingular
+   largest number of failing seeds: 112 of 128 = 0.875000
+   largest number of failing nonsingular seeds: 48 of 64 = 0.750000
+p=2 n=7 k=6 modulus t^7: 127 subspaces, 128 seeds, 64 nonsingular
+   largest number of failing seeds: 96 of 128 = 0.750000
+   largest number of failing nonsingular seeds: 32 of 64 = 0.500000
+p=2 n=8 k=1 modulus t^8: 255 subspaces, 256 seeds, 128 nonsingular
+   largest number of failing seeds: 128 of 256 = 0.500000
+   largest number of failing nonsingular seeds: 64 of 128 = 0.500000
+p=2 n=8 k=2 modulus t^8: 10795 subspaces, 256 seeds, 128 nonsingular
+   largest number of failing seeds: 192 of 256 = 0.750000
+   largest number of failing nonsingular seeds: 96 of 128 = 0.750000
+p=2 n=8 k=3 modulus t^8: 97155 subspaces, 256 seeds, 128 nonsingular
+   largest number of failing seeds: 224 of 256 = 0.875000
+   largest number of failing nonsingular seeds: 96 of 128 = 0.750000
+p=2 n=8 k=4 modulus t^8: 200787 subspaces, 256 seeds, 128 nonsingular
+   largest number of failing seeds: 224 of 256 = 0.875000
+   largest number of failing nonsingular seeds: 100 of 128 = 0.781250
+p=2 n=8 k=5 modulus t^8: 97155 subspaces, 256 seeds, 128 nonsingular
+   largest number of failing seeds: 224 of 256 = 0.875000
+   largest number of failing nonsingular seeds: 96 of 128 = 0.750000
+p=2 n=8 k=6 modulus t^8: 10795 subspaces, 256 seeds, 128 nonsingular
+   largest number of failing seeds: 224 of 256 = 0.875000
+   largest number of failing nonsingular seeds: 96 of 128 = 0.750000
+p=2 n=8 k=7 modulus t^8: 255 subspaces, 256 seeds, 128 nonsingular
+   largest number of failing seeds: 192 of 256 = 0.750000
+   largest number of failing nonsingular seeds: 64 of 128 = 0.500000
+p=2 n=9 k=1 modulus t^9: 511 subspaces, 512 seeds, 256 nonsingular
+   largest number of failing seeds: 256 of 512 = 0.500000
+   largest number of failing nonsingular seeds: 128 of 256 = 0.500000
+p=2 n=9 k=2 modulus t^9: 43435 subspaces, 512 seeds, 256 nonsingular
+   largest number of failing seeds: 384 of 512 = 0.750000
+   largest number of failing nonsingular seeds: 192 of 256 = 0.750000
+p=2 n=9 k=3: skipped at this level
+p=2 n=9 k=4: skipped at this level
+p=2 n=9 k=5: skipped at this level
+p=2 n=9 k=6: skipped at this level
+p=2 n=9 k=7 modulus t^9: 43435 subspaces, 512 seeds, 256 nonsingular
+   largest number of failing seeds: 448 of 512 = 0.875000
+   largest number of failing nonsingular seeds: 192 of 256 = 0.750000
+p=2 n=9 k=8 modulus t^9: 511 subspaces, 512 seeds, 256 nonsingular
+   largest number of failing seeds: 384 of 512 = 0.750000
+   largest number of failing nonsingular seeds: 128 of 256 = 0.500000
+p=3 n=3 k=1 modulus t^3: 13 subspaces, 27 seeds, 18 nonsingular
+   largest number of failing seeds: 9 of 27 = 0.333333
+   largest number of failing nonsingular seeds: 6 of 18 = 0.333333
+p=3 n=3 k=2 modulus t^3: 13 subspaces, 27 seeds, 18 nonsingular
+   largest number of failing seeds: 15 of 27 = 0.555556
+   largest number of failing nonsingular seeds: 6 of 18 = 0.333333
+p=3 n=4 k=1 modulus t^4: 40 subspaces, 81 seeds, 54 nonsingular
+   largest number of failing seeds: 27 of 81 = 0.333333
+   largest number of failing nonsingular seeds: 18 of 54 = 0.333333
+p=3 n=4 k=2 modulus t^4: 130 subspaces, 81 seeds, 54 nonsingular
+   largest number of failing seeds: 45 of 81 = 0.555556
+   largest number of failing nonsingular seeds: 24 of 54 = 0.444444
+p=3 n=4 k=3 modulus t^4: 40 subspaces, 81 seeds, 54 nonsingular
+   largest number of failing seeds: 45 of 81 = 0.555556
+   largest number of failing nonsingular seeds: 18 of 54 = 0.333333
+p=3 n=5 k=1 modulus t^5: 121 subspaces, 243 seeds, 162 nonsingular
+   largest number of failing seeds: 81 of 243 = 0.333333
+   largest number of failing nonsingular seeds: 54 of 162 = 0.333333
+p=3 n=5 k=2 modulus t^5: 1210 subspaces, 243 seeds, 162 nonsingular
+   largest number of failing seeds: 135 of 243 = 0.555556
+   largest number of failing nonsingular seeds: 72 of 162 = 0.444444
+p=3 n=5 k=3 modulus t^5: 1210 subspaces, 243 seeds, 162 nonsingular
+   largest number of failing seeds: 153 of 243 = 0.629630
+   largest number of failing nonsingular seeds: 72 of 162 = 0.444444
+p=3 n=5 k=4 modulus t^5: 121 subspaces, 243 seeds, 162 nonsingular
+   largest number of failing seeds: 135 of 243 = 0.555556
+   largest number of failing nonsingular seeds: 54 of 162 = 0.333333
+p=3 n=6 k=1 modulus t^6: 364 subspaces, 729 seeds, 486 nonsingular
+   largest number of failing seeds: 243 of 729 = 0.333333
+   largest number of failing nonsingular seeds: 162 of 486 = 0.333333
+p=3 n=6 k=2 modulus t^6: 11011 subspaces, 729 seeds, 486 nonsingular
+   largest number of failing seeds: 405 of 729 = 0.555556
+   largest number of failing nonsingular seeds: 216 of 486 = 0.444444
+p=3 n=6 k=3 modulus t^6: 33880 subspaces, 729 seeds, 486 nonsingular
+   largest number of failing seeds: 459 of 729 = 0.629630
+   largest number of failing nonsingular seeds: 222 of 486 = 0.456790
+p=3 n=6 k=4 modulus t^6: 11011 subspaces, 729 seeds, 486 nonsingular
+   largest number of failing seeds: 459 of 729 = 0.629630
+   largest number of failing nonsingular seeds: 216 of 486 = 0.444444
+p=3 n=6 k=5 modulus t^6: 364 subspaces, 729 seeds, 486 nonsingular
+   largest number of failing seeds: 405 of 729 = 0.555556
+   largest number of failing nonsingular seeds: 162 of 486 = 0.333333
+p=3 n=7 k=1 modulus t^7: 1093 subspaces, 2187 seeds, 1458 nonsingular
+   largest number of failing seeds: 729 of 2187 = 0.333333
+   largest number of failing nonsingular seeds: 486 of 1458 = 0.333333
+p=3 n=7 k=2: skipped at this level
+p=3 n=7 k=3: skipped at this level
+p=3 n=7 k=4: skipped at this level
+p=3 n=7 k=5: skipped at this level
+p=3 n=7 k=6 modulus t^7: 1093 subspaces, 2187 seeds, 1458 nonsingular
+   largest number of failing seeds: 1215 of 2187 = 0.555556
+   largest number of failing nonsingular seeds: 486 of 1458 = 0.333333
+p=5 n=3 k=1 modulus t^3: 31 subspaces, 125 seeds, 100 nonsingular
+   largest number of failing seeds: 25 of 125 = 0.200000
+   largest number of failing nonsingular seeds: 20 of 100 = 0.200000
+p=5 n=3 k=2 modulus t^3: 31 subspaces, 125 seeds, 100 nonsingular
+   largest number of failing seeds: 45 of 125 = 0.360000
+   largest number of failing nonsingular seeds: 20 of 100 = 0.200000
+p=5 n=4 k=1 modulus t^4: 156 subspaces, 625 seeds, 500 nonsingular
+   largest number of failing seeds: 125 of 625 = 0.200000
+   largest number of failing nonsingular seeds: 100 of 500 = 0.200000
+p=5 n=4 k=2 modulus t^4: 806 subspaces, 625 seeds, 500 nonsingular
+   largest number of failing seeds: 225 of 625 = 0.360000
+   largest number of failing nonsingular seeds: 120 of 500 = 0.240000
+p=5 n=4 k=3 modulus t^4: 156 subspaces, 625 seeds, 500 nonsingular
+   largest number of failing seeds: 225 of 625 = 0.360000
+   largest number of failing nonsingular seeds: 100 of 500 = 0.200000
+p=5 n=5 k=1 modulus t^5: 781 subspaces, 3125 seeds, 2500 nonsingular
+   largest number of failing seeds: 625 of 3125 = 0.200000
+   largest number of failing nonsingular seeds: 500 of 2500 = 0.200000
+p=5 n=5 k=2 modulus t^5: 20306 subspaces, 3125 seeds, 2500 nonsingular
+   largest number of failing seeds: 1125 of 3125 = 0.360000
+   largest number of failing nonsingular seeds: 600 of 2500 = 0.240000
+p=5 n=5 k=3 modulus t^5: 20306 subspaces, 3125 seeds, 2500 nonsingular
+   largest number of failing seeds: 1225 of 3125 = 0.392000
+   largest number of failing nonsingular seeds: 600 of 2500 = 0.240000
+p=5 n=5 k=4 modulus t^5: 781 subspaces, 3125 seeds, 2500 nonsingular
+   largest number of failing seeds: 1125 of 3125 = 0.360000
+   largest number of failing nonsingular seeds: 500 of 2500 = 0.200000
+p=5 n=6 k=1 modulus t^6: 3906 subspaces, 15625 seeds, 12500 nonsingular
+   largest number of failing seeds: 3125 of 15625 = 0.200000
+   largest number of failing nonsingular seeds: 2500 of 12500 = 0.200000
+p=5 n=6 k=2: skipped at this level
+p=5 n=6 k=3: skipped at this level
+p=5 n=6 k=4: skipped at this level
+p=5 n=6 k=5 modulus t^6: 3906 subspaces, 15625 seeds, 12500 nonsingular
+   largest number of failing seeds: 5625 of 15625 = 0.360000
+   largest number of failing nonsingular seeds: 2500 of 12500 = 0.200000
+p=7 n=3 k=1 modulus t^3: 57 subspaces, 343 seeds, 294 nonsingular
+   largest number of failing seeds: 49 of 343 = 0.142857
+   largest number of failing nonsingular seeds: 42 of 294 = 0.142857
+p=7 n=3 k=2 modulus t^3: 57 subspaces, 343 seeds, 294 nonsingular
+   largest number of failing seeds: 91 of 343 = 0.265306
+   largest number of failing nonsingular seeds: 42 of 294 = 0.142857
+p=7 n=4 k=1 modulus t^4: 400 subspaces, 2401 seeds, 2058 nonsingular
+   largest number of failing seeds: 343 of 2401 = 0.142857
+   largest number of failing nonsingular seeds: 294 of 2058 = 0.142857
+p=7 n=4 k=2 modulus t^4: 2850 subspaces, 2401 seeds, 2058 nonsingular
+   largest number of failing seeds: 637 of 2401 = 0.265306
+   largest number of failing nonsingular seeds: 336 of 2058 = 0.163265
+p=7 n=4 k=3 modulus t^4: 400 subspaces, 2401 seeds, 2058 nonsingular
+   largest number of failing seeds: 637 of 2401 = 0.265306
+   largest number of failing nonsingular seeds: 294 of 2058 = 0.142857
+p=7 n=5 k=1 modulus t^5: 2801 subspaces, 16807 seeds, 14406 nonsingular
+   largest number of failing seeds: 2401 of 16807 = 0.142857
+   largest number of failing nonsingular seeds: 2058 of 14406 = 0.142857
+p=7 n=5 k=2: skipped at this level
+p=7 n=5 k=3: skipped at this level
+p=7 n=5 k=4 modulus t^5: 2801 subspaces, 16807 seeds, 14406 nonsingular
+   largest number of failing seeds: 4459 of 16807 = 0.265306
+   largest number of failing nonsingular seeds: 2058 of 14406 = 0.142857

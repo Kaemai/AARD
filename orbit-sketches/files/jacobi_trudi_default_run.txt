@@ -1,0 +1,52 @@
+1. THE DURFEE BOUND  (Proposition 27)
+   every partition with lambda_1 + k - 1 <= 9 over F_2, <= 6 over F_3, <= 4 over F_5: 589 shapes, 208310 tuples
+   check: the corank of J never exceeds the side D of the Durfee square -- ok
+   check: the mean of (p^corank - 1)/(p - 1) equals p^-1 + ... + p^-D exactly, for every shape -- ok
+   check: P(det J = 0) <= p^-1 + ... + p^-D for every shape -- ok
+   check: for hooks (D = 1) the bound is attained: P = 1/p -- ok
+   check: a shape and its conjugate have the same probability (so the bound may be read on either) -- ok
+
+2. THE GIAMBELLI MATRIX
+   G = ( s_(alpha_i | beta_j) ), D x D, built from hook Schur functions.  det J = det G, and the coranks agree.
+   check: det J_lambda = det of the Giambelli matrix, for every shape and every tuple (120582 cases) -- ok
+   check: corank J_lambda = corank of the Giambelli matrix: at most D -- ok
+
+3. HOOKS OF DISTINCT SIZES ARE INDEPENDENT AND UNIFORM
+   check: the values of hooks of pairwise distinct sizes are jointly uniform (5 families, every tuple) -- ok
+   check: two hooks of the same size need not be independent: (3) and (2,1) over F_3 are not jointly uniform -- ok
+
+4. DISTINCT HOOK LENGTHS IN THE DURFEE SQUARE  (Proposition 28)
+   check: all 262 shapes whose Durfee hook lengths are distinct have P = 1 - prod_{i<=D}(1 - p^-i) exactly -- ok
+   the condition is sufficient, not necessary: 8 other shapes of the 589 have the same value
+     lambda = (3, 2)     Durfee hook lengths [4, 3, 2, 1]                 P = 5/8    1 - prod = 5/8    
+     lambda = (4, 2)     Durfee hook lengths [5, 4, 2, 1]                 P = 5/8    1 - prod = 5/8    
+     lambda = (5, 3, 1)  Durfee hook lengths [7, 5, 4, 2]                 P = 5/8    1 - prod = 5/8    
+     lambda = (7, 5, 3)  Durfee hook lengths [9, 8, 7, 6, 5, 4, 3, 2, 1]  P = 43/64  1 - prod = 43/64  
+     lambda = (4, 4, 2)  Durfee hook lengths [6, 5, 5, 4]                 P = 9/16   1 - prod = 5/8    (a repeated length)
+
+5. THE PUBLISHED CONJECTURE, AND A SHARPER FORM THAT IS FALSE
+   Conjecture 5.10 of Anzis and others: P <= 1 - prod_{i<=k}(1 - p^-i), k the number of parts.  With the
+   conjugate shape this becomes j = min(k, lambda_1).  The sharper form would have j = D.
+   check: the conjectured bound holds for all 589 shapes of part 1 (it is attained by 93 of them) -- ok
+   check: observed, not proved: in this range the bound is attained only by the shapes of Proposition 28 with D = min(k, lambda_1) -- ok
+     lambda = (6,3,3,2,1) over F_2: P = 11/16, sharper form 43/64, conjectured bound 23003/32768
+     lambda = (6,3,3,2,1) over F_3: P = 35/81, sharper form 313/729, conjectured bound 6295147/14348907
+   check: the sharper form fails: for (6,3,3,2,1), D = 3, P exceeds 1 - prod_{i<=3}(1 - p^-i) by exactly (p-1)/p^6 over F_2 and F_3, and stays below the conjectured bound -- ok
+
+6. FOUR BOUNDS SIDE BY SIDE  (F_3)
+     shape             D   exact P    Prop. 27     Cor. 22      1/p + D(D-1)/p^2   conjectured
+     (4, 1, 1)         1   0.33333    0.33333      0.48148      0.33333            0.42936
+     (3, 3)            2   0.33333    0.44444      0.44444      0.55556            0.40741
+     (3, 2, 1)         2   0.33333    0.44444      0.48148      0.55556            0.42936
+     (4, 2)            2   0.40741    0.44444      0.44444      0.55556            0.40741
+     (4, 3, 1)         2   0.38272    0.44444      0.48148      0.55556            0.42936
+     (3, 3, 2)         2   0.38272    0.44444      0.48148      0.55556            0.42936
+     (4, 4, 1)         2   0.40741    0.44444      0.48148      0.55556            0.42936
+     (2, 2, 2, 1)      2   0.40741    0.44444      0.44444      0.55556            0.40741
+     (5, 2, 2)         2   0.40741    0.44444      0.48148      0.55556            0.42936
+   check: in each row: exact P <= Proposition 27 <= Corollary 22, and Proposition 27 <= 1/p + D(D-1)/p^2 -- ok
+   check: (p^-1 + ... + p^-D) / (1 - prod_{i<=D}(1 - p^-i)) increases with D and stays below 1/((p-1)(1 - phi(p))) -- ok
+     that limit:  q = 2: 1.4061,  q = 3: 1.1367,  q = 4: 1.0702,  q = 5: 1.0431,  q = 7: 1.0212
+
+15 checks
+RESULT: every check of the Jacobi-Trudi application passed

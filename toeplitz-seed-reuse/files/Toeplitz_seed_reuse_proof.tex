@@ -1,0 +1,813 @@
+\documentclass[10.5pt,letterpaper]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Reusing one Toeplitz seed: proof of the exact rule for joint uniformity},pdfauthor={Kareem Ibrahem}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\cv}{\operatorname{c}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Syz}{\operatorname{Syz}}
+\newcommand{\lead}{\operatorname{lead}}
+\newcommand{\qbin}[2]{\genfrac{[}{]}{0pt}{}{#1}{#2}_q}
+\setlength{\parskip}{3pt}
+\title{\vspace{-1.6em}Reusing one Toeplitz seed:\\ proof of the exact rule for joint
+uniformity}
+\author{Kareem Ibrahem}
+\date{\small Version 4 \quad$\cdot$\quad 2 December 2026}
+\begin{document}
+\maketitle
+\vspace{-1.2em}
+
+\begin{quote}\small
+\textbf{Abstract.} A $k\times m$ Toeplitz (Hankel) matrix with a uniform seed sends one nonzero input to a uniform
+output. We determine exactly what happens when the same seed is applied to several fixed inputs. The outputs are
+uniform on a subspace whose dimension is the rank of the shifted inputs, and they are jointly uniform exactly when the
+inputs satisfy no polynomial relation of degree below $k$. We classify the tuples that fail, show that jointly uniform
+tuples of $d$ inputs exist exactly when $kd\le m+k-1$, count the jointly uniform tuples exactly, and state the principle
+for any family that is linear in its seed, with an application to the hash that network cards use to spread
+connections (Section 8). The algebra used is classical, and the exact count is derived from a theorem
+of Bender, Coley, Robbins and Rumsey (1992); Sections 5 to 7 say where each is published. The main results other than
+that count are machine-checked in Lean 4 (Section 9). The AI model Claude Mythos 5.2
+(Anthropic) was used in this work; its role is set out in the declaration before the references.
+\end{quote}
+
+\section{Setting and statement}
+
+Let $\F$ be a finite field with $q$ elements (the rule is often stated for $q=p$ prime; nothing below uses primality).
+Fix integers $m,k\ge 1$ and put $n=m+k-1$. For a seed $t=(t_0,\dots,t_{n-1})\in\F^{n}$ let $S=S(t)$ be the
+$k\times m$ Hankel matrix
+\[ S[i][j]=t_{i+j}\qquad(0\le i<k,\ 0\le j<m). \]
+An input $u=(u_0,\dots,u_{m-1})\in\F^m$ is identified with the polynomial $u(x)=\sum_j u_jx^j$ of degree below $m$.
+For a polynomial $g$ of degree below $n$ write $\cv(g)\in\F^n$ for its coefficient vector, and
+$\langle a,b\rangle=\sum_r a_rb_r$. Throughout, $t$ is uniformly distributed on $\F^n$.
+``Distance'' means statistical (total variation) distance, $\tfrac12\sum_y|P(y)-Q(y)|$.
+
+For inputs $u_1,\dots,u_d\in\F^m$ define
+\[ D=D_k(u_1,\dots,u_d)=\dim\,\mathrm{span}\,\{\,x^iu_l \;:\; 0\le i<k,\ 1\le l\le d\,\}, \]
+the rank of the $kd\times n$ matrix $M$ whose rows are the vectors $\cv(x^iu_l)$.
+
+\begin{theorem}\label{main}
+Let $u_1,\dots,u_d\in\F^m$ be fixed and let $Y=(Su_1,\dots,Su_d)\in\F^{kd}$.
+\begin{enumerate}
+\item[\textup{(i)}] $Y$ is uniformly distributed on a linear subspace of $\F^{kd}$ of dimension $D$, and its distance
+from the uniform distribution on $\F^{kd}$ is exactly $1-q^{\,D-kd}$.
+\item[\textup{(ii)}] $Y$ is uniform on $\F^{kd}$ if and only if there are no polynomials $f_1,\dots,f_d$ of degree below $k$,
+not all zero, with $f_1u_1+\dots+f_du_d=0$.
+\item[\textup{(iii)}] Let $c$ be uniform on $\F^k$ and independent of $t$, and let $h(x)=Sx+c$. For distinct
+$x_0,\dots,x_d\in\F^m$ put $u_l=x_l-x_0$. Then $(h(x_0),\dots,h(x_d))$ has distance exactly $1-q^{\,D-kd}$ from the
+uniform distribution on $\F^{k(d+1)}$, with $D=D_k(u_1,\dots,u_d)$. In particular it is uniform if and only if
+$u_1,\dots,u_d$ satisfy the condition of \textup{(ii)}, and $h$ is pairwise independent.
+\item[\textup{(iv)}] Let $u_1\ne 0$ have $u_{1,m-1}=0$ and let $u_2=x\,u_1$. Then $u_1,u_2$ are linearly independent,
+$(Su_2)_i=(Su_1)_{i+1}$ for $0\le i\le k-2$ and every seed, $D_k(u_1,u_2)=k+1$, and the distance of $(Su_1,Su_2)$ from
+uniform is $1-q^{\,1-k}$.
+\end{enumerate}
+\end{theorem}
+
+\section{Three lemmas}
+
+\begin{lemma}[shift identity]\label{shift}
+For $u\in\F^m$ and $0\le i<k$: $(Su)_i=\langle t,\cv(x^iu)\rangle$.
+\end{lemma}
+\begin{proof}
+$(Su)_i=\sum_{j=0}^{m-1}t_{i+j}u_j$. The polynomial $x^iu$ has degree at most $i+m-1\le n-1$, and its coefficient at
+$x^{i+j}$ is $u_j$ for $0\le j<m$ and zero elsewhere. So $\langle t,\cv(x^iu)\rangle=\sum_j t_{i+j}u_j$.
+\end{proof}
+
+\begin{lemma}[linear image of a uniform vector]\label{image}
+Let $M$ be an $N\times n$ matrix over $\F$ of rank $D$ and $t$ uniform on $\F^n$. Then $Mt$ is uniform on the
+column space of $M$, a subspace of $\F^N$ of dimension $D$.
+\end{lemma}
+\begin{proof}
+For $y$ in the column space, $\{t: Mt=y\}$ is a coset of $\ker M$ and has $q^{\,n-D}$ elements. So
+$P(Mt=y)=q^{\,n-D}/q^{\,n}=q^{-D}$ for each of the $q^D$ points $y$ of the column space, and $0$ elsewhere.
+\end{proof}
+
+\begin{lemma}[distance]\label{dist}
+Let $A$ be a set of $q^D$ points in a set $\Omega$ of $q^N$ points. The distance between the uniform distribution
+on $A$ and the uniform distribution on $\Omega$ is $1-q^{\,D-N}$.
+\end{lemma}
+\begin{proof}
+$\tfrac12\bigl[\,q^D\,(q^{-D}-q^{-N})+(q^N-q^D)\,q^{-N}\bigr]=\tfrac12\bigl[(1-q^{D-N})+(1-q^{D-N})\bigr]=1-q^{\,D-N}$.
+\end{proof}
+
+\section{Proof of Theorem \ref{main}}
+
+\begin{proof}[Proof of \textup{(i)}]
+By Lemma \ref{shift}, the coordinate of $Y$ indexed by $(l,i)$ is $\langle t,\cv(x^iu_l)\rangle$. Hence $Y=Mt$, where
+$M$ is the $kd\times n$ matrix with rows $\cv(x^iu_l)$, of rank $D$. Lemma \ref{image} gives the first assertion and
+Lemma \ref{dist}, with $N=kd$, the second.
+\end{proof}
+
+\begin{proof}[Proof of \textup{(ii)}]
+By (i), $Y$ is uniform on $\F^{kd}$ exactly when $D=kd$, that is, when the $kd$ rows of $M$ are linearly independent.
+The map $\cv$ is linear and injective on polynomials of degree below $n$. So a linear relation
+$\sum_{l,i}\lambda_{l,i}\,\cv(x^iu_l)=0$ with scalars $\lambda_{l,i}\in\F$ is the same as the polynomial identity
+$\sum_l f_lu_l=0$ with $f_l=\sum_{i<k}\lambda_{l,i}x^i$. The scalars are not all zero exactly when the $f_l$, which
+range over all polynomials of degree below $k$, are not all zero.
+\end{proof}
+
+\begin{proof}[Proof of \textup{(iii)}]
+The map $(y_0,y_1,\dots,y_d)\mapsto(y_0,\,y_1-y_0,\dots,y_d-y_0)$ is a linear bijection of $\F^{k(d+1)}$. Bijections
+preserve the uniform distribution and the distance to it, so it suffices to study
+\[ Z=\bigl(h(x_0),\,h(x_1)-h(x_0),\dots,h(x_d)-h(x_0)\bigr)=\bigl(Sx_0+c,\ Su_1,\dots,Su_d\bigr)=(C,Y). \]
+For $a\in\F^k$ and $y\in\F^{kd}$, conditioning on $t$ and using that $c$ is uniform and independent of $t$,
+\[ P(C=a,\ Y=y)=\sum_{t:\,Y(t)=y}q^{-n}\,P\bigl(c=a-S(t)x_0\bigr)=q^{-k}\,P(Y=y). \]
+So $C$ is uniform on $\F^k$ and independent of $Y$, and the distance of $Z$ from uniform equals the distance of $Y$
+from uniform, which is $1-q^{\,D-kd}$ by (i). Uniformity is then equivalent to $D=kd$, that is, to the condition of (ii).
+
+For pairwise independence take $d=1$: $u_1=x_1-x_0\ne 0$, and $f_1u_1=0$ forces $f_1=0$ because $\F[x]$ has no zero
+divisors. By (ii), $(h(x_0),h(x_1))$ is uniform on $\F^{2k}$.
+\end{proof}
+
+\begin{proof}[Proof of \textup{(iv)}]
+Since $u_{1,m-1}=0$, $u_2=xu_1$ has degree below $m$ and is a legitimate input.
+\emph{Independence.} If $\alpha u_1+\beta xu_1=0$ then $(\alpha+\beta x)u_1=0$, so $\alpha+\beta x=0$ and $\alpha=\beta=0$.
+\emph{Shift.} By Lemma \ref{shift}, for $0\le i\le k-2$,
+$(Su_2)_i=\langle t,\cv(x^{i}\cdot xu_1)\rangle=\langle t,\cv(x^{i+1}u_1)\rangle=(Su_1)_{i+1}$.
+\emph{Rank.} The span of $\{x^iu_1,\ x^iu_2: i<k\}$ equals the span of $\{x^iu_1: 0\le i\le k\}$. These $k+1$ polynomials
+have degree at most $k+(m-2)=n-1$, and they are linearly independent: a relation is $fu_1=0$ with $\deg f\le k$, which
+forces $f=0$. So $D=k+1$, and by (i) with $d=2$ the distance is $1-q^{\,(k+1)-2k}=1-q^{\,1-k}$.
+\end{proof}
+
+\section{First consequences}
+
+\begin{corollary}[one input; classical]\label{one}
+If $u\ne 0$ then $Su$ is uniform on $\F^k$.
+\end{corollary}
+\begin{proof}
+$d=1$ in (ii): $fu=0$ with $u\neq 0$ forces $f=0$.
+\end{proof}
+
+\begin{corollary}[a necessary count]\label{count}
+If $kd>m+k-1$, then $(Su_1,\dots,Su_d)$ is not uniform for any choice of inputs, and its distance from uniform is at
+least $1-q^{\,m+k-1-kd}$.
+\end{corollary}
+\begin{proof}
+$D\le n=m+k-1<kd$; apply (i).
+\end{proof}
+
+\begin{remark}[Toeplitz indexing]\label{toeplitz}
+The Toeplitz convention $T[i][j]=t_{i-j+m-1}$ is the Hankel matrix with its columns reversed: $Tu=S\tilde u$, where
+$\tilde u(x)=x^{m-1}u(1/x)$. The condition of (ii) is unchanged by this reversal. If $\sum_lf_lu_l=0$ with $\deg f_l<k$,
+substitute $1/x$ and multiply by $x^{m+k-2}$ to get $\sum_l\tilde f_l\tilde u_l=0$ with $\tilde f_l(x)=x^{k-1}f_l(1/x)$, again
+of degree below $k$ and not all zero; the converse is the same computation. So Theorem \ref{main} holds verbatim for
+Toeplitz matrices, with ``shifted one place'' in (iv) read in the reversed order.
+\end{remark}
+
+\section{Which inputs are bad: the classification}
+
+In this section $u=(u_1,\dots,u_d)$ is a tuple of polynomials; for the statements about $S$ the entries have degree
+below $m$, but the algebra does not need that. Put
+\[ \Syz(u)=\{f\in\F[x]^d:\ f_1u_1+\dots+f_du_d=0\},\qquad R_k(u)=\{f\in\Syz(u):\ \deg f_l<k\ \text{for all } l\}, \]
+and call $r_k(u)=\dim_\F R_k(u)$ the \emph{defect} of $u$ at output length $k$. By Theorem \ref{main}(ii) the tuple is
+bad (not jointly uniform) exactly when $r_k>0$. The defect measures how bad.
+
+\begin{proposition}[the defect]\label{defect}
+For inputs $u_1,\dots,u_d\in\F^m$:
+\begin{enumerate}
+\item[\textup{(a)}] $D_k=kd-r_k$. So $Y$ is uniform on a subspace of codimension $r_k$, at distance $1-q^{-r_k}$ from uniform.
+\item[\textup{(b)}] For $f\in R_k(u)$ with $f_l=\sum_{i<k}f_{l,i}x^i$, the equation $\sum_{l}\sum_{i<k}f_{l,i}\,(Su_l)_i=0$
+holds for every seed. Every linear equation among the $kd$ output symbols that holds for every seed arises in this way
+from exactly one $f\in R_k(u)$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+For scalars $\lambda_{l,i}$ and $f_l=\sum_i\lambda_{l,i}x^i$, Lemma \ref{shift} gives
+$\sum_{l,i}\lambda_{l,i}(Su_l)_i=\langle t,\cv(\sum_lf_lu_l)\rangle$. This vanishes for every $t$ exactly when
+$\sum_lf_lu_l=0$, which is (b). The equations of (b) are the linear functionals vanishing on the image of $t\mapsto Y$,
+so that image has codimension $r_k$; this is (a), with Lemma \ref{dist}.
+\end{proof}
+
+\begin{corollary}[what the defect does not depend on]\label{invariance}
+$r_k(u)$ is unchanged when \textup{(a)} the tuple is replaced by an invertible $\F$-linear recombination of itself;
+\textup{(b)} every $u_l$ is multiplied by the same nonzero polynomial; \textup{(c)} $x$ is replaced by $\alpha x+\beta$,
+$\alpha\ne0$, in every $u_l$; \textup{(d)} every $u_l$ is reversed as in Remark \ref{toeplitz}.
+\end{corollary}
+\begin{proof}
+Each change comes with a bijection of relation spaces that respects the degree bound:
+$f\mapsto fG^{-1}$ for the recombination $u\mapsto Gu$; the identity for (b), since $\F[x]$ has no zero divisors;
+$f(x)\mapsto f(\alpha x+\beta)$ for (c); and $f\mapsto x^{k-1}f(1/x)$ for (d).
+\end{proof}
+
+\subsection*{Two inputs}
+
+\begin{theorem}[pairs]\label{pairs}
+Let $(u_1,u_2)\ne(0,0)$, $g=\gcd(u_1,u_2)$, $a=u_1/g$, $b=u_2/g$ and $e=\max(\deg a,\deg b)$. Then
+\[ R_k(u_1,u_2)=\{\,h\cdot(b,-a)\ :\ h\in\F[x],\ \deg h<k-e\,\}. \]
+Hence $r_k=\max(0,k-e)$ and $D_k=\min(2k,\,k+e)$: the pair is jointly uniform exactly when $k\le e$, and otherwise its
+outputs are at distance $1-q^{\,e-k}$ from uniform.
+\end{theorem}
+\begin{proof}
+Let $f_1u_1+f_2u_2=0$; cancelling $g$, $f_1a=-f_2b$. Since $\gcd(a,b)=1$ there are polynomials $p,s$ with $pa+sb=1$.
+Put $h=sf_1-pf_2$. Then $hb=sbf_1-pbf_2=sbf_1+paf_1=f_1$ and $ha=saf_1-paf_2=-sbf_2-paf_2=-f_2$. So $f=h\cdot(b,-a)$, and
+conversely every such tuple is a relation. For $h\ne0$ both entries have degree below $k$ exactly when $\deg h+e<k$.
+\end{proof}
+
+\noindent In words: \emph{two inputs are bad together exactly when their ratio $u_1/u_2$, in lowest terms, has numerator
+and denominator of degree below $k$.} The cases that matter in practice:
+
+\begin{corollary}[the bad pairs]\label{badpairs}
+Let $u_1\ne0$.
+\begin{enumerate}
+\item[\textup{(a)}] \emph{Multiples.} If $u_2=c\,u_1$ with $c$ a polynomial of degree $j$, the pair is bad exactly for
+$k>j$, with defect $k-j$. Proportional inputs ($j=0$) are bad for every $k$. The shifted input $u_2=xu_1$ ($j=1$) is bad
+exactly for $k\ge2$, with defect $k-1$; this is Theorem \ref{main}(iv). Multiples by a polynomial of degree $k$ or more
+are harmless.
+\item[\textup{(b)}] \emph{Common factors.} If $u_1=ga$ and $u_2=gb$ with $\gcd(a,b)=1$, the pair is bad exactly when
+$a$ and $b$ both have degree below $k$. Neither input need be a multiple of the other.
+\item[\textup{(c)}] \emph{Coprime inputs} are jointly uniform for every $k\le\max(\deg u_1,\deg u_2)$.
+\end{enumerate}
+\end{corollary}
+
+\subsection*{Any number of inputs}
+
+For nonzero $f\in\F[x]^d$ write $\deg f=\max_l\deg f_l$.
+
+\begin{theorem}[structure of the defect]\label{structure}
+Let $u\in\F[x]^d$ be nonzero, $g=\gcd(u_1,\dots,u_d)$ and $e=\max_l\deg(u_l/g)$. There are unique integers
+$0\le\mu_1\le\dots\le\mu_{d-1}$ with $\mu_1+\dots+\mu_{d-1}=e$ such that
+\[ r_k(u)=\sum_{i=1}^{d-1}\max(0,\ k-\mu_i)\qquad\text{for all }k\ge0. \]
+More precisely, $\Syz(u)$ is a free $\F[x]$-module with a basis $b_1,\dots,b_{d-1}$, $\deg b_i=\mu_i$, such that
+$\deg\sum_ih_ib_i=\max_i(\deg h_i+\mu_i)$ for all polynomials $h_i$, not all zero.
+\end{theorem}
+\begin{proof}
+Write $\Syz$ for $\Syz(u)$, and for nonzero $f$ let $\lead(f)\in\F^d$ be the vector of coefficients of $x^{\deg f}$ in
+$f$; it is not zero.
+
+\emph{(1) Rank.} Over the field $\F(x)$ the solutions of $\sum_lf_lu_l=0$ form a space of dimension $d-1$, because
+$u\ne0$. Clearing denominators, $\Syz$ contains $d-1$ elements that are linearly independent over $\F(x)$, and no more.
+
+\emph{(2) A greedy choice.} Choose $b_1,\dots,b_{d-1}\in\Syz$ one after another, $b_i$ of least degree among the elements
+of $\Syz$ outside the $\F(x)$-span $V_{i-1}$ of $b_1,\dots,b_{i-1}$ ($V_0=0$). By (1) this is possible, the $b_i$ are
+linearly independent over $\F(x)$, and $\mu_i=\deg b_i$ is nondecreasing, since $b_{i+1}$ was also available at step $i$.
+
+\emph{(3) Leading vectors.} The vectors $\lead(b_1),\dots,\lead(b_{d-1})$ are linearly independent over $\F$. If not,
+then $\sum_{i\in I}c_i\lead(b_i)=0$ for a nonempty set $I$ and scalars $c_i\ne0$. Let $j=\max I$ and
+$b'=\sum_{i\in I}c_ix^{\mu_j-\mu_i}b_i\in\Syz$. The coefficient of $x^{\mu_j}$ in $b'$ is $\sum_ic_i\lead(b_i)=0$, so
+$b'=0$ or $\deg b'<\mu_j$. But $b'-c_jb_j\in V_{j-1}$ and $b_j\notin V_{j-1}$, so $b'\notin V_{j-1}$; in particular
+$b'\ne0$. This contradicts the choice of $b_j$.
+
+\emph{(4) Predictable degree.} Let the $h_i$ be polynomials, not all zero, and $N=\max\{\deg h_i+\mu_i:h_i\ne0\}$. The
+coefficient of $x^N$ in $\sum_ih_ib_i$ is the sum of (leading coefficient of $h_i$)$\,\cdot\lead(b_i)$ over the $i$ with
+$\deg h_i+\mu_i=N$, which is not zero by (3). So $\deg\sum_ih_ib_i=N$.
+
+\emph{(5) Basis.} Let $f\in\Syz$. By (1), $cf=\sum_ip_ib_i$ with polynomials $c\ne0$ and $p_i$, and we may take
+$\gcd(c,p_1,\dots,p_{d-1})=1$. Suppose $c$ is not constant and let $\pi$ be an irreducible factor of $c$. Some $p_i$ is
+not divisible by $\pi$. Let $\bar p_i$ be the remainder of $p_i$ modulo $\pi$ and $j$ the largest index with
+$\bar p_j\ne0$. Each entry of $\sum_i\bar p_ib_i$ is congruent modulo $\pi$ to the same entry of $\sum_ip_ib_i=cf$, hence
+divisible by $\pi$. So $f'=\pi^{-1}\sum_i\bar p_ib_i$ has polynomial entries, and $f'\in\Syz$ because
+$\pi\cdot\sum_lf'_lu_l=0$. By (4), $\deg f'\le(\deg\pi-1)+\mu_j-\deg\pi<\mu_j$. And $f'\notin V_{j-1}$, since its
+coordinate at $b_j$ is $\bar p_j/\pi\ne0$. This contradicts the choice of $b_j$. Hence $c$ is constant and
+$f=\sum_i(p_i/c)\,b_i$.
+
+\emph{(6) The defect.} By (2) and (5) every $f\in\Syz$ is $\sum_ih_ib_i$ for unique polynomials $h_i$, and by (4)
+$\deg f<k$ exactly when $\deg h_i<k-\mu_i$ for all $i$. So $r_k=\sum_i\max(0,k-\mu_i)$. The $\mu_i$ are determined by
+the function $k\mapsto r_k$, because $r_{k+1}-r_k$ is the number of $i$ with $\mu_i\le k$.
+
+\emph{(7) The sum.} Let $a_l=u_l/g$, so $\gcd(a_1,\dots,a_d)=1$ and $e=\max_l\deg a_l$. The space
+$\{\sum_lf_lu_l:\deg f_l<k\}=g\cdot\{\sum_lf_la_l:\deg f_l<k\}$ has dimension $kd-r_k$, which by (6) is
+$k+\sum_i\mu_i$ once $k\ge\mu_{d-1}$. We show that for large $k$ it equals $g\cdot\{p:\deg p<k+e\}$, of dimension $k+e$.
+One inclusion is clear from the degrees. For the other, choose polynomials $c_l$ with $\sum_lc_la_l=1$, let
+$C=\max_l\deg c_l$, and let $a_{l_0}$ have degree $e$. Given $p$ of degree below $k+e$, divide: $p=s\,a_{l_0}+\rho$ with
+$\deg\rho<e$ and $\deg s<k$. Then $p=\sum_lf_la_l$ with $f_l=\rho c_l$ for $l\ne l_0$ and $f_{l_0}=\rho c_{l_0}+s$, and
+all $f_l$ have degree below $k$ once $k\ge e+C$. Comparing dimensions, $\sum_i\mu_i=e$.
+\end{proof}
+
+\begin{corollary}[reading the classification]\label{reading}
+Let $u_1,\dots,u_d\in\F^m$ be inputs, not all zero, with indices $\mu_1\le\dots\le\mu_{d-1}$ as in Theorem
+\ref{structure}.
+\begin{enumerate}
+\item[\textup{(a)}] The inputs are jointly uniform at output length $k$ exactly when $k\le\mu_1$. So $\mu_1$ is the
+largest safe output length. It is found by linear algebra: it is the largest $k$ with $\rank M=kd$.
+\item[\textup{(b)}] $r_{k+1}-r_k$ is the number of indices $\mu_i\le k$. Once the inputs are bad, every further output
+symbol adds at least one to the defect, and for $k\ge\mu_{d-1}$ the $d$ outputs together carry exactly $k+e$ uniform
+symbols.
+\item[\textup{(c)}] $\mu_1\le e/(d-1)\le(m-1)/(d-1)$. So joint uniformity forces $(d-1)k\le m-1$, which is the count of
+Corollary \ref{count} again.
+\item[\textup{(d)}] For $d=2$ the single index is $\mu_1=e$ and $b_1=(b,-a)$: Theorem \ref{pairs}.
+\end{enumerate}
+\end{corollary}
+
+\begin{remark}[bad tuples of three or more inputs]
+By Theorem \ref{main}(ii) a tuple is bad exactly when it satisfies $\sum_lf_lu_l=0$ for some $f\neq0$ of degree below
+$k$, and $f$ may be taken with coprime entries (divide by their common factor). The obvious cases have some $f_l$
+constant: one input is a combination of the others with polynomial coefficients of degree below $k$, such as
+$u_3=u_1+u_2$ or $u_3=u_1+xu_2$. The other cases, with no constant $f_l$, are the analogue of the common-factor pairs of
+Corollary \ref{badpairs}(b) and cannot be recognised by inspecting the inputs one against another; computing $\mu_1$
+finds them. For $k=1$ only constant relations exist, so bad means linearly dependent; for $k\ge2$ linear independence is
+not enough.
+\end{remark}
+
+\begin{remark}[provenance of Theorem \ref{structure}]
+Theorems \ref{pairs} and \ref{structure} are published algebra and are not claimed as new. A basis as in Theorem
+\ref{structure} is a \emph{minimal basis} of $\Syz(u)$, also called a $\mu$-basis, and the $\mu_i$ are its minimal
+indices. The notion is due to Forney \cite{forney}. We use it as restated by Van Dooren and Dopico \cite[Section 2]{vdd},
+who attribute to \cite{forney} the characterization of minimal bases \cite[Theorem 2.2]{vdd} and the equality of the
+degree sums of dual minimal bases \cite[Theorem 2.6]{vdd}; the identity $\sum_i\mu_i=e$ is the case of one row of the
+latter. Hong, Hough and Kogan \cite[Proposition 4]{hhk} state, over an arbitrary field, the
+independence of the leading vectors (our step 3), the reduced representation (step 4) and the sum of the degrees
+(step 7). The matrix $M$ is, transposed, the Sylvester matrix $S_k$ of the $1\times d$ polynomial matrix $(u_1,\dots,u_d)$,
+and the formula for $r_k$ is the case of one row of \cite[Theorem 3.3]{vdd}, which is credited there to \cite{bkak}.
+The same paper proves that full rank of all $S_k$ is generic over the real and complex numbers \cite[Section 5]{vdd},
+the counterpart of Theorem \ref{random}. The proof is included to keep this document self-contained. Neither paper
+concerns hashing, random seeds or finite-field counts. What we did not find previously stated in the literature examined
+is the reading for hash outputs, Proposition \ref{defect}, which is a short step from the algebra. The counts over a
+finite field are the subject of Section 6, which says where they come from.
+\end{remark}
+
+\medskip
+\noindent\emph{Related statements in hashing and cryptography.} For one input, the identity of Lemma \ref{shift} is
+\cite[Lemma 10]{kraw95}: the hash of a message is the matrix of its shifts applied to the seed. The same paper bounds
+$P[As=b]$ for any matrix $A$ of full rank and a seed of small bias \cite[Theorem 5]{kraw95}, and applies both to one
+message at a time. The middle product of lattice cryptography has the same matrix form \cite[Lemma 3.2]{mplwe}. That
+$Su$ is uniform for one nonzero input is the universality of the Toeplitz family, which \cite{kraw94} attributes to
+\cite{mnt}; with a uniform offset the family is pairwise independent \cite[Proposition 2]{ermon}. For output lengths
+above the degrees of the inputs, \cite[Lemma 10]{lvv} computes the span of the shifts: it is the set of multiples of
+$g$ of degree below $k+\max_l\deg u_l$, so $D_k=k+e$ there, in agreement with Theorem \ref{structure}. Families that
+send any $t$ linearly independent inputs to jointly uniform outputs are defined in \cite[Definition 3.7]{bir}, where
+the Toeplitz family is named as a classical example for $t=1$; by Theorem \ref{main}(iv) it is not one for $t=2$
+when $k\ge2$.
+Reuse of one seed is analysed for inputs with entropy in \cite{cv} and, for extraction with a seed kept across
+blocks, in \cite{ma,huang,bach}; these concern random inputs, not fixed ones. We consulted the full text of these papers in
+the versions cited, and searched further for the statement. We found in none of them the joint law of the outputs on several fixed
+inputs under one seed, that is Theorem \ref{main}(i) to (iii) for $d\ge2$, nor the classification of this section at
+output lengths below the degrees of the inputs. This describes what we read; it is not a claim about the literature as
+a whole.
+
+\section{Do good inputs exist, and how common are they?}
+
+\begin{theorem}[existence]\label{existence}
+There are inputs $u_1,\dots,u_d\in\F^m$ whose outputs under one seed are jointly uniform if and only if
+\[ kd\le m+k-1. \]
+When this holds, $u_l=x^{(l-1)k}$ for $l=1,\dots,d$ is such a tuple: $Su_l=(t_{(l-1)k},\dots,t_{lk-1})$, so the outputs are
+disjoint blocks of the seed.
+\end{theorem}
+\begin{proof}
+Necessity is Corollary \ref{count}. If $kd\le m+k-1$ then $(d-1)k\le m-1$, so $x^{(l-1)k}$ has degree below $m$ for
+$l\le d$, and $(Su_l)_i=t_{i+(l-1)k}$ by the definition of $S$. The index $i+(l-1)k$ runs through $0,\dots,kd-1$ without
+repetition, and $kd-1\le n-1$.
+\end{proof}
+
+\noindent So the dimension count is the only obstruction to existence, over every finite field and for all $m,k,d$: the
+largest number of inputs that one seed can serve with jointly uniform outputs is $\lfloor(m+k-1)/k\rfloor$.
+
+\begin{remark}[at equality the seed is used up]
+If $D_k(u)=m+k-1$, the map $t\mapsto Y$ is injective: the outputs determine the seed, and the output on any further
+input is a fixed linear function of $Y$. This is the case for every jointly uniform tuple with $kd=m+k-1$. In general
+$m+k-1-D_k$ symbols of the seed remain undetermined.
+\end{remark}
+
+For random inputs the question is how often a tuple is bad. There are three answers below: an exact count for two
+inputs (Proposition \ref{paircount}) and a bound for any number of inputs (Theorem \ref{random}), both with elementary
+proofs that have been machine-checked, and the exact count for any number of inputs (Theorem \ref{exactcount}), which
+is derived from a published theorem.
+
+\begin{lemma}[primitive tuples]\label{primitive}
+Call $a\in\F[x]^d$ primitive if $\gcd(a_1,\dots,a_d)=1$. Every nonzero tuple is $g\cdot a$ for a unique monic polynomial
+$g$ and primitive $a$. The number $c_j$ of primitive tuples with $\max_l\deg a_l=j$ is $c_0=q^d-1$ and
+$c_j=(q^d-1)(q^d-q)\,q^{\,d(j-1)}$ for $j\ge1$.
+\end{lemma}
+\begin{proof}
+Take $g$ to be the monic greatest common divisor. Counting the nonzero tuples with entries of degree at most $E$ by the
+degree $j$ of their primitive part, and using that there are $(q^{E-j+1}-1)/(q-1)$ monic $g$ of degree at most $E-j$,
+\[ q^{\,d(E+1)}-1=\sum_{j=0}^{E}c_j\,\frac{q^{E-j+1}-1}{q-1}\qquad(E\ge0). \]
+In generating functions, $\sum_E(q^{d(E+1)}-1)z^E=\dfrac{q^d-1}{(1-q^dz)(1-z)}$ and
+$\sum_j\dfrac{q^{j+1}-1}{q-1}z^j=\dfrac1{(1-z)(1-qz)}$, so $\sum_jc_jz^j=(q^d-1)\dfrac{1-qz}{1-q^dz}$, whose coefficients
+are the stated numbers.
+\end{proof}
+
+\begin{proposition}[pairs: exact count]\label{paircount}
+For $1\le k\le m-1$ the number of pairs $(u_1,u_2)\in\F^m\times\F^m$ with jointly uniform outputs is
+$(q^m-q^k)(q^m-q^{k-1})$. Two independent uniform inputs are therefore jointly uniform with probability
+\[ \bigl(1-q^{\,k-m}\bigr)\bigl(1-q^{\,k-1-m}\bigr). \]
+At the boundary $k=m-1$ of the dimension count this is $(1-q^{-1})(1-q^{-2})$, which is $3/8$ for $q=2$.
+\end{proposition}
+\begin{proof}
+By Theorem \ref{pairs} a nonzero pair $g\cdot(a,b)$, with $g$ monic and $(a,b)$ primitive of degree $e$, is jointly
+uniform exactly when $e\ge k$, and its entries have degree below $m$ exactly when $\deg g\le m-1-e$. By Lemma
+\ref{primitive} with $d=2$, $c_e=(q^2-1)(q-1)q^{2e-1}$ for $e\ge1$, so the number of good pairs is
+\[ \sum_{e=k}^{m-1}c_e\,\frac{q^{m-e}-1}{q-1}=(q^2-1)\sum_{e=k}^{m-1}\bigl(q^{m+e-1}-q^{2e-1}\bigr)
+=(q+1)q^{m-1}(q^m-q^k)-\frac{q^{2m}-q^{2k}}{q}, \]
+which equals $q^{2m}-q^{m+k}-q^{m+k-1}+q^{2k-1}=(q^m-q^k)(q^m-q^{k-1})$.
+\end{proof}
+
+\begin{lemma}[solutions of a primitive relation]\label{solutions}
+Let $a\in\F[x]^d$ be primitive with $\max_l\deg a_l=j$, and let $m\ge j$. The number of tuples $u$ of polynomials of
+degree below $m$ with $a_1u_1+\dots+a_du_d=0$ is $q^{\,(d-1)m-j}$.
+\end{lemma}
+\begin{proof}
+These $u$ form the space $R_m(a)$. By Theorem \ref{structure}, applied to the tuple $a$, its dimension is
+$\sum_i\max(0,m-\nu_i)$ for $d-1$ integers $\nu_i\ge0$ whose sum is $j$, because $\gcd(a)=1$. Each $\nu_i\le j\le m$, so
+the dimension is $(d-1)m-j$.
+\end{proof}
+
+\begin{theorem}[random inputs]\label{random}
+Let $u_1,\dots,u_d$ be independent and uniform on $\F^m$, and let $m\ge k-1$. Then
+\[ P\bigl[(Su_1,\dots,Su_d)\ \text{is not uniform}\bigr]\ \le\ \frac{q^d-1}{q-1}\;q^{\,(d-1)(k-1)-m}\ <\ \frac{q}{q-1}\;q^{\,(d-1)k-m}. \]
+The bound is below $1$ whenever $kd\le m+k-1$, and every additional symbol of input length divides it by $q$.
+\end{theorem}
+\begin{proof}
+If the tuple is bad, $R_k(u)$ contains a nonzero $f$; dividing $f$ by the greatest common divisor of its entries gives
+a primitive relation of degree $j\le k-1\le m$. By Lemma \ref{solutions} a fixed primitive $a$ of degree $j$ is a relation
+of $u$ with probability $q^{(d-1)m-j}/q^{dm}=q^{-m-j}$, and the $q-1$ nonzero multiples of $a$ give the same event. By
+Lemma \ref{primitive} and the union bound the probability is at most
+\[ q^{-m}\sum_{j=0}^{k-1}\frac{c_j}{q-1}\,q^{-j}
+=q^{-m}\,\frac{q^d-1}{q-1}\Bigl[1+(q^{d-1}-1)\sum_{j=1}^{k-1}q^{(d-1)(j-1)}\Bigr]
+=\frac{q^d-1}{q-1}\;q^{\,(d-1)(k-1)-m}. \]
+The second inequality is $q^d-1<q^d$. If $kd\le m+k-1$ then $m\ge(d-1)(k-1)+d$ and the bound is at most
+$(q^d-1)/((q-1)q^d)<1$.
+\end{proof}
+
+\noindent For $d=2$ the bound is $q^{k-m}+q^{k-1-m}$, which exceeds the exact value of Proposition \ref{paircount} by
+only $q^{2k-2m-1}$; so the bound is sharp to first order. The exact value is known for every $d$. It follows from a
+count of subspaces published by Bender, Coley, Robbins and Rumsey \cite{bcrr}, which we recall first.
+
+Let $A$ be a linear operator on a vector space $V$ of dimension $N$ over $\F$. For a subspace $W$ put $W_{(0)}=0$ and
+$W_{(j)}=W+AW+\dots+A^{j-1}W$. The \emph{dimension sequence} of $W$ is $(j_1,j_2,\dots)$ with
+$j_i=\dim W_{(i)}-\dim W_{(i-1)}$. It is weakly decreasing \cite[Section 1]{bcrr}, and $j_i\le j_1=\dim W$. Call $W$
+\emph{$k$-free} if $\dim W_{(k)}=k\dim W$, that is, if $j_1=\dots=j_k=\dim W$. A \emph{shift operator} is a nilpotent
+operator whose kernel has dimension one.
+
+\begin{lemma}[free subspaces of a shift operator]\label{shiftcount}
+Let $A$ be a shift operator on a space of dimension $N$ and let $kd\le N$. The number of $k$-free subspaces of
+dimension $d$ is $q^{\,(k-1)d^2}\,\qbin{N-(k-1)d}{d}$.
+\end{lemma}
+\begin{proof}
+By \cite[Theorem 1]{bcrr} the number of subspaces with dimension sequence $j=(j_1,j_2,\dots)$ is
+\[ C_N(j)=\prod_{i\ge2}q^{\,j_i^2}\,\qbin{j_{i-1}}{j_i} \]
+if $j$ is weakly decreasing with sum at most $N$, and $0$ otherwise. A $k$-free subspace of dimension $d$ has a sequence
+that begins with $k$ entries $d$; write it $(d,\dots,d,\nu)$. The $k-1$ factors with $j_{i-1}=j_i=d$ are $q^{d^2}$, and
+the remaining factors are those of the sequence $(d,\nu)$, so
+\[ C_N(d,\dots,d,\nu)=q^{\,(k-1)d^2}\,C_{N'}(d,\nu),\qquad N'=N-(k-1)d, \]
+the condition on the sum being $d+\sum_i\nu_i\le N'$ on both sides. Every $d$-dimensional subspace of a space of
+dimension $N'$ has exactly one dimension sequence, so the numbers $C_{N'}(d,\nu)$ add up to $\qbin{N'}{d}$.
+\end{proof}
+
+\begin{theorem}[exact count]\label{exactcount}
+If $(d-1)k\le m-1$, the number of $d$-tuples of inputs in $\F^m$ with jointly uniform outputs is
+\[ \prod_{i=0}^{d-1}\bigl(q^m-q^{\,(d-1)k-i}\bigr). \]
+Equivalently, the number of $d$-dimensional subspaces $U$ of the polynomials of degree below $m$ for which the sum
+$U+xU+\dots+x^{k-1}U$ is direct is $q^{\,d(d-1)(k-1)}\,\qbin{m-(d-1)(k-1)}{d}$; and $d$ independent uniform inputs of
+length $m$ are jointly uniform at output length $k$ with probability $\prod_{i=0}^{d-1}\bigl(1-q^{\,(d-1)k-i-m}\bigr)$,
+which is the probability that $d$ random vectors of length $m-(d-1)(k-1)$ are linearly independent. If $(d-1)k>m-1$
+there is no such tuple, by Theorem \ref{existence}.
+\end{theorem}
+\begin{proof}
+Let $n=m+k-1$ and $R=\F[x]/(x^n)$, with basis $1,x,\dots,x^{n-1}$. Multiplication by $x$ is a shift operator on $R$; its
+kernel is $\F x^{n-1}$. Let $P\subseteq R$ be the span of $1,\dots,x^{m-1}$, the polynomials of degree below $m$.
+
+\emph{(1) Tuples and subspaces.} For $u_1,\dots,u_d\in P$ the products $x^iu_l$ with $i<k$ have degree below $n$, so they
+are linearly independent in $R$ exactly when they are in $\F[x]$. By Theorem \ref{main}(ii), the tuple is jointly
+uniform exactly when $u_1,\dots,u_d$ is a basis of a $k$-free subspace of $R$ that lies in $P$. A space of dimension $d$
+has $\prod_{i<d}(q^d-q^i)$ ordered bases. So the number of jointly uniform tuples is $c\cdot\prod_{i<d}(q^d-q^i)$, where
+$c$ is the number of $k$-free $d$-dimensional subspaces of $R$ contained in $P$.
+
+\emph{(2) A pairing.} For $\alpha,\gamma\in R$ let $B(\alpha,\gamma)$ be the coefficient of $x^{n-1}$ in $\alpha\gamma$.
+This is a symmetric bilinear form with $B(\alpha\beta,\gamma)=B(\alpha,\beta\gamma)$ and $B(x^i,\gamma)=\gamma_{n-1-i}$.
+Hence it is nondegenerate; $\gamma\in P$ exactly when $B(x^i,\gamma)=0$ for $0\le i\le k-2$; and $\alpha$ is a unit of $R$
+exactly when $B(x^{n-1},\alpha)=\alpha_0$ is not zero. For a subspace $W$ of $R$ it follows that
+\[ \{\alpha\in R:\ \alpha W\subseteq P\}=\{\alpha:\ B(x^iw,\alpha)=0\ \text{for all } i\le k-2,\ w\in W\}
+=W_{(k-1)}^{\ \perp}, \]
+a subspace of dimension $n-\dim W_{(k-1)}$.
+
+\emph{(3) Units that move $W$ into $P$.} Let $W$ be $k$-free of dimension $d$. Then $\dim W_{(k-1)}=(k-1)d$, and
+multiplication by $x$ is injective on $W_{(k-1)}$, because $W_{(k)}=W+xW_{(k-1)}$ has dimension $kd$. So
+$x^{n-1}\notin W_{(k-1)}$, the space $W_{(k-1)}+\F x^{n-1}$ has dimension $(k-1)d+1$, and by (2) the number of units
+$\alpha$ with $\alpha W\subseteq P$ is
+\[ \bigl|W_{(k-1)}^{\ \perp}\bigr|-\bigl|(W_{(k-1)}+\F x^{n-1})^{\perp}\bigr|=q^{\,n-(k-1)d}-q^{\,n-(k-1)d-1}. \]
+
+\emph{(4) Double count.} If $\alpha$ is a unit then $(\alpha W)_{(j)}=\alpha\,W_{(j)}$ for every $j$, so $\alpha W$ is
+$k$-free exactly when $W$ is. Count the pairs $(W,\alpha)$ in which $W$ is a $k$-free $d$-dimensional subspace of $R$
+and $\alpha$ is a unit with $\alpha W\subseteq P$. By (3) and Lemma \ref{shiftcount} there are
+$s\,(q-1)\,q^{\,n-(k-1)d-1}$ of them, where $s=q^{(k-1)d^2}\qbin{n-(k-1)d}{d}$. On the other hand
+$(W,\alpha)\mapsto(\alpha W,\alpha)$ is a bijection onto the pairs made of a $k$-free $d$-dimensional subspace
+contained in $P$ and a unit, and $R$ has $(q-1)q^{n-1}$ units; so there are $c\,(q-1)\,q^{\,n-1}$ of them. Therefore
+\[ c=s\,q^{-(k-1)d}=q^{\,d(d-1)(k-1)}\,\qbin{m-(d-1)(k-1)}{d},\qquad\text{since } n-(k-1)d=m-(d-1)(k-1). \]
+
+\emph{(5) The product.} Put $L=m-(d-1)(k-1)$. Then $\qbin{L}{d}\prod_{i<d}(q^d-q^i)=\prod_{i<d}(q^L-q^i)$, the number of
+linearly independent $d$-tuples in $\F^L$. So the number of jointly uniform tuples is
+\[ q^{\,d(d-1)(k-1)}\prod_{i=0}^{d-1}(q^L-q^i)=\prod_{i=0}^{d-1}\bigl(q^m-q^{\,(d-1)(k-1)+i}\bigr), \]
+which is the stated product with $i$ replaced by $d-1-i$. Dividing by $q^{md}$ gives $\prod_{i<d}(1-q^{\,i-L})$.
+\end{proof}
+
+\noindent\emph{A second derivation.} The other formula of \cite{bcrr} gives the same number. Replace $R$ by the field
+$K=\F[x]/(f)$ with $f$ irreducible of degree $n$; multiplication by $x$ is then a \emph{simple} operator, one with no
+invariant subspaces other than $0$ and $K$. Step (1) is unchanged. In step (2), $B(x^i,\gamma)$ is now $\gamma_{n-1-i}$
+plus a combination of the $\gamma_j$ with $j>n-1-i$, which describes $P$ in the same way. Every nonzero $\alpha$ is a
+unit, and there are $q^{\,n-(k-1)d}-1$ of them with $\alpha W\subseteq P$. By \cite[Theorem 2]{bcrr}, summed as in
+Lemma \ref{shiftcount}, the number of $k$-free $d$-dimensional subspaces of $K$ is
+$\frac{q^n-1}{q^d-1}\,q^{\,d(d-1)(k-1)}\,\qbin{n-(k-1)d-1}{d-1}$, and the double count returns the same $c$. That
+multiplication by the elements of $K$ preserves dimension sequences is the remark with which \cite[Section 4]{bcrr}
+begins.
+
+\medskip
+\noindent\emph{Provenance and checks.} The problem of counting subspaces by dimension sequence was posed in
+\cite{bcrr}, which solves it for shift operators and for simple operators. Ram \cite{ramsigma} solves it for every
+operator, and gives the number of $k$-free subspaces of an arbitrary operator as a scalar product of symmetric
+functions \cite[Corollary 6.5]{ramsigma}. The closed form of Lemma \ref{shiftcount} is also
+\cite[Corollary 4.7]{aggram}, and the count for simple operators used in the second derivation is
+\cite[Corollary 3.4]{chentseng}; both are stated there as counts of chains of subspaces. What Theorem
+\ref{exactcount} adds to these is steps (2) to (4), the passage from all $k$-free subspaces to those of bounded
+degree, which is the case that describes a Toeplitz matrix. We did not find the count for bounded degree stated in
+\cite{bcrr,ramsigma,aggram,chentseng}; whether it is stated elsewhere is a question for a reader who knows this
+literature. In earlier versions of this document the formula was a conjecture, supported by enumerating every
+subspace for $d=3$ and $d=4$ in 18 parameter sets over $\F_2$, $\F_3$ and $\F_5$, about $3.9$ million subspaces (13
+sets in the default run of the accompanying script, all 18 with \texttt{-{}-long}). The script now also compares both
+formulas of \cite{bcrr} and both double counts with enumeration in small spaces.
+
+\subsection*{Three shorter proofs, found while formalizing}
+
+\begin{remark}[second proof of Proposition \ref{paircount}; this is the proof that was formalized]\label{duality}
+Say that $f\in\F[x]^2$ is a relation of $u\in\F[x]^2$ if $f_1u_1+f_2u_2=0$. The condition is symmetric: then $u$ is a
+relation of $f$.
+
+\emph{Duality.} Let $u=g\cdot(a,b)$ be nonzero with $a,b$ coprime, and let $f\ne0$ be a relation of $u$. By Theorem
+\ref{pairs}, $f=h\cdot(b,-a)$ with $h\ne0$, and $b,-a$ are coprime. So $f$ and $u$ have the same $e$, and by Theorem
+\ref{pairs} they are jointly uniform at exactly the same output lengths.
+
+\emph{Double counting.} For $k\ge0$ let $E_k(N)$ be the set of nonzero pairs of polynomials of degree below $N$ that are
+jointly uniform at output length $k$ and not at $k+1$, that is, with $e=k$. Count the pairs $(u,f)$ with $u\in E_k(m)$,
+$f\in E_k(k+1)$ and $f$ a relation of $u$. For fixed $u\in E_k(m)$ the relations of degree below $k+1$ form a space of
+dimension $(k+1)-k=1$, and by duality its $q-1$ nonzero elements all lie in $E_k(k+1)$. For fixed $f\in E_k(k+1)$ the
+relations of degree below $m$ form a space of dimension $\max(0,m-k)$, and its nonzero elements all lie in $E_k(m)$. Hence
+\[ |E_k(m)|\,(q-1)=|E_k(k+1)|\,\bigl(q^{\max(0,\,m-k)}-1\bigr). \]
+
+\emph{Recursion.} Let $G(m,k)$ be the number of pairs of inputs of length $m$ that are jointly uniform at output length
+$k$. Joint uniformity at $k+1$ implies it at $k$, every pair is jointly uniform at $k=0$, and the zero pair is not for
+$k\ge1$. So $G(m,0)=q^{2m}$, $G(m,0)-G(m,1)=|E_0(m)|+1$ and $G(m,k)-G(m,k+1)=|E_k(m)|$ for $k\ge1$. By Corollary
+\ref{count}, $G(k+1,k+1)=0$, so $|E_0(1)|=q^2-1$ and $|E_k(k+1)|=G(k+1,k)$ for $k\ge1$. The first gives
+$|E_0(m)|=(q+1)(q^m-1)$ and $G(m,1)=(q^m-q)(q^m-1)$. If $G(m,k)=(q^m-q^k)(q^m-q^{k-1})$ for all $m\ge k$, then
+$|E_k(k+1)|=q^{2k-1}(q-1)(q^2-1)$, so $|E_k(m)|=q^{k-1}(q^2-1)(q^m-q^k)$ and
+$G(m,k+1)=(q^m-q^k)(q^m-q^{k-1})-q^{k-1}(q^2-1)(q^m-q^k)=(q^m-q^{k+1})(q^m-q^k)$ for all $m\ge k+1$. By induction the
+formula of Proposition \ref{paircount} holds for $1\le k\le m$; at $k=m$ it gives $0$.
+\end{remark}
+
+\begin{remark}[direct proof of Lemma \ref{solutions}; this is the proof that was formalized]\label{directsolutions}
+Lemma \ref{solutions} does not need Theorem \ref{structure}. Let $\sum_lw_la_l=1$, let $a_{l_0}\ne0$ have degree
+$j=\max_l\deg a_l$, let $m\ge j$, and let $p$ be any polynomial of degree below $m+j$. For $l\ne l_0$ let $v_l$ be the
+remainder of $p\,w_l$ modulo $a_{l_0}$, of degree below $j\le m$. Put $T=p-\sum_{l\ne l_0}v_la_l$. Since
+$p=\sum_lp\,w_la_l$ and each $p\,w_l-v_l$ is a multiple of $a_{l_0}$, the polynomial $T$ is a multiple of $a_{l_0}$; and
+$\deg T<m+j$, because $\deg(v_la_l)<2j\le m+j$. So $v_{l_0}=T/a_{l_0}$ has degree below $m$, and $p=\sum_lv_la_l$. Thus
+$u\mapsto\sum_lu_la_l$ maps the tuples of polynomials of degree below $m$ onto the polynomials of degree below $m+j$,
+and its kernel has $q^{\,dm-(m+j)}=q^{\,(d-1)m-j}$ elements.
+\end{remark}
+
+\begin{remark}[Theorem \ref{random} without Lemma \ref{primitive}; this is the proof that was formalized]\label{nolemma4}
+The proof of Theorem \ref{random} uses Lemma \ref{primitive} only through the sum
+$\sum_{j<k}c_jq^{-j}=(q^d-1)\,q^{(d-1)(k-1)}$, and an upper bound for that sum is enough. Let $k=K+1$, and call a tuple
+of polynomials of degree at most $K$ \emph{top} if some entry has degree exactly $K$; there are $q^{dK}(q^d-1)$ top
+tuples.
+
+\emph{Uniqueness.} A tuple is a monic multiple $h\cdot f$ of at most one primitive tuple $f$. Indeed, let $hf=h'f'$ with
+$h,h'$ monic and $\sum_lw_lf_l=\sum_lw'_lf'_l=1$. Then $h=\sum_lw_l\,hf_l=h's$ and $h'=hs'$ with $s=\sum_lw_lf'_l$ and
+$s'=\sum_lw'_lf_l$. So $ss'=1$, and $s$ is monic because $h$ and $h'$ are; hence $s=1$, $h=h'$ and $f=f'$.
+
+\emph{Multiples.} A primitive tuple $f$ of height $j\le K$ has $q^{K-j}$ monic multiples that are top, one for each
+monic $h$ of degree $K-j$.
+
+Counting the pairs ($f$ primitive of degree at most $K$, top monic multiple of $f$) both ways,
+\[ \sum_{f}q^{\,K-j(f)}\ \le\ q^{dK}(q^d-1). \]
+(Equality holds, by the decomposition of Lemma \ref{primitive}; it is not needed.) By Lemma \ref{solutions} the
+solutions $u$ of a primitive $f$ number $N_f$ with $N_f\,q^{\,m+j(f)}=q^{dm}$, and every bad tuple $u$ is a solution of
+at least $q-1$ primitive tuples $f$. So, with $B$ the number of bad tuples,
+\[ (q-1)\,B\,q^{\,m+K}\ \le\ \sum_fN_f\,q^{\,m+K}=q^{dm}\sum_fq^{\,K-j(f)}\ \le\ q^{dm}\,q^{dK}(q^d-1), \]
+which is the bound of Theorem \ref{random} after division by $(q-1)\,q^{\,m+K}\,q^{dm}$.
+\end{remark}
+
+\section{Beyond Toeplitz: the general principle}
+
+Nothing in Lemmas \ref{image} and \ref{dist} is special to Toeplitz matrices. What they need is that the matrix depends
+linearly on its seed.
+
+\begin{theorem}[seed-linear families]\label{general}
+Let $T$ and $V$ be finite-dimensional vector spaces over $\F$, let $t\mapsto S(t)$ be an $\F$-linear map from $T$ to the
+linear maps $V\to\F^k$, and let $t$ be uniform on $T$. For $u_1,\dots,u_d\in V$ let
+\[ R=\Bigl\{\lambda\in\F^{kd}\ :\ \sum_{l,i}\lambda_{l,i}\,\bigl(S(t)u_l\bigr)_i=0\ \text{ for every } t\in T\Bigr\}. \]
+Then $(S(t)u_1,\dots,S(t)u_d)$ is uniform on a linear subspace of $\F^{kd}$ of codimension $r=\dim R$, at distance
+$1-q^{-r}$ from uniform.
+
+Suppose moreover that $A$ is an $\F$-algebra, $V\subseteq A$, that $b_0,\dots,b_{k-1}\in A$ are linearly independent with
+span $B$, that $W\subseteq A$ is a finite-dimensional subspace containing all products $b_iv$ with $v\in V$, that $T$ is the
+dual space of $W$, and that $(S(t)v)_i=t(b_iv)$. Then $\lambda\mapsto(\sum_i\lambda_{l,i}b_i)_l$ identifies $R$ with
+\[ \{\,f\in B^d\ :\ f_1u_1+\dots+f_du_d=0\ \text{ in } A\,\}. \]
+\end{theorem}
+\begin{proof}
+The outputs are a linear function of $t$, so by Lemma \ref{image} they are uniform on the image of that function. A
+linear functional $\lambda$ vanishes on the image exactly when $\lambda\in R$, so the image has codimension $\dim R$;
+Lemma \ref{dist} gives the distance. In the second situation
+$\sum_{l,i}\lambda_{l,i}\,t(b_iu_l)=t(\sum_lf_lu_l)$ with $f_l=\sum_i\lambda_{l,i}b_i$, and an element of $W$ on which every
+$t\in W^*$ vanishes is zero.
+\end{proof}
+
+\noindent So for every family of this kind statistical dependence among outputs is exactly a space of algebraic relations
+among inputs, with coefficients restricted to $B$. Only the algebra changes:
+
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}p{0.29\linewidth}>{\raggedright\arraybackslash}p{0.37\linewidth}@{}}
+\toprule
+Family & Algebra $A$; coefficients $B$ & Relations among inputs \\
+\midrule
+Hankel, Toeplitz & $\F[x]$; degree below $k$ & Theorem \ref{main}; $d-1$ indices (Theorem \ref{structure}) \\[2pt]
+Cyclic (circulant) rows & $\F[x]/(x^N-1)$; degree below $k$ & modulo $x^N-1$. One input: $r=\max(0,\,k-N+\deg\gcd(u,x^N-1))$, which recovers an earlier output of the AARD protocol \cite{aard} \\[2pt]
+Negacyclic rows & $\F[x]/(x^N+1)$; degree below $k$ & modulo $x^N+1$ \\[2pt]
+Entries from a fixed linear recurrence with characteristic polynomial $P$ & $\F[x]/(P)$; degree below $k$ & modulo $P$ \\[2pt]
+Multiplication in $\F_{q^N}$, $k$ output coordinates & $\F_{q^N}$; a $k$-dimensional subspace & linear dependence of the inputs with coefficients in $B$ \\[2pt]
+Multi-index Hankel (moment) matrices & $\F[x_1,\dots,x_s]$; monomials of bounded degree & syzygies of bounded degree in several variables \\[2pt]
+Unstructured uniform matrix & none & $\F$-linear dependence only: $r=k\,(d-\rank(u_1,\dots,u_d))$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent Three comments on how far this goes.
+
+\emph{What is already available.} Over $\F[x]$ the theory is complete: the relation module is free and $d-1$ integers
+describe the dependence at every output length. For a quotient $\F[x]/(P)$ the relations of $u_1,\dots,u_d$ modulo $P$ are
+the relations of $(u_1,\dots,u_d,P)$ over $\F[x]$ with the last coefficient unrestricted, so the same minimal-basis tools
+apply with unequal degree bounds. In several variables the relation modules are no longer free and no fixed number of
+indices suffices; the defect is a Hilbert function, computable by Gr\"obner bases.
+
+\emph{What would be new.} The algebra on the right-hand side is classical and published \cite{forney,bkak,vdd,hhk}. What
+a broader theory would add is the dictionary itself, used systematically: for each structured family, the exact joint law of the outputs on related
+inputs, the largest safe output length of a given tuple, the number of inputs a seed can serve, and the share of bad
+tuples. Sections 5 and 6 do this for the Toeplitz family. We did not find it stated in the hashing and cryptography papers we read, which are listed at the end of Section 5;
+the open question for a reviewer is whether it has been stated in any established literature.
+
+\emph{What it does not reach.} Theorem \ref{general} needs linearity in the seed. It says nothing about sparse matrices
+with random positions, about inputs that are random with limited entropy rather than fixed, or about an adversary who
+sees outputs. It is a statement about a probability distribution and is not by itself a security claim.
+
+\section{An application: one key, many connections}\label{application}
+
+Network cards use a Toeplitz hash with one seed on many inputs. To spread incoming connections over receive queues
+(receive-side scaling), a card hashes the addresses and ports of each packet to 32 bits under a 40-byte key that stays
+fixed, and the lowest bits of the hash select an entry in a table of queues \cite{msrss,dpdk}. For each input bit that is
+set, the hash adds the 32-bit window of the key that starts at that bit \cite{msrss}; so output bit $i$ is
+$\sum_jt_{i+j}u_j$ over $\F_2$, where $t$ is the key and $u$ the input. This is the matrix $S$ of Section 1 with $q=2$,
+and the $k$ lowest bits of the hash are $k$ consecutive rows of it: again a Toeplitz hash, with seed
+$t_{32-k},t_{33-k},\dots$ We take $k=7$, a table of 128 entries as in the example of \cite{dpdk}, and $m=96$, two IPv4
+addresses and two ports, and call the 7 bits the \emph{queue number} of a connection. All probabilities are over a
+uniformly random key.
+
+\emph{(a) Random connections.} By Theorem \ref{exactcount}, $N$ random connections have jointly uniform queue numbers
+with probability $\prod_{i<N}\bigl(1-2^{\,7(N-1)-i-96}\bigr)$, which is $1-2.3\cdot10^{-10}$ for $N=10$, $0.999996$ for
+$N=12$, $0.99951$ for $N=13$ and $0.93879$ for $N=14$. By Theorem \ref{existence}, no 15 connections have jointly
+uniform queue numbers.
+
+\emph{(b) One client, one server.} Connections that differ only in the source port have differences in a window of 16
+bits, and since the hash is linear their queue numbers relative to the first connection are the hashes of the
+differences. By Corollary \ref{count}, applied in the window, these can be jointly uniform for at most three
+differences, that is for four connections. For random ports they are jointly uniform with probability $0.9971$ for
+three connections and $0.6152$ for four (Theorem \ref{exactcount} with $m=16$). The sixteen ports $40000,\dots,40015$
+have differences spanned by four adjacent bits, for which $D_7=10$ where jointly uniform hashes would have $28$: by
+Theorem \ref{main}(i), all sixteen connections fall on one queue with probability $2^{-10}$, against $2^{-105}$ for
+independent queue numbers.
+
+\emph{(c) A hidden relation.} Let $A,B,C$ be three connections with $f_1A+f_2B+f_3C=0$ for
+$f=(x^4+x+1,\ x^4+x^3+1,\ x^3+x+1)$ and no relation of lower degree; the accompanying script constructs such a triple
+with ordinary addresses and ports. Each pair has $D_7=14$, so any two of the queue numbers are jointly uniform. The
+triple has $D_7=18$ where joint uniformity needs $21$: by Proposition \ref{defect}, the relations $f$, $xf$ and $x^2f$
+are three parity equations among the 21 queue bits that hold for every key. So the queues of $A$ and $B$ leave $C$
+exactly 16 of the 128 queues, although $C$ is independent of each of them.
+
+\emph{What uses the rule in the form given here.} The ranks in (b) and (c) can be computed from the published algebra.
+That such a rank determines the joint law of the queue numbers is Theorem \ref{main}, which for one input is
+\cite[Lemma 10]{kraw95}. The probabilities in (a) and (b) cannot be read from that algebra, which shows full rank for
+generic inputs over the real and complex numbers \cite[Section 5]{vdd}; over $\F_2$ they are Theorem
+\ref{exactcount}.
+
+The file \texttt{rss\_seed\_reuse\_example.py} implements the hash, reproduces the published verification values
+\cite{msrss}, and uses it to check (a) to (c): the probabilities $0.93879$ and $0.6152$ against 20,000 sampled sets
+each, the probability $2^{-10}$ against 200,000 random keys, and the equations of (c) against 400,000 random keys.
+These are statements about a random key, whereas a card keeps one key; they describe how connections are spread and
+are not a security claim. Where the table sends its 128 entries to fewer queues, they apply to the table entry.
+
+\section{Verification}
+
+Three plain Python files accompany this document and use no packages. The first two enumerate every seed, or
+every input; the third, \texttt{rss\_seed\_reuse\_example.py}, checks the application and is described in Section 8.
+The first, \texttt{verify\_toeplitz.py}, tests Theorem \ref{main} in 476 cases over $\F_2$, $\F_3$ and $\F_5$.
+The second,\\ \texttt{verify\_toeplitz\_structure.py}, tests Sections 5 to 7: Proposition \ref{defect} on 150 tuples; Theorem \ref{pairs}
+on every one of 2,698 pairs at every output length (13,355 pairs with the option \texttt{-{}-long}); Theorem
+\ref{structure} on about 270 tuples of two to four inputs; Theorem \ref{existence} for 675 choices of $(q,m,k,d)$; Proposition
+\ref{paircount}, Lemmas \ref{primitive} and \ref{solutions} and Theorem \ref{random} by exhaustive counts; Theorem
+\ref{exactcount} as described after its proof, together with the two published formulas its proof uses, on every
+subspace of five small spaces (6,134 subspaces; seven spaces and 36,464 subspaces with \texttt{-{}-long}); and
+Theorem \ref{general} for cyclic and negacyclic matrices in 180 cases. Every check returned no mismatch. These computations test the statements on small cases; they do not replace a reading of the
+proofs.
+
+\subsection*{Machine-checked proofs}
+The results listed below have been formalized in the Lean 4 proof assistant \cite{lean4} with its mathematical library
+Mathlib \cite{mathlib} (Lean 4.14.0, Mathlib v4.14.0; six files, 2,303 lines, supplied with this document). The formal
+proofs were written with the AI model named in the declaration below and were then checked by the Lean kernel. The two
+roles are separate: the kernel is a small program that accepts a proof only if every step follows from the definitions
+and axioms, so the correctness of a checked proof does not depend on how it was written. The formalization contains no
+\texttt{sorry} (Lean's marker for an unproved step), and the command \texttt{\#print axioms}, run on each of the 30
+theorems listed in the file \texttt{Check.lean}, reports only Lean's three standard axioms: \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}. The formalization covers:
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item Lemmas \ref{shift}, \ref{image} and \ref{dist}, and Theorem \ref{main} in full, including the distances in (i),
+(iii) and (iv);
+\item Corollaries \ref{one} and \ref{count}, and Proposition \ref{defect};
+\item Theorem \ref{pairs} in full: the relation space, the defect and the rank;
+\item Theorem \ref{existence};
+\item Proposition \ref{paircount}, by the argument of Remark \ref{duality};
+\item Lemma \ref{solutions}, by the argument of Remark \ref{directsolutions}, with ``primitive'' stated as
+$\sum_lw_la_l=1$;
+\item Theorem \ref{random}, for $d\ge1$ and $m\ge k-1\ge0$, by the argument of Remark \ref{nolemma4};
+\item Theorem \ref{general}: the first half as stated, and for the second half the correspondence between equations
+among outputs and relations with coefficients in $B$.
+\end{itemize}
+In the formal statements ``jointly uniform'' is surjectivity of the map from seeds to outputs, which by the formal
+version of Lemma \ref{image} means that every value has the same number of preimages. Not formalized: Theorem
+\ref{structure} and its corollary, the exact count of Lemma \ref{primitive}, and Lemma \ref{shiftcount} with Theorem
+\ref{exactcount}, which rest on the published theorem \cite[Theorem 1]{bcrr}; nothing formalized depends on any of
+these. A formal proof guarantees that
+the formal statements follow from the definitions; whether those statements say what this document means is for the
+reader to judge, and the definitions and statements are short. The file \texttt{README.md} in the Lean project matches
+each result to its formal name.
+
+\section*{Declaration on the use of AI tools}
+The author used the language model Claude Mythos 5.2 (Anthropic) for the following tasks: running the author's AARD
+generator architecture; drafting and revising the proofs and the text of this document; writing the Lean formalization
+and the test scripts described in Sections 8 and 9, and running them; and searching the literature. The AARD architecture
+(Arithmetic Abstraction and Relational Discovery) is the author's own work, is proprietary, and was not built with this
+model; it is not described here. The author is responsible for the content of this document.
+
+\begin{thebibliography}{99}\small
+\bibitem{forney} G.~D.~Forney, Jr., Minimal bases of rational vector spaces, with applications to multivariable linear
+systems, \emph{SIAM J.\ Control} 13 (1975), 493--520.
+\bibitem{bkak} R.~R.~Bitmead, S.-Y.~Kung, B.~D.~O.~Anderson, T.~Kailath, Greatest common divisors via generalized
+Sylvester and Bezout matrices, \emph{IEEE Trans.\ Automat.\ Control} 23 (1978), 1043--1047.
+\bibitem{vdd} P.~Van Dooren, F.~M.~Dopico, Robustness and perturbations of minimal bases, arXiv:1612.03793.
+\bibitem{hhk} H.~Hong, Z.~Hough, I.~A.~Kogan, Algorithm for computing $\mu$-bases of univariate polynomials,
+arXiv:1603.04813.
+\bibitem{lean4} L.~de Moura, S.~Ullrich, The Lean 4 theorem prover and programming language, in \emph{Automated
+Deduction -- CADE 28}, Lecture Notes in Computer Science 12699, Springer, 2021, 625--635.
+\bibitem{mathlib} The mathlib Community, The Lean mathematical library, in \emph{Proceedings of CPP 2020}, ACM, 2020,
+367--381.
+\bibitem{bcrr} E.~A.~Bender, R.~Coley, D.~P.~Robbins, H.~Rumsey, Jr., Enumeration of subspaces by dimension sequence,
+\emph{J.\ Combin.\ Theory Ser.\ A} 59 (1992), 1--11.
+\bibitem{ramsigma} S.~Ram, Subspace profiles over finite fields and $q$-Whittaker expansions of symmetric functions,
+\emph{Forum Math.\ Sigma} 14 (2026), e48; arXiv:2309.16607. See also S.~Ram, Simple operators and $q$-Whittaker
+coefficients of power sum symmetric functions, arXiv:2411.16485, for another proof of \cite[Theorem 2]{bcrr}.
+\bibitem{aggram} D.~Aggarwal, S.~Ram, Splitting subspaces of linear operators over finite fields, \emph{Finite Fields
+Appl.}\ 78 (2022), 101982; arXiv:2012.08411.
+\bibitem{chentseng} E.~Chen, D.~Tseng, The splitting subspace conjecture, \emph{Finite Fields Appl.}\ 24 (2013),
+15--28; arXiv:1208.0851.
+\bibitem{kraw94} H.~Krawczyk, LFSR-based hashing and authentication, in \emph{Advances in Cryptology -- CRYPTO '94},
+Lecture Notes in Computer Science 839, Springer, 1994, 129--139.
+\bibitem{kraw95} H.~Krawczyk, New hash functions for message authentication, in \emph{Advances in Cryptology --
+EUROCRYPT '95}, Lecture Notes in Computer Science 921, Springer, 1995, 301--310.
+\bibitem{mnt} Y.~Mansour, N.~Nisan, P.~Tiwari, The computational complexity of universal hashing, \emph{Theoret.\
+Comput.\ Sci.}\ 107 (1993), 121--133.
+\bibitem{ermon} S.~Ermon, C.~P.~Gomes, A.~Sabharwal, B.~Selman, Optimization with parity constraints: from binary codes
+to discrete integration, arXiv:1309.6827.
+\bibitem{mplwe} M.~Ro\c{s}ca, A.~Sakzad, D.~Stehl\'e, R.~Steinfeld, Middle-product learning with errors, in
+\emph{Advances in Cryptology -- CRYPTO 2017}; Cryptology ePrint Archive 2017/628.
+\bibitem{lvv} A.~Lombardi, V.~Vaikuntanathan, T.~D.~Vuong, Lattice trapdoors and IBE from middle-product LWE, in
+\emph{Theory of Cryptography -- TCC 2019}; Cryptology ePrint Archive 2019/1067.
+\bibitem{bir} M.~Brehm, Y.~Ishai, N.~Resch, Fast bounded-independence functions and their duals, arXiv:2606.07009.
+\bibitem{cv} K.-M.~Chung, S.~Vadhan, Tight bounds for hashing block sources, arXiv:0806.1948.
+\bibitem{ma} X.~Ma, F.~Xu, H.~Xu, X.~Tan, B.~Qi, H.-K.~Lo, Postprocessing for quantum random-number generators:
+entropy evaluation and randomness extraction, arXiv:1207.1473.
+\bibitem{huang} Y.~Huang, X.~Zhang, X.~Ma, Stream privacy amplification for quantum cryptography, arXiv:2111.14108.
+\bibitem{bach} A.~F.~Bach, I.~Moreno Babuglia, J.~B.~Brask, On the failure probability of quantum leftover hashing
+with bad seeds, arXiv:2611.03484.
+\bibitem{msrss} Microsoft, RSS hashing functions, and Verifying the RSS hash calculation, Windows driver
+documentation, \url{learn.microsoft.com/windows-hardware/drivers/network} (consulted 2 December 2026).
+\bibitem{dpdk} DPDK Project, Toeplitz hash library, in \emph{Programmer's Guide}, Data Plane Development Kit 26.11
+documentation, \url{doc.dpdk.org/guides/prog_guide/toeplitz_hash_lib.html} (consulted 2 December 2026).
+\bibitem{aard} K. Ibrahem, \emph{The AARD protocol (Arithmetic Abstraction and Relational Discovery) and its
+outputs}, 2026.
+\end{thebibliography}
+\noindent{\small\textbf{How the references were used.} \cite{vdd}, \cite{hhk} and \cite{bcrr} were read in full. For
+\cite{ramsigma}, \cite{aggram} and \cite{chentseng} the arXiv full text was consulted: the statements cited were read
+there and are numbered as there, and the formulas quoted from them were checked against enumeration. \cite{lean4} and
+\cite{mathlib} are cited for the software; their full text and bibliographic data were checked, and
+\cite{mathlib} describes the library in its Lean 3 form. The hashing and cryptography papers \cite{kraw94,kraw95} and
+\cite{ermon} to \cite{bach} were consulted in full text in the versions cited, each for a statement of the rule for
+several inputs, and the statements cited from them were read there. \cite{forney}, \cite{bkak} and \cite{mnt} could
+not be obtained and were not read: the results of the first two are used as restated in \cite{vdd} (Theorems 2.2,
+2.6 and 3.3), which attributes them to these papers, and \cite{mnt} is cited as attributed in \cite{kraw94}. \cite{msrss} and \cite{dpdk} are documentation pages;
+the hash they describe was implemented and the verification values of \cite{msrss} were reproduced. \cite{aard} is the author's own protocol and its outputs.}
+
+\medskip
+\noindent{\small\textbf{Revision history.} Version 1 (30 Nov 2026): Theorem \ref{main} and its first consequences.
+Version 2 (30 Nov 2026): Sections 5 to 7 added. Version 3 (2 Dec 2026): no stated result changed; sources for Section 5,
+Lean formalization, Remarks \ref{duality} to \ref{nolemma4}, author line and AI declaration added. Version 4 (2 Dec 2026,
+this version): the exact count, a conjecture in versions 2 and 3, proved from \cite[Theorem 1]{bcrr} (Lemma
+\ref{shiftcount}, Theorem \ref{exactcount}); references read in full where obtainable and citations made precise;
+related statements in hashing and cryptography read and cited (end of Section 5); application to the hash of
+network cards added (Section 8).}
+\end{document}

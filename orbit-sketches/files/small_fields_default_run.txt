@@ -1,0 +1,102 @@
+1. GENERAL POSITION  (Theorem 23)
+   K = F_q[t]/(g), g irreducible of degree n.  For subspaces C, N of dimensions a, b every nonzero h is tried.
+   bad(h): h C meets N.  Theorem 23: #bad <= (q^a - 1)(q^b - 1)/(q - 1), and the sum over h of
+   q^dim(hC cap N) - 1 equals (q^a - 1)(q^b - 1) exactly.
+   73 pairs of subspaces over F_2, F_3, F_4, F_5, F_7, F_8, F_9; 23591 products h C examined
+   check: the number of bad multipliers never exceeds (q^a - 1)(q^b - 1)/(q - 1) -- ok
+   check: the sum of q^dim - 1 over all multipliers equals (q^a - 1)(q^b - 1) exactly -- ok
+   check: for a line C the count is exactly q^b - 1, so the bound is attained -- ok
+   check: with a + b <= n the proportion of bad multipliers is below q^(a+b-n)/(q-1) -- ok
+   complementary dimensions (a + b = n): the largest observed (q - 1) x fraction was 0.8791; Theorem 23 says < 1
+   check: the modulus must be irreducible: for g = t^4 over F_3 and C = N = t^2 K, all 54 units h have h C = C; Theorem 23 would allow 32 -- ok
+
+2. NO NILPOTENT BLOCKS  (Corollary 24), AND WHAT NO PRECONDITIONER CAN BEAT  (Proposition 25)
+   A M_h has a nilpotent Jordan block of size > 1 exactly when rank((A M_h)^2) < rank(A).  Every h is tried.
+      q   n   multipliers   smallest and largest failure   1/(q-1)   best possible for any preconditioner (r = n/2)
+      2   8      255        0.4980      0.6784           1.0000     0.6736
+      3   6      728        0.3324      0.4478           0.5000     0.4190
+      4   5     1023        0.2493      0.2962           0.3333     0.2934
+      5   4      624        0.0385      0.2308           0.2500     0.2246
+      7   3      342        0.1404      0.1404           0.1667     0.1404
+   71 matrices: sums of nilpotent Jordan blocks, the same multiplied by random invertible matrices, random ranks
+   check: A M_h: the multipliers that leave a nilpotent block number at most (q^r - 1)(q^(n-r) - 1)/(q - 1) -- ok
+   check: M_h A: the same bound -- ok
+   check: the failure fraction is below 1/(q - 1) in every case -- ok
+   all 86612 matrices of five small sizes, three fixed invertible P each (the identity, a random one, an M_h)
+   check: for every fixed P the fraction of rank-r matrices A with a nilpotent block in A P is exactly 1 - prod_{j<=r}(1 - q^-j) / prod_{n-r<j<=n}(1 - q^-j) -- ok
+   so some A defeats any preconditioner at least that often.  Largest ratio of the bound of Corollary 24 to that
+   value, over all n <= 40 and all ranks, and its limit 1/((q-1)(1 - prod_j (1 - q^-j))):
+     q = 3: 1.1367 (1.1367),  q = 4: 1.0702 (1.0702),  q = 5: 1.0431 (1.0431),  q = 7: 1.0212 (1.0212),  q = 16: 1.0039 (1.0039),  q = 256: 1.0000 (1.0000)
+   check: the ratio never exceeds its limit, which is 1.137 for q = 3, 1.070 for q = 4 and tends to 1 -- ok
+   check: the count of pairs of subspaces by the dimension of their intersection, and its consecutive quotients q(1 - q^(j-r))(1 - q^(j-s))/(q^(j+1) - 1)^2  (r, s <= 12, q = 2, 3, 4, 5) -- ok
+   check: the ratio increases with r and with s = n - r, as the proof in Section 13 says -- ok
+   check: over F_2 the value for r = n/2 increases with n: 0.674 at n = 8, above 0.71 from n = 18 on -- ok
+
+3. PROJECTIONS OF A KRYLOV SEQUENCE  (Proposition 2 (4), as used in the proof of Theorem 26)
+   Module F_q[z]/(f), every linear functional l.  The sequence l(1), l(z), l(z^2), ... has minimal polynomial
+   f/gcd(f, eta) for a uniform eta: the degrees found by Berlekamp-Massey must have the same distribution.
+   check: the two distributions of degrees agree for six moduli (2613 functionals) -- ok
+   expected number of rounds until the vector is exhausted, exact, against the bound 2 - ln prod_j (1 - q^-j):
+     q = 2, degree 7: 2.2503  (bound 3.2421)
+     q = 2, degree 9: 2.3041  (bound 3.2421)
+     q = 3, degree 5: 1.9356  (bound 2.5796)
+     q = 3, degree 4: 1.9356  (bound 2.5796)
+     q = 5, degree 4: 1.7807  (bound 2.2740)
+     q = 4, degree 5: 1.8457  (bound 2.3732)
+   check: the exact expected number of rounds is below the bound in each case -- ok
+
+4. THE SOLVER ON SMALL MATRICES, EVERY MULTIPLIER  (Theorem 26 (a))
+   For every nonzero h the solver is run with that h on a right-hand side b = A v.  Claims: an answer, when
+   one is returned, satisfies A x = b; and an answer is returned whenever A M_h has no nilpotent block.
+   23875 solves with a prescribed multiplier; in 18778 of them A M_h had no nilpotent block
+   check: every answer returned satisfies A x = b -- ok
+   check: an answer was returned whenever A M_h had no nilpotent block -- ok
+   check: with h = 1 (no multiplier) a nilpotent matrix defeats the method for every nonzero right-hand side -- ok
+   ordinary use, multipliers drawn at random: average number tried per solve, and the bound (q-1)/(q-2)
+     q = 3: 1.490 (2.000),  q = 4: 1.370 (1.500),  q = 5: 1.215 (1.333),  q = 7: 1.135 (1.200)
+   check: the fraction of rejected multipliers is within the bound 1/(q - 1) -- ok
+   over F_2 itself (n = 9, no bound is claimed): 1.73 multipliers per solve on average, at most 10
+   check: over F_2 the answers are still correct: only the number of multipliers is not controlled -- ok
+
+5. THE NULL-SPACE SAMPLER IS EXACTLY UNIFORM  (Theorem 26 (b))
+   w = v - SOLVE(A v).  The random choices of the solver are tied to the right-hand side alone, and then
+   EVERY vector v is fed in: each null vector must come out exactly q^rank times.
+   check: every output is in the null space (1338 vectors v, seven matrices over F_2, F_3, F_4, F_5, F_7) -- ok
+   check: every null vector is produced exactly q^rank times: the output is uniform, not approximately so -- ok
+
+6. THE RANK FROM NULL-SPACE SAMPLES  (Theorem 26 (c))
+   m = nullity + 4 samples; estimate n - rank(samples).  It never falls below the rank, and it is wrong with
+   probability below q^-4/(q - 1).
+   check: the estimate is never below the rank (48 trials) -- ok
+   check: wrong estimates: 0 of 48, within the bound q^-4/(q - 1) -- ok
+
+7. LARGER INSTANCES
+   check: t^512 - 2 is irreducible over F_5 (Rabin's test; t^8 - 2 also by trial division) -- ok
+   (a) F_5, n = 512, modulus t^512 - 2.  One call = one product by A and one product in K.
+     the nilpotent Jordan block of size 512:          3 solves: 3 multipliers, 3 rounds, 5624 calls; 1 nonzero null vectors
+     a sparse strictly triangular matrix (nilpotent): 3 solves: 3 multipliers, 3 rounds, 5624 calls; 2 nonzero null vectors
+     a sparse singular matrix, twelve zero columns:   3 solves: 3 multipliers, 5 rounds, 6605 calls; 2 nonzero null vectors
+   check: A x = b holds for the matrices over F_5 -- ok
+   check: the sampled vectors are in the null spaces -- ok
+   check: without the multiplier the two nilpotent matrices cannot be solved -- ok
+   check: t^729 - w is irreducible over F_4 (Rabin's test; t^3 - w also by trial division) -- ok
+   check: the bit-set arithmetic of F_4[t]/(t^27 - w) agrees with the schoolbook arithmetic (40 products, 40 dot products) -- ok
+   (b) a 700 x 700 matrix over F_2, solved over F_4 with the modulus t^729 - w (the matrix is padded with zeros).
+     a sparse strictly triangular matrix (nilpotent): 2 solves: 2 multipliers, 2 rounds, 5768 calls; 2 nonzero binary null vectors
+     a sparse singular matrix, fifteen zero columns:  2 solves: 2 multipliers, 2 rounds, 4283 calls; 2 nonzero binary null vectors
+   check: A x = b over F_2 for the two binary matrices (the F_2 part of the answer; the w part is a null vector) -- ok
+   check: each sample over F_4 gives two null vectors over F_2 -- ok
+   check: without the multiplier the nilpotent binary matrix cannot be solved -- ok
+   time for this part: 7 s
+
+8. ONE NONSINGULAR LEADING BLOCK WITH THE TOEPLITZ MATRICES OF 1991  (Theorem 20; the route when the rank is known)
+   U A L with U unit upper and L unit lower triangular Toeplitz, entries uniform in F_q.  A has rank r.
+   Theorem 20: the leading r x r block is singular with probability at most 2(1 - q^-j)/(q - 1), j = min(r, n - r),
+   whatever n and r.  The degree bound for this one minor is 2r/q, which is above 1 here.
+     q =  5: singular in 150 trials -- identity block in the far corner: 35;  anti-diagonal in the far corner: 24;  random of rank r: 65   (bound 0.500; degree bound 2r/q = 4.00)
+     q =  7: singular in 150 trials -- identity block in the far corner: 18;  anti-diagonal in the far corner: 19;  random of rank r: 38   (bound 0.333; degree bound 2r/q = 2.86)
+     q = 13: singular in 150 trials -- identity block in the far corner: 19;  anti-diagonal in the far corner: 9;  random of rank r: 24   (bound 0.167; degree bound 2r/q = 1.54)
+   check: the observed failures are within the bound of Theorem 20 for q = 5, 7, 13 at n = 20, r = 10 -- ok
+
+34 checks
+RESULT: every check of the small-field application passed
