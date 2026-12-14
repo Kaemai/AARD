@@ -11,9 +11,9 @@ No file of the AARD archive is imported: every statement here is proved from Mat
 |---|---|---|---|
 | first_moment_exchange | Counting.lean, 27 | R3 | none beyond general lemmas |
 | union_bound | Counting.lean, 36 | R3 | none beyond general lemmas |
-| fiber_card_eq_ker_card | Counting.lean, 51 | P1, R1 | none beyond general lemmas |
+| fiber_card_eq_ker_card | Counting.lean, 51 | P1, R1; the step of R76 | none beyond general lemmas |
 | card_eq_ker_mul_image | Counting.lean, 59 | P1, R1 | none beyond general lemmas |
-| kill_events_correlate | Counting.lean, 75 | R18 | AddSubgroup.card_mul_index, AddSubgroup.index_inf_le, AddSubgroup.index_ne_zero_of_finite |
+| kill_events_correlate | Counting.lean, 75 | R18; R77 names its factor by the overlap | AddSubgroup.card_mul_index, AddSubgroup.index_inf_le, AddSubgroup.index_ne_zero_of_finite |
 | regular_family_identity | Counting.lean, 98 | R10 | none beyond general lemmas |
 | failing_multipliers_bound | Counting.lean, 141 | R10 | none beyond general lemmas |
 | flag_union_bound | Counting.lean, 174 | R22 | none beyond general lemmas |

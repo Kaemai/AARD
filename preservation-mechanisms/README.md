@@ -29,7 +29,7 @@ The work was produced using Claude to execute and run the generator architecture
 
 | Path | Contents |
 | --- | --- |
-| [`docs/report.md`](docs/report.md) | The report: 75 numbered results R1 to R75, each a theorem, a counterexample or a labelled observation, with the tests, the formal verification, the status of every claim, related work, open questions and sources |
+| [`docs/report.md`](docs/report.md) | The report: 79 numbered results R1 to R79, each a theorem, a counterexample or a labelled observation, with the tests, the formal verification, the status of every claim, related work, open questions and sources |
 | [`docs/proofs.md`](docs/proofs.md) | The written proofs |
 | [`docs/theorem-index.md`](docs/theorem-index.md) | The 37 earlier AARD statements one by one: the theorem of the report that contains each, its proof, its Lean reference |
 | [`docs/general-theorems.md`](docs/general-theorems.md) | The named general theorems behind the results, with their place in Mathlib |
@@ -37,7 +37,7 @@ The work was produced using Claude to execute and run the generator architecture
 | [`docs/pdf/`](docs/pdf/) | The same five documents typeset, with formulas rendered |
 | [`aard/`](aard/) | The earlier AARD findings as statements: results A1 to A37 of version 9 of the paper *Random Krylov matrices of a nonderogatory matrix: independent minors and rank preservation*, the literature it cites, and the one hypothesis it assumes |
 | [`lean/`](lean/) | A Lean 4 project: 127 theorems in 14 files, proved from Mathlib |
-| `tests/` | 49 Python scripts, E1 to E48, with their helper modules and the full log of one run. **Not in the repository yet**; they are added in a later commit |
+| `tests/` | 51 Python scripts, E1 to E50, with their helper modules and the full log of one run. **Not in the repository yet**; they are added in a later commit |
 
 ## Standing of the results
 
@@ -50,8 +50,8 @@ Read this before relying on a result.
    published work that contains or anticipates fifteen of the results. The search was not exhaustive. The
    report's Related work section sets each of those results against the work found.
 3. **The formal verification is partial.** The Lean project states four results in full (the kill law R1, the
-   kernel law R2, the counterexample R25 and the equivalence in R21) and checks proof steps of thirty-two more.
-   Thirty-nine results have no Lean theorem. The report's Formal verification section lists the coverage result by
+   kernel law R2, the counterexample R25 and the equivalence in R21) and checks proof steps of thirty-three more.
+   Forty-two results have no Lean theorem. The report's Formal verification section lists the coverage result by
    result.
 4. **A test is not a proof.** The scripts enumerate every parameter value over the small sizes named in the
    report's Tests section and compare exact fractions; some tests sample, and the report says which.
