@@ -2,7 +2,7 @@
 
 11 December 2026
 
-> **Repository copy.** This is the *Referee review* tab of the project's working document, revision 10, exported on 13 December 2026. In the text a "tab" is one of the five files of this folder: [Report](report.md), [Proofs](proofs.md), [Theorem index](theorem-index.md), [General theorems](general-theorems.md), [Referee review](referee-review.md). The Lean project that the text calls `aard_lean_project.zip` is the folder [`lean/`](../lean/); the test scripts E1 to E46 and their log belong to the folder `tests/`, and the top-level [README](../README.md) says what is in the repository. Display formulas are LaTeX; [pdf/referee-review.pdf](pdf/referee-review.pdf) is a typeset copy.
+> **Repository copy.** This is the *Referee review* tab of the project's working document, revision 10, exported on 13 December 2026. In the text a "tab" is one of the five files of this folder: [Report](report.md), [Proofs](proofs.md), [Theorem index](theorem-index.md), [General theorems](general-theorems.md), [Referee review](referee-review.md). The Lean project that the text calls `aard_lean_project.zip` is the folder [`lean/`](../lean/); the test scripts E1 to E47 and their log belong to the folder `tests/`, and the top-level [README](../README.md) says what is in the repository. Display formulas are LaTeX; [pdf/referee-review.pdf](pdf/referee-review.pdf) is a typeset copy.
 
 This review describes the Report as it stood before the revision of 11 December 2026. The section State of the fixes says what was done about each of the sixteen weak points, and what is left.
 
