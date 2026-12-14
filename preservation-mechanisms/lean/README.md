@@ -33,9 +33,9 @@ All 127 theorems compile with no `sorry`. The 86 audited in `Aard/Axioms.lean` d
 **Coverage.** Four results of the report are stated here in full: the kill law R1, the kernel law R2 (the
 closed form of the Möbius function of the subspace lattice is not formalized), the merged-invariant
 counterexample R25, and the equivalence of the two-sided rank event with the two one-sided events in R21. For
-thirty further results the theorems here are the steps of the proof that carry the argument, as
-[`THEOREMS.md`](THEOREMS.md) names them. Twenty results have no theorem here: R4 to R8, R11, R13, R14, R17,
-R19, R20, R23, R28, R31, R33, R35, R40, R44, R45 and R53.
+thirty-one further results the theorems here are the steps of the proof that carry the argument, as
+[`THEOREMS.md`](THEOREMS.md) names them. Thirty-three results have no theorem here: R4 to R8, R11, R13,
+R14, R17, R19, R20, R23, R28, R31, R33, R35, R40, R44, R45, R53, R55 and R57 to R68.
 
 **Sources.** Every statement is proved from Mathlib alone. No file of the archive of formal statements that
 the AARD known values mention is imported or used.

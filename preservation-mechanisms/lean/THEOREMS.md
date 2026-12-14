@@ -115,8 +115,8 @@ No file of the AARD archive is imported: every statement here is proved from Mat
 | rho_eq_finrank_range | Family.lean, 118 | R1, the kill law, stated in full | LinearMap.finrank_range_add_finrank_ker |
 | kill_law | Family.lean, 128 | R1, the kill law, stated in full | Module.natCard_eq_pow_finrank, Submodule.finrank_le |
 | card_killSet | Family.lean, 138 | R1, the kill law, stated in full | Module.natCard_eq_pow_finrank, Submodule.finrank_le |
-| killSet_anti | Family.lean, 147 | Setting (relative kernels and kill sets) | none beyond general lemmas |
-| killSet_sup | Family.lean, 153 | Setting (relative kernels and kill sets) | Submodule.mem_sup |
+| killSet_anti | Family.lean, 147 | Setting (relative kernels and kill sets); monotonicity in R56 | none beyond general lemmas |
+| killSet_sup | Family.lean, 153 | Setting (relative kernels and kill sets); the step of submodularity in R56 | Submodule.mem_sup |
 | krylov_apply | Family.lean, 182 | R1 for the Krylov family, one vector (A1(i)) | none beyond general lemmas |
 | mem_killSet_krylov | Family.lean, 192 | R1 for the Krylov family, one vector (A1(i)) | Submodule.mem_span_singleton, Submodule.mem_span_singleton_self |
 | killSet_krylov_eq_ker | Family.lean, 206 | R1 for the Krylov family, one vector (A1(i)) | Matrix.mulVecLin_apply, Submodule.mem_span_singleton, Submodule.mem_span_singleton_self |
