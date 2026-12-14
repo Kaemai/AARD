@@ -20,7 +20,7 @@ No file of the AARD archive is imported: every statement here is proved from Mat
 | flag_bound_arith | Counting.lean, 190 | R22 | none beyond general lemmas |
 | gb_succ_succ | Counting.lean, 216 | R3 (sandwich; the Gaussian binomials gb) | none beyond general lemmas |
 | tri_succ | Counting.lean, 220 | R3 (sandwich; the Gaussian binomials gb) | none beyond general lemmas |
-| q_bonferroni | Counting.lean, 225 | R3 (sandwich; the Gaussian binomials gb) | none beyond general lemmas |
+| q_bonferroni | Counting.lean, 225 | R3 (sandwich; the Gaussian binomials gb); the identity of R70 for every j | none beyond general lemmas |
 | orthogonal_map_of_adjoint | Linear.lean, 26 | R9 | LinearMap.BilinForm.mem_orthogonal_iff |
 | orthogonal_sup | Linear.lean, 50 | R9 | LinearMap.BilinForm.mem_orthogonal_iff, LinearMap.BilinForm.orthogonal_le, Submodule.mem_sup |
 | index_formula | Linear.lean, 68 | R9 | LinearMap.BilinForm.finrank_orthogonal, LinearMap.BilinForm.mem_orthogonal_iff, LinearMap.BilinForm.orthogonal_le, Submodule.finrank_le, Submodule.finrank_sup_add_finrank_inf_eq, Submodule.mem_sup |
