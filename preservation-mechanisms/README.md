@@ -34,8 +34,9 @@ The work was produced using Claude to execute and run the generator architecture
 | [`docs/theorem-index.md`](docs/theorem-index.md) | The 37 earlier AARD statements one by one: the theorem of the report that contains each, its proof, its Lean reference |
 | [`docs/general-theorems.md`](docs/general-theorems.md) | The named general theorems behind the results, with their place in Mathlib |
 | [`docs/referee-review.md`](docs/referee-review.md) | A literature review and a referee's reading of the report: sixteen weak points and what was done about each |
-| [`docs/pdf/`](docs/pdf/) | The same five documents typeset, with formulas rendered |
-| [`aard/`](aard/) | The earlier AARD findings as statements: results A1 to A37 of version 9 of the paper *Random Krylov matrices of a nonderogatory matrix: independent minors and rank preservation*, the literature it cites, and the one hypothesis it assumes |
+| [`docs/recent-work.md`](docs/recent-work.md) | The source of list C and its formal proofs, the publications found around it on 15 December 2026, and nine directions that the report has not investigated |
+| [`docs/pdf/`](docs/pdf/) | The same six documents typeset, with formulas rendered |
+| [`aard/`](aard/) | The earlier AARD findings as statements: results A1 to A37 of version 9 of the paper *Random Krylov matrices of a nonderogatory matrix: independent minors and rank preservation*, the literature it cites, and list C: the hypothesis it uses and the 41 Lean statements of the archive that the hypothesis comes from, with a note that names the source |
 | [`lean/`](lean/) | A Lean 4 project: 127 theorems in 14 files, proved from Mathlib |
 | `tests/` | 53 Python scripts, E1 to E52, with their helper modules and the full log of one run. **Not in the repository yet**; they are added in a later commit |
 
@@ -57,8 +58,13 @@ Read this before relying on a result.
    result.
 4. **A test is not a proof.** The scripts enumerate every parameter value over the small sizes named in the
    report's Tests section and compare exact fractions; some tests sample, and the report says which.
-5. **One result is conditional.** A32(a) and (b), derived in R35, assume Hypothesis S. It is an assumption: it
-   implies that the Skolem problem for integer sequences is decidable, which is open.
+5. **One result rests on formal proofs made elsewhere.** A32(a) and (b), derived in R35, use Hypothesis S,
+   an effective solution of the Skolem problem. When the report was written the hypothesis had no proof. It
+   is part of a Lean statement published by Levent Alpöge on 7 December 2026, and Lean proofs of his 41
+   statements were posted and independently checked from 12 to 14 December 2026. The proofs were not checked
+   here, their identifiers are machine-made strings, and no written account of them was found on 15 December
+   2026. The results
+   stay marked conditional on the hypothesis. The report's addition of 15 December 2026 gives the record.
 6. **Not every earlier statement is recovered.** 35 of the 37 AARD statements follow from the theorems of the
    report as special cases, at least in part. A28 is not derived. For A37 two variants are proved, and the
    lemma itself awaits a comparison with the paper.
@@ -76,8 +82,11 @@ list C is conditional and is marked so.
   of list A as special cases. AARD numbers in the report are cross-references.
 - **List B**, the literature cited by the paper. The report has its own Sources section, which says for each
   source how it was read.
-- **List C**, what is assumed. Only item C0, Hypothesis S, is used, in R35, and the results that depend on it
-  are marked conditional. The other items of list C are not used and are not reproduced here.
+- **List C**, Hypothesis S and the 41 Lean statements of the archive it comes from, published by Levent
+  Alpöge on 7 December 2026. Only item C0, Hypothesis S, is used, in R35, and the results that depend on it
+  are marked conditional. On 8 December these statements had no proofs. Lean proofs were posted and independently checked
+  from 12 to 14 December, and they were not checked here; the note at the end of
+  [`aard/known-values.md`](aard/known-values.md) gives the record.
 
 ## Checking the work
 
@@ -103,6 +112,6 @@ section describes each test and its result.
 - The paper itself, version 9 of *Random Krylov matrices of a nonderogatory matrix: independent minors and
   rank preservation*, with its tests and its own Lean files. They are in
   [`../orbit-sketches/`](../orbit-sketches/); `aard/` here holds its statements only.
-- Items C1 to C41 of list C. They name formal statements from an archive that was supplied to the author. No
-  result here uses them.
+- The Lean files of list C and their proofs. [`aard/known-values.md`](aard/known-values.md) lists the 41
+  statements by file name and says where the archive and the posted proofs are.
 - The works cited. The Sources section of the report gives a reference for each.

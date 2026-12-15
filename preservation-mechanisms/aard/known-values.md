@@ -1,6 +1,6 @@
 # AARD known values
 
-> **Repository copy** of the file compiled on 8 December 2026. The notation, lists A and B and item C0 are reproduced unchanged. The rest of list C is left out, and a note says so in its place.
+> **Repository copy** of the file compiled on 8 December 2026, reproduced unchanged. A note at the end, dated 15 December 2026, names the source of list C and records the formal proofs posted since. It is not part of the file of 8 December.
 
 Statements only, without proofs or discussion, for use as a fixed list of what may be taken as given.
 Compiled on 8 December 2026 from version 9 of *Random Krylov matrices of a nonderogatory matrix: independent
@@ -534,11 +534,78 @@ quotes in its Table 4 from sources read in part.
 
 ### C0. Hypothesis S, as stated in the proof (Section 15)
 
-*Assumed. Not proved in the proof and not taken from the literature \[…\]. Only Corollary 32 (a), (b) depends on it.*
+*Assumed. Not proved in the proof and not taken from the literature; it is a weaker form of item C32 below. Only Corollary 32 (a), (b) depends on it.*
 
 **Hypothesis S** (an effective solution of the Skolem problem). There are computable functions $\theta(N,M)$ and $\psi(N)\ge1$ of positive integers with the following property. Let $(u_m)_{m\ge0}$ be a sequence of integers with $u_{m+N}=c_1u_{m+N-1}+\dots+c_Nu_m$ for all $m\ge0$, where the $c_i$ are integers, and let $M$ bound the absolute values of $c_1,\dots,c_N$ and of $u_0,\dots,u_{N-1}$. Then (1) if the sequence has a zero, it has one with $m\le\theta(N,M)$; and (2) for $m,m'>\theta(N,M)$ with $m\equiv m'$ modulo $\psi(N)$, $u_m=0$ exactly when $u_{m'}=0$.
 
-> **Not reproduced in this copy.** The original file continues here with items C1 to C41, readings of two of them, and three cautions for their use. Those items name forty-one formal statements from an archive that was supplied to the author; the archive is left out of this public copy, and no result in this repository uses any of its statements. In the note under C0, a clause that points to one of those items is replaced by \[…\]. The rule for list C stands as the top of this file states it: a result that uses anything from list C is conditional and should be marked so. In this repository that concerns Hypothesis S alone.
+### C1 to C41. The statements of the supplied archive
+
+Forty-one Lean 4 files were supplied. Each defines a proposition `Statement` and ends with `theorem statement : Statement := sorry`: the statement is given and its proof is omitted. They are listed here as assumed true, as instructed. The files contain no comments, and each `Statement` is a conjunction of propositions defined earlier in its file, so **the Lean file is the statement**; the title below is the file name and the components are copied from the file. A plain-language reading is given only for the two that were read in full (C20 and C32). The others should be read from their files before they are used.
+
+| No. | File (lines) | Components of `Statement`, as written in the file |
+|---|---|---|
+| C1 | `AbcInequalityFields.lean` (89) | `AbcStatement.SharpInequalityAllDegrees ∧ Arithmetic.FixedDegree.SharpInequalityFixedDegree ∧ Arithmetic.AllDegreesForm.BoundedDegree.InequalityFixedDegree` |
+| C2 | `AbcInequalityRationals.lean` (51) | `AbcStatement.AbcInequality` |
+| C3 | `AbcInequalityRelative.lean` (72) | `RelativeForm ∧ AllDegrees` |
+| C4 | `ArtinHolomorphy.lean` (62) | `ArtinLSeries.ArtinConjecture` |
+| C5 | `BogomolovMiyaokaYau.lean` (331) | `Arithmetic.Parshin.SchemeSetting.ComputableBounds ∧ Arithmetic.Parshin.SchemeSetting.SectionIdentities ∧ Arithmetic.Parshin.SchemeSetting.DegreeIdentities ∧ Arithmetic.Parshin.SchemeSetting.NodeIdentities ∧ Arithmetic.Parshin.SchemeSetting.RankEq ∧ Arithmetic.Parshin.SchemeSetting.FibreIdentities ∧ Arithmetic.Parshin.SchemeSetting.GlobalModel` |
+| C6 | `BombieriLangConjecture.lean` (228) | `BombieriLangBound ∧ LangVojtaFiniteness` |
+| C7 | `BombieriLangHeights.lean` (428) | `WithForms ∧ FromEquations ∧ ExplicitlyComputed` |
+| C8 | `BombieriLangHypersurface.lean` (194) | `WithForms ∧ FromEquations ∧ Arithmetic.VojtaInequality.SchemeSetting.SizedDataExist` |
+| C9 | `ClassGroupsAndFields.lean` (142) | `ExplicitBounds.CountingFieldsBounds.TowerConstants.CountsFiveExponentials ∧ ExplicitBounds.CountingFieldsBounds.TowerConstants.countsSixExponentials` |
+| C10 | `DedekindConjecture.lean` (26) | `Quotient ∧ Compositum` |
+| C11 | `EffectiveFaltings.lean` (124) | `(∃ a : ℕ → ℕ, StatementWith a) ∧ AbelianSetting.AdditionLawsExist` |
+| C12 | `EffectiveFaltingsCosets.lean` (433) | `ExplicitWith Arithmetic.VojtaEffective.vojtaConst ∧ AckermannBounds ∧ CutOutInWeight` |
+| C13 | `EffectiveMordell.lean` (123) | `Arithmetic.CurveHeights.Plane ∧ Arithmetic.SmoothCurve.PlaneGenus` |
+| C14 | `EffectiveMordellSharp.lean` (126) | `Special ∧ AllDegrees` |
+| C15 | `EffectiveRidout.lean` (55) | `Arithmetic.Roth.ridoutWith_explicit` |
+| C16 | `EffectiveRoth.lean` (29) | `ExplicitBounds.RothTheorem.rpow_lt_abs_sub_of_rothExplicitThreshold` |
+| C17 | `EffectiveShafarevich.lean` (104) | `Arithmetic.SmoothCurve.SmallModel (fun b => ack 28 (b + 5))` |
+| C18 | `EffectiveSubspace.lean` (77) | `ExplicitBounds.SubspaceTheorem.exists_hyperplane_of_singleBound` |
+| C19 | `ErdosSzemeredi.lean` (65) | `Corollaries.SumProduct.ExplicitConstantsForm.ThreeSets ∧ Corollaries.SumProduct.ExplicitConstantsForm.ManyTerms` |
+| C20 | `ExtendedRiemannHypothesis.lean` (16) | `∀ (F : Type) [Field F] [NumberField F], ∃ Z : ℂ → ℂ, Differentiable ℂ Z ∧ (∀ s : ℂ, 1 < s.re → Z s = (s - 1) * NumberField.dedekindZeta F s) ∧ (∀ s : ℂ, 0 < s.re → Z s = 0 → s.re = 1 / 2)` |
+| C21 | `FourTermEquation.lean` (39) | `Bound` |
+| C22 | `FueterPolyaConjecture.lean` (284) | `IntegerStatement ∧ RationalCase` |
+| C23 | `FueterPolyaExplicit.lean` (21) | `Arithmetic.Deduction.RationalValues.InjectiveFrom 421` |
+| C24 | `HeightConjecture.lean` (312) | `Arithmetic.AbelianHeights.Semiabelian.StableHeightWith (fun g n d => ack 28 (g + n + d + 5)) ∧ Arithmetic.AbelianHeights.Dual.StableNeronHeightWith (fun g n d => ack 28 (g + n + d + 5)) ∧ Arithmetic.AbelianHeights.Semiabelian.DegreeIsStable ∧ Arithmetic.AbelianHeights.Semiabelian.SlopeSharp ∧ Arithmetic.AbelianHeights.Dual.AllVarietiesOccurInFamilies` |
+| C25 | `LangSilvermanConjecture.lean` (381) | `CanonicalHeights.PolynomialBounds.LangSilverman ∧ CanonicalHeights.PolynomialBounds.OverGround ∧ CanonicalHeights.PolynomialBounds.HeightGap` |
+| C26 | `MordellPlaneCurves.lean` (72) | `ExplicitBounds.CurveHeights.mordell_height_max_le` |
+| C27 | `PolynomialValues.lean` (58) | `FewValues ∧ Sectors` |
+| C28 | `SerreUniformityQuestion.lean` (113) | `LargeImageAbove (2 ^ 2 ^ 2 ^ 20) ∧ StrongUniformity ∧ SerreUniformity ∧ SerreUniformityRatAbove (2 ^ 2 ^ 161)` |
+| C29 | `ShafarevichVarieties.lean` (245) | `Hypersurfaces ∧ Varieties` |
+| C30 | `SharpMordellConjecture.lean` (787) | `ExplicitInequalities ∧ SharpInequality ∧ Comparisons ∧ ExplicitConstantsForm ∧ AckermannBounds ∧ AuxiliaryInequalities ∧ Families ∧ Rings` |
+| C31 | `SkolemPositivity.lean` (215) | `Arithmetic.Roth.Positivity.ClassFormExists ∧ Arithmetic.Roth.Positivity.ClassFormCount ∧ Arithmetic.Roth.Positivity.SignThresholdEffective ∧ Arithmetic.Roth.Positivity.PositivityStableOrOscillating ∧ Arithmetic.Roth.Positivity.PositivityTame ∧ Arithmetic.Roth.Positivity.PositivitySimpleDominant ∧ Arithmetic.Roth.Positivity.PositivityOrderFive ∧ Arithmetic.Roth.Positivity.simpleListDominant ∧ Arithmetic.Roth.Positivity.positivitySimple ∧ Arithmetic.Roth.Positivity.ultimatePositivitySimple` |
+| C32 | `SkolemProblem.lean` (183) | `Arithmetic.Roth.Subspace.SkolemDecidable ∧ Arithmetic.Roth.Subspace.SkolemZeroSet ∧ Arithmetic.Roth.Subspace.skolemBound_explicit ∧ Arithmetic.Roth.Subspace.computable_skolemExplicit ∧ Arithmetic.Roth.Subspace.positivityDecision ∧ Arithmetic.Roth.Subspace.skolemZerosPeriodic_explicit ∧ Arithmetic.Roth.Subspace.positivity_explicit` |
+| C33 | `SzpiroConjecture.lean` (195) | `OverField ∧ ConstantComputable ∧ OverRationals` |
+| C34 | `SzpiroConjectureSharp.lean` (255) | `OverField ∧ OverRationals` |
+| C35 | `TorsionConjecture.lean` (90) | `Torsion ∧ TorsionPoints.CMFieldProperties` |
+| C36 | `UniformBombieriLang.lean` (104) | `UniformPoints.PointBounds.Uniform ∧ UniformPoints.PointBounds.Lang ∧ UniformPoints.PointBounds.Count` |
+| C37 | `UniformMordellCount.lean` (75) | `Arithmetic.SmoothCurve.UniformPoints Arithmetic.CurveBounds.degreeBound` |
+| C38 | `UniformMordellCountSharp.lean` (118) | `Count ∧ Model` |
+| C39 | `VojtaConjecture.lean` (390) | `Arithmetic.TowerBounds.vojtaExplicit ∧ Arithmetic.TowerBounds.vojtaBothDegrees` |
+| C40 | `ZilberPinkConjecture.lean` (315) | `PureShimura.ZilberPink ∧ MixedShimura.ZilberPink ∧ PureShimuraBounds.EffectiveBound ∧ MixedShimuraBounds.EffectiveBound` |
+| C41 | `ZilberPinkHeights.lean` (397) | `PureShimuraBounds.ModelHeights ∧ PureShimuraBounds.AnyModelBounds ∧ MixedShimuraBounds.Models.Heights` |
+
+### Readings of the two archive statements that were read in full
+
+**C20, `ExtendedRiemannHypothesis.lean`.** For every number field $F$ there is an entire function $Z$ with
+$Z(s) = (s-1)\,\zeta_F(s)$ for $\operatorname{Re} s>1$, and every zero of $Z$ with $\operatorname{Re} s>0$ has
+$\operatorname{Re} s = 1/2$. That is the Riemann hypothesis for the Dedekind zeta function of every number field.
+
+**C32, `SkolemProblem.lean`.** For integer linear recurrence sequences given by coefficients and initial values:
+
+- it is decidable whether the sequence has a zero (`SkolemDecidable`);
+- the zero set is computable as a finite list together with finitely many arithmetic progressions
+  (`SkolemZeroSet`);
+- if a sequence of order $N$ with coefficients and initial values bounded by $M$ has a zero, it has one at an index at
+  most an explicit computable function of $N$ and $M$, defined in the file (`skolemBound_explicit`,
+  `computable_skolemExplicit`); the function contains an iterated exponential of height four;
+- beyond that index the zeros are periodic with an explicit period depending only on $N$
+  (`skolemZerosPeriodic_explicit`);
+- for sequences whose characteristic polynomial is separable with nonzero constant term, positivity of all terms is
+  decidable, and it is settled by the terms up to an explicit index (`positivityDecision`, `positivity_explicit`).
+
+Hypothesis S (C0) is the third and fourth of these with the functions left unspecified.
 
 ### What this list does not contain
 
@@ -546,3 +613,36 @@ quotes in its Table 4 from sources read in part.
   probability, and every measured table). They are not established.
 - Conjectures of the literature.
 - The statements of costs in the proof's Table 4.
+
+### Three cautions for the use of list C
+
+1. To the compiler's knowledge, the titles in list C name statements that are open problems in the published
+   literature, or explicit and effective forms that go beyond what is published: among them the abc inequality,
+   the Riemann hypothesis for Dedekind zeta functions, the conjectures of Vojta, Bombieri–Lang, Szpiro and
+   Zilber–Pink, effective forms of the theorems of Roth, Faltings and Schmidt, and the Skolem problem. They are in
+   this file because they were supplied and are to be assumed, not because a proof has been seen. No proof of any
+   of them was available to the compiler, and none was checked.
+2. Statements of this strength imply a great deal. A consequence drawn from list C is no stronger than list C, and
+   should carry the words "assuming" and the item number. In the proof, only Corollary 32 (a), (b) is of this kind.
+3. Thirty-nine of the forty-one items were not read beyond the names of their components. Before one is used,
+   its Lean file should be read: the file name is only a title, and the formal statement may be narrower, wider
+   or differently quantified than the conjecture the title suggests.
+
+---
+
+## Note of 15 December 2026
+
+*Added to the repository copy. Not part of the file of 8 December 2026.*
+
+**The source of list C.** "The archive of formal statements supplied to the author" is `statements_only.tar.gz`, published by Levent Alpöge on 7 December 2026 at <https://alpo.ge/statements_only.tar.gz> (69,913 bytes; SHA-256 beginning 8320c39d8c43ba74). His announcement says that the results were obtained with a colleague, whom he does not name, and with heavy use of Claude, and that the proofs would be released later.
+
+**Formal proofs since.** On 12 December 2026 the proofs were sent to Andrew Sutherland as 15 Lean projects with 100,327 modules and 14,577,554 lines. His verification page, <https://math.mit.edu/~drew/alpoge-anon-claude/index.html>, last updated on 14 December 2026, reports that all 41 published statements are proved, that every proof depends only on Lean's three standard axioms, and that Lean's kernel accepts it. The page says that whether the statements say what is intended is a separate question. The identifiers in the posted proofs are machine-made strings, and no written account of the proofs was found on 15 December 2026. The proofs were not built or checked for this repository.
+
+**Standing.** The rule of this file is unchanged: a result that uses anything from list C is conditional and is marked so. What has changed is the standing of the condition. On 8 December the items of list C were assumptions without proofs. Since 14 December each has a Lean proof that passed an independent check by Lean's kernel. No account of these proofs that people can follow was found on 15 December 2026.
+
+**C0 and C32.** `SkolemProblem.lean` was read again in full on 15 December 2026, in the copy that the verification page checked. Its parts `skolemBound_explicit`, `computable_skolemExplicit` and `skolemZerosPeriodic_explicit` are clauses (1) and (2) of Hypothesis S with explicit functions θ and ψ. The report's addition of 15 December 2026 and its document [Recent work and avenues](../docs/recent-work.md) write them out. In this repository only Hypothesis S is used, in R35 of the report.
+
+**Other formal work of the same source.** Neither item is used in this repository.
+
+- D1. The Riemann hypothesis, in the form of Mathlib's `RiemannHypothesis`, and its form for Dirichlet L-functions. The Lean archive was released on 20 November 2026, and the Lean FRO and the Mathlib Initiative confirmed the proof of the first on 21 November 2026 (<https://leanprover-community.github.io/blog/posts/riemann-hypothesis/>).
+- D2. A finite-time singularity for the three-dimensional Euler equations, with T. Buckmaster and M. P. Coiculescu: [arXiv:2611.26772](https://arxiv.org/abs/2611.26772), described in its arXiv record as Lean formalized. Not read.

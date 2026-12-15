@@ -22,9 +22,14 @@ The first two findings are independent of each other. The third rests on the sta
 - **"Not located" and "derived here" are not claims of novelty.** Each finding says which of its results are
   known, which extend published theorems, and which were not found in the sources read. The searches were not
   exhaustive, and earlier versions missed published work that later versions cite.
-- **One assumption.** Corollary 32 (a), (b) of the first finding, and the results of the third that depend on
-  it, assume Hypothesis S, an effective solution of the Skolem problem. It is not proved here, and the Skolem
-  problem is open.
+- **One hypothesis from outside.** Corollary 32 (a), (b) of the first finding, and the results of the third
+  that depend on it, use Hypothesis S, an effective solution of the Skolem problem. It is not proved here. It
+  is part of a Lean statement that Levent Alpöge published on 7 December 2026. Lean proofs of his 41 statements
+  were posted and independently checked from 12 to 14 December 2026; they were not checked for this
+  repository, and no written account of them was found on 15 December 2026.
+  [`preservation-mechanisms/aard/known-values.md`](preservation-mechanisms/aard/known-values.md) names the
+  source and gives the record in a note at its end. The pages of the first finding were written on 8 December
+  and describe the hypothesis as it stood then.
 - **Machine-checked parts.** Each folder says which statements have Lean proofs and which do not, and what the
   check trusts.
 
