@@ -27,18 +27,21 @@ run in that check, and the build has not been repeated from a fresh clone on ano
 
 ## What is checked
 
-All 127 theorems compile with no `sorry`. The 86 audited in `Aard/Axioms.lean` depend on no axiom beyond
+All 132 theorems compile with no `sorry`. The 91 audited in `Aard/Axioms.lean` depend on no axiom beyond
 `propext`, `Classical.choice` and `Quot.sound`.
 
 **Coverage.** Four results of the report are stated here in full: the kill law R1, the kernel law R2 (the
 closed form of the Möbius function of the subspace lattice is not formalized), the merged-invariant
 counterexample R25, and the equivalence of the two-sided rank event with the two one-sided events in R21. For
-thirty-three further results the theorems here are the steps of the proof that carry the argument, as
-[`THEOREMS.md`](THEOREMS.md) names them. Forty-six results have no theorem here: R4 to R8, R11, R13,
-R14, R17, R19, R20, R23, R28, R31, R33, R35, R40, R44, R45, R53, R55, R57 to R69, R71 to R75 and R77 to R83.
+thirty-four further results the theorems here are the steps of the proof that carry the argument, as
+[`THEOREMS.md`](THEOREMS.md) names them. Fifty-three results have no theorem here: R4 to R8, R11, R13,
+R14, R17, R19, R20, R23, R28, R31, R33, R35, R40, R44, R45, R53, R55, R57 to R69, R71 to R75, R77 to R83 and R85 to R91. For R84 the theorem of `Aard/SkolemBridge.lean` is conditional:
+it derives Hypothesis S from three parts of item C32 of list C, which it takes as a hypothesis.
 
 **Sources.** Every statement is proved from Mathlib alone. No file of the archive of formal statements that
-the AARD known values mention is imported or used.
+the AARD known values mention is imported. One file, `Aard/SkolemBridge.lean`, copies the definitions of three
+parts of the statement `SkolemProblem.lean` of that archive and takes those parts as the hypothesis of its
+theorem. Nothing of the archive is proved or checked here, and no other file uses it.
 
 ## Files
 
@@ -58,7 +61,8 @@ the AARD known values mention is imported or used.
 | `Aard/Reduced.lean` | Reduced forms and class sums, R51 and R52: a nonzero polynomial with all exponents below q has a nonzero value on F_q^n; so has a form with one such monomial; a sum of exponential terms with distinct bases that vanishes at enough shifts is zero | 3 |
 | `Aard/Generic.lean` | The Schwartz–Zippel lemma of the library as a count of failing seeds, the count for one parameter, the bound of the nonzero roots by the width of the support (R54), and the averaging step of the conservation laws, R15 and R16 | 5 |
 | `Aard/Family.lean` | The setting of the report stated in full: linear families, relative kernels, kill sets and the evaluation rank; the kill law R1; the kernel law R2 for every kernel and for relative kernels, with the Möbius function of Mathlib's incidence algebra; the Krylov family as an instance | 28 |
+| `Aard/SkolemBridge.lean` | Hypothesis S (item C0) from three parts of item C32 of list C, R84: the definitions of those parts are copied from the published statement file and enter as a hypothesis, so the theorem is conditional on list C; the period function of C32 is primitive recursive. Nothing of the proof of C32 is used or checked | 5 |
 | `Aard/Axioms.lean` | Prints the axioms each audited theorem depends on | |
-| `Aard.lean` | Root of the library: imports the 14 files | |
-| `THEOREMS.md` | Index of all 127 theorems: file and line, the result of the report each one supports, and the Mathlib theorems its compiled proof calls | |
+| `Aard.lean` | Root of the library: imports the 15 files | |
+| `THEOREMS.md` | Index of all 132 theorems: file and line, the result of the report each one supports, and the Mathlib theorems its compiled proof calls | |
 | `scripts/Deps.lean` | Produces that list of library theorems from the proof terms | |

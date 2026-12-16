@@ -20,6 +20,7 @@ import Aard.Windows
 import Aard.Reduced
 import Aard.Generic
 import Aard.Family
+import Aard.SkolemBridge
 
 #print axioms Aard.first_moment_exchange
 #print axioms Aard.union_bound
@@ -107,3 +108,8 @@ import Aard.Family
 #print axioms Aard.kernel_law
 #print axioms Aard.kernel_law_rel
 #print axioms Aard.krylov_preservation_law
+#print axioms Aard.SkolemBridge.primrec_factorial
+#print axioms Aard.SkolemBridge.primrec_pow
+#print axioms Aard.SkolemBridge.primrec_skolemPeriod
+#print axioms Aard.SkolemBridge.skolemPeriod_pos
+#print axioms Aard.SkolemBridge.hypothesisS_of_parts

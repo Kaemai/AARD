@@ -1,6 +1,6 @@
 # Recent work and avenues
 
-> **Repository copy.** This is the *Recent work and avenues* tab of the project's working document, revision 11, exported on 15 December 2026. In the text a "tab" is one of the six files of this folder: [Report](report.md), [Proofs](proofs.md), [Theorem index](theorem-index.md), [General theorems](general-theorems.md), [Referee review](referee-review.md), [Recent work and avenues](recent-work.md). The Lean project that the text calls `aard_lean_project.zip` is the folder [`lean/`](../lean/); the test scripts E1 to E52 and their log belong to the folder `tests/`, and the top-level [README](../README.md) says what is in the repository. Display formulas are LaTeX; [pdf/recent-work.pdf](pdf/recent-work.pdf) is a typeset copy.
+> **Repository copy.** This is the *Recent work and avenues* tab of the project's working document, revision 12, exported on 15 December 2026. In the text a "tab" is one of the six files of this folder: [Report](report.md), [Proofs](proofs.md), [Theorem index](theorem-index.md), [General theorems](general-theorems.md), [Referee review](referee-review.md), [Recent work and avenues](recent-work.md). The Lean project that the text calls `aard_lean_project.zip` is the folder [`lean/`](../lean/); the test scripts E1 to E52 and their log belong to the folder `tests/`, and the top-level [README](../README.md) says what is in the repository. Display formulas are LaTeX; [pdf/recent-work.pdf](pdf/recent-work.pdf) is a typeset copy.
 
 15 December 2026
 
@@ -79,6 +79,22 @@ Nine directions came out of this reading. All concern the windows of one sequenc
 | 9 | From tensor geometry to recurrences | Jian and He derive their theorem from the crossing rule of the tensor preprint. OpenAI's manuscript on arithmetic tensor geometry (abstract read) prices a shared index when an error divisible by a power of two is allowed | R28 notes that the Pascal matrix of the crossing identity is a Krylov matrix. R83 measures an interface over Z/2^k in fractions of a symbol. Open question 7 asks for invariants beyond the cut ranks | Reading only. Both sources are long and unreviewed |
 
 **The check for avenue 4.** For every monic integer polynomial of degree N with the other coefficients in a box, the orders of the roots of unity among the quotients of two roots were computed exactly, from the characteristic polynomials of powers of the companion matrix. The least common multiple of all orders found is 12 for N = 2 (169 polynomials, coefficients up to 6 in absolute value), 12 for N = 3 (729 polynomials, up to 4), 120 for N = 4 (6,561 polynomials, up to 4) and 120 for N = 5 (3,125 polynomials, up to 2). These are the values of Subbarao's report. A search in a box bounds the universal period from below only, so it confirms that the values are attained and not that they are exact. For N from 3 on, ψ\*(N) is far from sharp.
+
+### What was done with the avenues
+
+Later on 15 December 2026 the first eight avenues were taken up. The results are R84 to R91 in the Report, in the section Additions of 15 December 2026, second set, with their proofs in the [Proofs tab](proofs.md) and the tests E53 to E58. The table says what each avenue gave and what it leaves open. Results that use list C stay conditional.
+
+|  | Outcome | Left open |
+| --- | --- | --- |
+| 1 | R84: beyond θ the failing shifts are exactly the whole classes of R48, so every isolated failing shift is at most the explicit θ of C32. A Lean file derives Hypothesis S from three parts of C32, taken as a hypothesis. Conditional on list C | The posted proof of C32 was not replayed |
+| 2 | R86: the rank of the window, simultaneous failure and every polynomial condition are periodic up to finitely many shifts, with a modulus read from the eigenvalues, and the periodic part is found by identity tests without hypothesis | The finite part is conditional on C32 |
+| 3 | R87: the orientation is decided by the dominant products: constant or alternating with one, changing for ever when none is positive. The general decision is conditional on C31 and C32 | Z that is not diagonalizable |
+| 4 | R85: the period divides a number W(n) that depends on the size of Z alone, 12, 12, 120, 2520, 5040 for n = 2 to 6, and the least universal period is 12, 12, 120, 120, 2520 for the orders 2 to 6, with proof. No hypothesis | Order 7: between 2520 and 720720 |
+| 5 | R88: a residue certificate exists only when no integer shift fails, the negative ones included. In 240 instances all 181 of that kind have one, 41 of them only at a prime above 23 and one only with two primes. R49 needs det Z to be a primitive root modulo p | The Skolem conjecture for window sequences; densities |
+| 6 | R89: recurrences in each exponent, a box test and a simplex test, and failure along a lattice direction without roots of unity | Effective bounds, which depend on list C; which subspaces fail along a line |
+| 7 | R90: C(a, a\_1) dominant products for a subspace in general position, hence the spectra with at most three | An explicit last failing shift |
+| 8 | R91: in a pencil one member fails at each shift, and failing twice is an equation in two exponents. The file of C40 was read in part | Nothing is derived from C40 |
+| 9 | Not taken up beyond the abstract of the draft of Jian and He | Reading both sources |
 
 ## Checked and set aside
 

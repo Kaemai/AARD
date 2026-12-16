@@ -2,10 +2,12 @@
 
 Produced using Claude to execute and run the generator architecture built by Kareem Ibrahem.
 
-All 127 theorems of the project, in the order of the files. 'Supports' names the result of the report that the theorem checks or whose core it is.
+All 132 theorems of the project, in the order of the files. 'Supports' names the result of the report that the theorem checks or whose core it is.
 'Library theorems called' lists the distinctive Mathlib theorems that occur in the compiled proof, directly or through other theorems of this project;
 it is produced from the proof terms by scripts/Deps.lean, and general lemmas of algebra, order and finite sets are left out.
 No file of the AARD archive is imported: every statement here is proved from Mathlib v4.36.0 alone.
+The file SkolemBridge copies the definitions of three parts of one statement file of that archive and takes those parts as a hypothesis;
+nothing of the archive is proved or checked there.
 
 | Theorem | File, line | Supports | Library theorems called |
 |---|---|---|---|
@@ -136,3 +138,8 @@ No file of the AARD archive is imported: every statement here is proved from Mat
 | relKer_eq_map_iff | Family.lean, 443 | R2 (restriction of a family to a subspace) | none beyond general lemmas |
 | kernel_law_rel | Family.lean, 458 | R2, the kernel law with relative kernels, stated in full | IncidenceAlgebra.moebius_inversion_top, Module.natCard_eq_pow_finrank, Submodule.finrank_le |
 | krylov_preservation_law | Family.lean, 475 | R2 for the Krylov family (the preservation law), stated in full | IncidenceAlgebra.moebius_inversion_top, LinearEquiv.finrank_eq, Module.finrank_fin_fun, Module.natCard_eq_pow_finrank, Submodule.finrank_le, Submodule.iSup_induction, Submodule.mem_dualAnnihilator, Subspace.finrank_add_finrank_dualAnnihilator_eq, dotProductEquiv_apply_apply |
+| primrec_factorial | SkolemBridge.lean, 84 | R84 (the factorial is primitive recursive) | Primrec.nat_rec₁, Primrec.nat_mul, Primrec.succ |
+| primrec_pow | SkolemBridge.lean, 92 | R84 (powers are primitive recursive) | Nat.Primrec.pow, Primrec₂.unpaired' |
+| primrec_skolemPeriod | SkolemBridge.lean, 95 | R84: the period function of item C32 of list C is primitive recursive | Nat.Primrec.pow, Primrec.nat_rec₁, Primrec.nat_mul, Primrec₂.unpaired' |
+| skolemPeriod_pos | SkolemBridge.lean, 104 | R84 (the period is at least 1) | Nat.factorial_pos |
+| hypothesisS_of_parts | SkolemBridge.lean, 111 | R84: Hypothesis S (item C0) from three parts of item C32 of list C. The three parts enter as a hypothesis, so the theorem is conditional on list C | Nat.Primrec.pow, Nat.factorial_pos, Primrec.nat_rec₁, Primrec.to_comp |
