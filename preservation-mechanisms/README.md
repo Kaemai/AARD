@@ -29,7 +29,7 @@ The work was produced using Claude to execute and run the generator architecture
 
 | Path | Contents |
 | --- | --- |
-| [`docs/report.md`](docs/report.md) | The report: 91 numbered results R1 to R91, each a theorem, a counterexample or a labelled observation, with the tests, the formal verification, the status of every claim, related work, open questions and sources |
+| [`docs/report.md`](docs/report.md) | The report: 95 numbered results R1 to R95, each a theorem, a counterexample or a labelled observation, with the tests, the formal verification, the status of every claim, related work, open questions and sources |
 | [`docs/proofs.md`](docs/proofs.md) | The written proofs |
 | [`docs/theorem-index.md`](docs/theorem-index.md) | The 37 earlier AARD statements one by one: the theorem of the report that contains each, its proof, its Lean reference |
 | [`docs/general-theorems.md`](docs/general-theorems.md) | The named general theorems behind the results, with their place in Mathlib |
@@ -38,7 +38,7 @@ The work was produced using Claude to execute and run the generator architecture
 | [`docs/pdf/`](docs/pdf/) | The same six documents typeset, with formulas rendered |
 | [`aard/`](aard/) | The earlier AARD findings as statements: results A1 to A37 of version 9 of the paper *Random Krylov matrices of a nonderogatory matrix: independent minors and rank preservation*, the literature it cites, and list C: the hypothesis it uses and the 41 Lean statements of the archive that the hypothesis comes from, with a note that names the source |
 | [`lean/`](lean/) | A Lean 4 project: 132 theorems in 15 files, proved from Mathlib |
-| `tests/` | 59 Python scripts, E1 to E58, with their helper modules and the full log of one run. **Not in the repository yet**; they are added in a later commit |
+| `tests/` | 62 Python scripts, E1 to E61, with their helper modules and the full log of one run. **Not in the repository yet**; they are added in a later commit |
 
 ## Standing of the results
 
@@ -55,9 +55,12 @@ Read this before relying on a result.
    R84 to R91 were added on 15 December 2026, from the directions listed in
    [`docs/recent-work.md`](docs/recent-work.md). Their Status paragraph says which parts are proved there, which
    rest on cited theorems that were not read in full, and which are conditional on list C.
+   R92 to R95 were added the same day: three statements proposed by Kareem Ibrahem, checked and sharpened, and
+   one found on the way. Their Status paragraph says that they are proved without hypothesis, that one identity
+   was verified by computer algebra only, and that no search of the literature was made for them.
 3. **The formal verification is partial.** The Lean project states four results in full (the kill law R1, the
    kernel law R2, the counterexample R25 and the equivalence in R21) and checks proof steps of thirty-four more.
-   Fifty-three results have no Lean theorem. The theorem for R84 is conditional: it takes three parts of one
+   Fifty-seven results have no Lean theorem. The theorem for R84 is conditional: it takes three parts of one
    statement of list C as its hypothesis. The report's Formal verification section lists the coverage result by
    result.
 4. **A test is not a proof.** The scripts enumerate every parameter value over the small sizes named in the
