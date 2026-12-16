@@ -37,7 +37,7 @@ The work was produced using Claude to execute and run the generator architecture
 | [`docs/recent-work.md`](docs/recent-work.md) | The source of list C and its formal proofs, the publications found around it on 15 December 2026, and nine directions that the report had not investigated, with what was done with eight of them on the same day (R84 to R91) |
 | [`docs/pdf/`](docs/pdf/) | The same six documents typeset, with formulas rendered |
 | [`aard/`](aard/) | The earlier AARD findings as statements: results A1 to A37 of version 9 of the paper *Random Krylov matrices of a nonderogatory matrix: independent minors and rank preservation*, the literature it cites, and list C: the hypothesis it uses and the 41 Lean statements of the archive that the hypothesis comes from, with a note that names the source |
-| [`lean/`](lean/) | A Lean 4 project: 132 theorems in 15 files, proved from Mathlib |
+| [`lean/`](lean/) | A Lean 4 project: 208 theorems in 20 files, proved from Mathlib |
 | `tests/` | 66 Python scripts, E1 to E65, with their helper modules and the full log of one run. **Not in the repository yet**; they are added in a later commit |
 
 ## Standing of the results
@@ -65,11 +65,13 @@ Read this before relying on a result.
    fixed finite field (R101). Their Status paragraph says that R96, R97, R99 and R100 are proved there, that
    R98 quotes published theorems and marks its one use of Beal's conjecture, that R101 rests on two cited
    theorems that were not read in full, and that a search of that size does not show that a result is new.
-3. **The formal verification is partial.** The Lean project states four results in full (the kill law R1, the
-   kernel law R2, the counterexample R25 and the equivalence in R21) and checks proof steps of thirty-four more.
-   Sixty-three results have no Lean theorem. The theorem for R84 is conditional: it takes three parts of one
-   statement of list C as its hypothesis. The report's Formal verification section lists the coverage result by
-   result.
+3. **The formal verification is partial.** The Lean project states six results in full (the kill law R1, the
+   kernel law R2, uniform loss R17, the counterexample R25, the equivalence in R21 and the main statement of
+   R92) and checks proof steps of fifty-five more. Forty results have no Lean theorem. The theorem for R84
+   is conditional: it takes three parts of one statement of list C as its hypothesis. Seventy-six of the 208
+   theorems were added on 16 December 2026. Those about windows are statements about a function u·A·v: the
+   step from a sketch and a subspace to that function is in the written proofs only. The report's Formal
+   verification section lists the coverage result by result.
 4. **A test is not a proof.** The scripts enumerate every parameter value over the small sizes named in the
    report's Tests section and compare exact fractions; some tests sample, and the report says which.
 5. **One result rests on formal proofs made elsewhere.** A32(a) and (b), derived in R35, use Hypothesis S,
@@ -113,8 +115,8 @@ lake build
 lake env lean Aard/Axioms.lean
 ```
 
-The first command fetches Mathlib's prebuilt files, the second builds the 15 files, and the third prints the
-axioms that 91 of the theorems depend on: none beyond `propext`, `Classical.choice` and `Quot.sound`.
+The first command fetches Mathlib's prebuilt files, the second builds the 20 files, and the third prints the
+axioms that 167 of the theorems depend on: none beyond `propext`, `Classical.choice` and `Quot.sound`.
 [`lean/README.md`](lean/README.md) says what was run to check this copy, and
 [`lean/THEOREMS.md`](lean/THEOREMS.md) lists every theorem with the result it supports.
 

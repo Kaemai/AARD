@@ -2,7 +2,7 @@
 
 Produced using Claude to execute and run the generator architecture built by Kareem Ibrahem.
 
-All 132 theorems of the project, in the order of the files. 'Supports' names the result of the report that the theorem checks or whose core it is.
+All 208 theorems of the project, in the order of the files. 'Supports' names the result of the report that the theorem checks or whose core it is.
 'Library theorems called' lists the distinctive Mathlib theorems that occur in the compiled proof, directly or through other theorems of this project;
 it is produced from the proof terms by scripts/Deps.lean, and general lemmas of algebra, order and finite sets are left out.
 No file of the AARD archive is imported: every statement here is proved from Mathlib v4.36.0 alone.
@@ -143,3 +143,79 @@ nothing of the archive is proved or checked there.
 | primrec_skolemPeriod | SkolemBridge.lean, 95 | R84: the period function of item C32 of list C is primitive recursive | Nat.Primrec.pow, Primrec.nat_rec₁, Primrec.nat_mul, Primrec₂.unpaired' |
 | skolemPeriod_pos | SkolemBridge.lean, 104 | R84 (the period is at least 1) | Nat.factorial_pos |
 | hypothesisS_of_parts | SkolemBridge.lean, 111 | R84: Hypothesis S (item C0) from three parts of item C32 of list C. The three parts enter as a hypothesis, so the theorem is conditional on list C | Nat.Primrec.pow, Nat.factorial_pos, Primrec.nat_rec₁, Primrec.to_comp |
+| path_card | Paths.lean, 43 | R92, the branch law: a path that occurs holds q^(d − rank A) parameters | LinearMap.finrank_range_add_finrank_ker, Module.natCard_eq_pow_finrank |
+| path_empty | Paths.lean, 55 | R92: a path whose system has no solution does not occur | none beyond general lemmas |
+| terminal_card | Paths.lean, 62 | R92: along a path the terminal quantity is uniform on its values, q^(d − rank (A; B)) parameters for each | LinearMap.finrank_range_add_finrank_ker, Module.natCard_eq_pow_finrank |
+| terminal_determined_iff | Paths.lean, 74 | R92, the criterion: the terminal quantity is determined on a path exactly when ker A ≤ ker B | none beyond general lemmas |
+| terminal_determined_iff_rank | Paths.lean, 91 | R92, the criterion as rank (A; B) = rank A | LinearMap.finrank_range_add_finrank_ker, LinearMap.ker_prod, Submodule.eq_of_le_of_finrank_eq, Submodule.finrank_mono |
+| stack_kill_card | Paths.lean, 112 | R62, R68: the kill law for read-outs of one parameter, and so for rows with gaps | LinearMap.finrank_range_add_finrank_ker, Module.natCard_eq_pow_finrank |
+| uniform_loss | Paths.lean, 126 | R17, stated in full as a count | none beyond general lemmas |
+| joint_fiber_card | Paths.lean, 146 | R76, R83: every feasible pair of outputs comes from as many parameters as the pair (0, 0) | none beyond general lemmas |
+| card_inf_mul_card_sup | Paths.lean, 156 | R65, R83: the orders of H ∩ K and HK multiply to the orders of H and K | Subgroup.relIndex_mul_card, Subgroup.relIndex_sup_right |
+| overlap_lift | Paths.lean, 175 | R78, R83, R100: the lift of a shared parameter over a fresh one is the index of HK | Subgroup.card_mul_index, Subgroup.relIndex_mul_card, Subgroup.relIndex_sup_right |
+| submodular_card | Paths.lean, 186 | R65: the submodular inequality for kill sets over Z/N | Subgroup.card_le_of_le, Subgroup.relIndex_mul_card, Subgroup.relIndex_sup_right |
+| index_inf_mul_index_sup | Paths.lean, 192 | R80, R83: the indices of the meet and the join | Subgroup.card_mul_index, Subgroup.relIndex_mul_card, Subgroup.relIndex_sup_right |
+| interface_card | Paths.lean, 213 | R80, R83, R100: values of the past times values of the future equal the joint values times the order of the interface | MonoidHom.ker_prod, Subgroup.card_mul_index, Subgroup.index_ker, Subgroup.relIndex_mul_card, Subgroup.relIndex_sup_right |
+| overlap_eq | Paths.lean, 231 | R77: the overlap of two subspaces of inputs, dim (E(A) ∩ E(B)) + ρ(A + B) = ρ(A) + ρ(B), stated for every linear family | Submodule.dualAnnihilator_sup_eq, Submodule.finrank_le, Submodule.finrank_sup_add_finrank_inf_eq, Subspace.finrank_add_finrank_dualAnnihilator_eq |
+| overlap_lift_family | Paths.lean, 248 | R77: the parameters that kill A and B number q to the overlap times what independence would give | Module.natCard_eq_pow_finrank, Submodule.dualAnnihilator_sup_eq, Submodule.finrank_sup_add_finrank_inf_eq, Subspace.finrank_add_finrank_dualAnnihilator_eq |
+| wordVec_nil | Words.lean, 36 | R94: the vector of the empty word | none beyond general lemmas |
+| wordVec_cons | Words.lean, 39 | R94: the vector of a word with one more letter in front | none beyond general lemmas |
+| words_vanish_iff | Words.lean, 45 | R94, the criterion: Δ vanishes on every word exactly when u vanishes on the reachable space | none beyond general lemmas |
+| reach_mono | Words.lean, 59 | R94: the reachable spaces grow with the length | none beyond general lemmas |
+| mem_reach_zero | Words.lean, 65 | R94: the starting vector is reachable | none beyond general lemmas |
+| map_mem_reach | Words.lean, 69 | R94: a letter raises the level by one | none beyond general lemmas |
+| wordVec_mem_of_stable | Words.lean, 80 | R94: once the reachable spaces stop growing they hold every word | none beyond general lemmas |
+| reach_finrank_growth | Words.lean, 89 | R94: while they grow, the dimension grows by one at each level | Submodule.finrank_lt_finrank_of_lt, finrank_bot |
+| reach_le_span | Words.lean, 108 | R94: the reachable spaces lie in the span of all words | none beyond general lemmas |
+| wordVec_zero | Words.lean, 114 | R94: the zero vector | none beyond general lemmas |
+| exists_reach_stable | Words.lean, 121 | R94: the growth stops before the level d | Submodule.finrank_lt_finrank_of_lt, Submodule.finrank_mono, finrank_bot |
+| reach_pred_eq_span | Words.lean, 135 | R94: L_∞ = L_(d−1) | Submodule.finrank_lt_finrank_of_lt, Submodule.finrank_mono, finrank_bot |
+| word_length_bound_reach | Words.lean, 150 | R94: the words of length at most d − 1 decide | Submodule.finrank_lt_finrank_of_lt, Submodule.finrank_mono, finrank_bot |
+| word_length_bound | Words.lean, 168 | R94: the bound N − 1 | Submodule.finrank_le, Submodule.finrank_lt_finrank_of_lt, Submodule.finrank_mono, finrank_bot |
+| powProd_cons | Words.lean, 184 | R89: the product of powers, one multiplier more | none beyond general lemmas |
+| box_test | Words.lean, 191 | R89, the box test, for any list of multipliers over a commutative ring | Matrix.aeval_self_charpoly, Matrix.charpoly_monic, Matrix.charpoly_natDegree_eq_dim |
+| pencil_det_linear | Words.lean, 234 | R91: the window is linear along a pencil of subspaces | Matrix.det_updateCol_add, Matrix.det_updateCol_smul |
+| pencil_fail_twice_iff | Words.lean, 242 | R91: two shifts share their failing member exactly when F = 0 | none beyond general lemmas |
+| residue_certificate | Words.lean, 262 | R50, R88: a residue certificate excludes every zero at the shifts m ≥ 0 | none beyond general lemmas |
+| purePower_window | Words.lean, 288 | R98: the window with pure powers is a^m₁ + b^m₂ − c^m₃ | none beyond general lemmas |
+| purePower_fails_iff | Words.lean, 298 | R98: it fails exactly at the solutions of a^x + b^y = c^z | none beyond general lemmas |
+| purePower_three_solutions | Words.lean, 305 | R98: the three solutions for the bases 3, 5 and c = 2 | none beyond general lemmas |
+| lattice_window | Words.lean, 312 | R89: the window of the example is 4^m₁ − 2^m₂ | none beyond general lemmas |
+| lattice_fails_iff | Words.lean, 321 | R89: it fails exactly on the line m₂ = 2m₁ | none beyond general lemmas |
+| quotient_witness | Periods.lean, 30 | R96, the witness: 1 + ζ = ζ(1 + 1/ζ) | none beyond general lemmas |
+| order_eight_witness | Periods.lean, 37 | R96: equality for two roots that are not conjugate, the quotient of 1 + i by √2 has order 8 | none beyond general lemmas |
+| orderOf_pow_part | Periods.lean, 60 | R96: the order of a power, for the reduction to a prime power | orderOf_pow' |
+| power_reduction | Periods.lean, 64 | R96: the reduction to a prime power | orderOf_pow' |
+| affine_commutator | Periods.lean, 71 | R96: the commutator of two affine maps, a step of the case p = 2 | none beyond general lemmas |
+| affine_iterate | Periods.lean, 77 | R96: the iterates of one affine map, a step of the case of odd p | geom_sum_mul |
+| order_lift | Periods.lean, 88 | R96: the order of an element of a quotient divides the order of a preimage | orderOf_map_dvd |
+| spaceFilling_vanishes | Periods.lean, 99 | R97, step 1 in the direction that needs no ideal theory: x^(q)·A·x with A alternating vanishes on F_q^n | FiniteField.pow_card, Fintype.sum_prod_type' |
+| f2_form_vanishes | Periods.lean, 124 | R97: the form h(0)h(1)(h(0) + h(1)) vanishes over F₂ | none beyond general lemmas |
+| defect_three | Periods.lean, 138 | R101, step 2: the defect under a combination of three maps is at most the sum of the three defects | Submodule.finrank_mono, Submodule.finrank_sup_add_finrank_inf_eq |
+| weakAlt_mono | Signs.lean, 44 | R28, R99: fewer weak sign changes | none beyond general lemmas |
+| exists_step_nonneg_aux | Signs.lean, 49 | R28, R99: a step between two values, by induction | none beyond general lemmas |
+| exists_step_nonneg | Signs.lean, 72 | R28, R99: a difference of two values that is ≥ 0 has a step between that is ≥ 0 | none beyond general lemmas |
+| weakAlt_diff | Signs.lean, 81 | R28, R99: the step in place of Rolle's theorem, differences lose one weak sign change | none beyond general lemmas |
+| weakAlt_mul_pos | Signs.lean, 114 | R28, R99: a positive factor keeps the weak sign changes | none beyond general lemmas |
+| not_weakAlt_of_pos | Signs.lean, 123 | R28, R99: a sequence of one strict sign has none | none beyond general lemmas |
+| weakAlt_of_zeros | Signs.lean, 158 | R28, R99: D zeros give D weak sign changes | none beyond general lemmas |
+| weakAlt_of_zero_set | Signs.lean, 182 | R28, R99: the same for a finite set of zeros | Finset.orderEmbOfFin_mem |
+| expSum_scale_diff | Signs.lean, 200 | R28, R99: dividing by ρ^m and taking differences | none beyond general lemmas |
+| weakAlt_expSum_step | Signs.lean, 213 | R28, R99: the step of the induction | none beyond general lemmas |
+| expSum_not_weakAlt | Signs.lean, 227 | R99: D terms with distinct positive bases have fewer than D weak sign changes | none beyond general lemmas |
+| expSum_card_zeros_lt | Signs.lean, 277 | R99: at most D − 1 failing shifts among all integers, stated in full for a sum of exponential terms | Finset.orderEmbOfFin_mem |
+| expSum_collect | Signs.lean, 290 | R99: terms with equal bases are collected | none beyond general lemmas |
+| expSum_zero_or_few_zeros | Signs.lean, 310 | R99: with positive bases that may coincide the sum vanishes at every integer or at fewer than D | Finset.orderEmbOfFin_mem |
+| expSum_eq_zero_iff | Signs.lean, 336 | R99: a class fails entirely exactly when its combined coefficients vanish | Finset.orderEmbOfFin_mem |
+| expSum_zeros_exhausted | Signs.lean, 373 | R99 with R46: D − 1 failing shifts leave no other | Finset.orderEmbOfFin_mem |
+| expSum_parity_class | Signs.lean, 391 | R99: products of both signs, each parity class fails entirely or at fewer than D shifts | Finset.orderEmbOfFin_mem |
+| signChanges_lt | Signs.lean, 416 | R28, R99: the sign changes of D coefficients are at most D − 1 | none beyond general lemmas |
+| descartes_aux | Signs.lean, 424 | R28, R99: the rule of signs for weak sign changes | none beyond general lemmas |
+| descartes_zeros | Signs.lean, 543 | R28, R99: the rule of signs at the integers, stated in full for a sum of exponential terms | Finset.orderEmbOfFin_mem |
+| descartes_no_zero | Signs.lean, 553 | R28: coefficients of one sign, no failing shift | Finset.orderEmbOfFin_mem |
+| dominant_sign | Signs.lean, 566 | R87: the sign at a dominant term | none beyond general lemmas |
+| alternating_three_det | Instances.lean, 23 | R61: every alternating 3 × 3 matrix is singular | Matrix.det_fin_three |
+| blowUp_mul_inv | Instances.lean, 48 | R61: the inverse of the blow-up by I, E₁₂ and E₂₁ | none beyond general lemmas |
+| blowUp_isUnit_det | Instances.lean, 55 | R61: the blow-up is invertible over every commutative ring | Matrix.isUnit_det_of_right_inverse |
+| return_shared_count | Instances.lean, 65 | R79, one parameter: a^k = 1 has gcd(q − 1, k) solutions in a field with q elements | IsCyclic.card_powMonoidHom_ker, Nat.card_units |
+| return_fresh_count | Instances.lean, 90 | R79, fresh parameters: the k-tuples with product 1 in a finite commutative group G number the (k − 1)-th power of the order of G | MonoidHom.range_eq_top, Subgroup.card_mul_index, Subgroup.card_top, Subgroup.index_ker |

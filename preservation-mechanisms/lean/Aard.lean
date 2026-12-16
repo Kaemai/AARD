@@ -1,5 +1,5 @@
 /-
-Root of the library `Aard`: imports the fourteen files of the project.
+Root of the library `Aard`: imports the twenty files of the project.
 
 Lean project of the report "Preservation, loss and recovery under parameterized transformations".
 This analysis was produced using Claude to execute and run the generator architecture built by
@@ -20,3 +20,8 @@ import Aard.Reduced
 import Aard.Generic
 import Aard.Family
 import Aard.SkolemBridge
+import Aard.Paths
+import Aard.Words
+import Aard.Periods
+import Aard.Signs
+import Aard.Instances

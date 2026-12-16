@@ -21,7 +21,11 @@ import Aard.Reduced
 import Aard.Generic
 import Aard.Family
 import Aard.SkolemBridge
-
+import Aard.Paths
+import Aard.Words
+import Aard.Periods
+import Aard.Signs
+import Aard.Instances
 #print axioms Aard.first_moment_exchange
 #print axioms Aard.union_bound
 #print axioms Aard.fiber_card_eq_ker_card
@@ -113,3 +117,79 @@ import Aard.SkolemBridge
 #print axioms Aard.SkolemBridge.primrec_skolemPeriod
 #print axioms Aard.SkolemBridge.skolemPeriod_pos
 #print axioms Aard.SkolemBridge.hypothesisS_of_parts
+#print axioms Aard.path_card
+#print axioms Aard.path_empty
+#print axioms Aard.terminal_card
+#print axioms Aard.terminal_determined_iff
+#print axioms Aard.terminal_determined_iff_rank
+#print axioms Aard.stack_kill_card
+#print axioms Aard.uniform_loss
+#print axioms Aard.joint_fiber_card
+#print axioms Aard.card_inf_mul_card_sup
+#print axioms Aard.overlap_lift
+#print axioms Aard.submodular_card
+#print axioms Aard.index_inf_mul_index_sup
+#print axioms Aard.interface_card
+#print axioms Aard.wordVec_nil
+#print axioms Aard.wordVec_cons
+#print axioms Aard.words_vanish_iff
+#print axioms Aard.reach_mono
+#print axioms Aard.mem_reach_zero
+#print axioms Aard.map_mem_reach
+#print axioms Aard.wordVec_mem_of_stable
+#print axioms Aard.reach_finrank_growth
+#print axioms Aard.reach_le_span
+#print axioms Aard.wordVec_zero
+#print axioms Aard.exists_reach_stable
+#print axioms Aard.reach_pred_eq_span
+#print axioms Aard.word_length_bound_reach
+#print axioms Aard.powProd_cons
+#print axioms Aard.box_test
+#print axioms Aard.pencil_det_linear
+#print axioms Aard.pencil_fail_twice_iff
+#print axioms Aard.residue_certificate
+#print axioms Aard.purePower_window
+#print axioms Aard.purePower_fails_iff
+#print axioms Aard.purePower_three_solutions
+#print axioms Aard.lattice_window
+#print axioms Aard.lattice_fails_iff
+#print axioms Aard.quotient_witness
+#print axioms Aard.orderOf_pow_part
+#print axioms Aard.power_reduction
+#print axioms Aard.affine_commutator
+#print axioms Aard.affine_iterate
+#print axioms Aard.order_lift
+#print axioms Aard.spaceFilling_vanishes
+#print axioms Aard.f2_form_vanishes
+#print axioms Aard.defect_three
+#print axioms Aard.weakAlt_mono
+#print axioms Aard.exists_step_nonneg_aux
+#print axioms Aard.weakAlt_diff
+#print axioms Aard.weakAlt_mul_pos
+#print axioms Aard.not_weakAlt_of_pos
+#print axioms Aard.weakAlt_of_zeros
+#print axioms Aard.weakAlt_of_zero_set
+#print axioms Aard.expSum_scale_diff
+#print axioms Aard.weakAlt_expSum_step
+#print axioms Aard.expSum_not_weakAlt
+#print axioms Aard.expSum_card_zeros_lt
+#print axioms Aard.expSum_collect
+#print axioms Aard.expSum_zero_or_few_zeros
+#print axioms Aard.expSum_eq_zero_iff
+#print axioms Aard.expSum_zeros_exhausted
+#print axioms Aard.expSum_parity_class
+#print axioms Aard.signChanges_lt
+#print axioms Aard.descartes_aux
+#print axioms Aard.descartes_zeros
+#print axioms Aard.descartes_no_zero
+#print axioms Aard.dominant_sign
+#print axioms Aard.alternating_three_det
+#print axioms Aard.blowUp_mul_inv
+#print axioms Aard.blowUp_isUnit_det
+#print axioms Aard.return_shared_count
+#print axioms Aard.return_fresh_count
+#print axioms Aard.word_length_bound
+#print axioms Aard.exists_step_nonneg
+#print axioms Aard.overlap_eq
+#print axioms Aard.overlap_lift_family
+#print axioms Aard.order_eight_witness
