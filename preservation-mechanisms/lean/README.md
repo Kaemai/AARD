@@ -34,8 +34,8 @@ All 132 theorems compile with no `sorry`. The 91 audited in `Aard/Axioms.lean` d
 closed form of the Möbius function of the subspace lattice is not formalized), the merged-invariant
 counterexample R25, and the equivalence of the two-sided rank event with the two one-sided events in R21. For
 thirty-four further results the theorems here are the steps of the proof that carry the argument, as
-[`THEOREMS.md`](THEOREMS.md) names them. Fifty-seven results have no theorem here: R4 to R8, R11, R13,
-R14, R17, R19, R20, R23, R28, R31, R33, R35, R40, R44, R45, R53, R55, R57 to R69, R71 to R75, R77 to R83, R85 to R91 and R92 to R95. For R84 the theorem of `Aard/SkolemBridge.lean` is conditional:
+[`THEOREMS.md`](THEOREMS.md) names them. Sixty-three results have no theorem here: R4 to R8, R11, R13,
+R14, R17, R19, R20, R23, R28, R31, R33, R35, R40, R44, R45, R53, R55, R57 to R69, R71 to R75, R77 to R83, R85 to R91 and R92 to R101. For R84 the theorem of `Aard/SkolemBridge.lean` is conditional:
 it derives Hypothesis S from three parts of item C32 of list C, which it takes as a hypothesis.
 
 **Sources.** Every statement is proved from Mathlib alone. No file of the archive of formal statements that
