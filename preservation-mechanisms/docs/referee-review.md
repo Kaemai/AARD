@@ -2,7 +2,7 @@
 
 11 December 2026
 
-> **Repository copy.** This is the *Referee review* tab of the project's working document, revision 10, exported on 13 December 2026. In the text a "tab" is one of the six files of this folder: [Report](report.md), [Proofs](proofs.md), [Theorem index](theorem-index.md), [General theorems](general-theorems.md), [Referee review](referee-review.md), [Recent work and avenues](recent-work.md). The Lean project that the text calls `aard_lean_project.zip` is the folder [`lean/`](../lean/); the test scripts E1 to E52 and their log belong to the folder `tests/`, and the top-level [README](../README.md) says what is in the repository. Display formulas are LaTeX; [pdf/referee-review.pdf](pdf/referee-review.pdf) is a typeset copy.
+> **Repository copy.** This is the *Referee review* tab of the project's working document, revision 13, exported on 15 December 2026. In the text a "tab" is one of the six files of this folder: [Report](report.md), [Proofs](proofs.md), [Theorem index](theorem-index.md), [General theorems](general-theorems.md), [Referee review](referee-review.md), [Recent work and avenues](recent-work.md). The Lean project that the text calls `aard_lean_project.zip` is the folder [`lean/`](../lean/); the test scripts E1 to E58 and their log belong to the folder `tests/`, and the top-level [README](../README.md) says what is in the repository. Display formulas are LaTeX; [pdf/referee-review.pdf](pdf/referee-review.pdf) is a typeset copy.
 
 This review describes the Report as it stood before the revision of 11 December 2026. The section State of the fixes says what was done about each of the sixteen weak points, and what is left.
 
@@ -150,7 +150,7 @@ All sixteen points were acted on in the revision of 11 December 2026. Four are c
 | No. | What was done | What is left |
 | --- | --- | --- |
 | 1 | The 56 rows read "Derived here", and the rows with prior work name it. The Report has a Related work section of 19 rows | The search was not exhaustive; MathSciNet and zbMATH were not searched |
-| 2 | A32(a), (b) and every line that depends on them are marked conditional: in the Verdict, R35, the Status table, the Sources and the Theorem index. The Verdict leads with R46 to R50. Hypothesis S is set beside the conjectures of Bilu and others and of Luca, Ouaknine and Worrell | Hypothesis S itself. Nothing here bears on its truth |
+| 2 | A32(a), (b) and every line that depends on them are marked conditional: in the Abstract (the Verdict until 15 December 2026), R35, the Status table, the Sources and the Theorem index. The Abstract states what holds without hypothesis (R48, R85) before the conditional statement (R35, R84). Hypothesis S is set beside the conjectures of Bilu and others and of Luca, Ouaknine and Worrell | Hypothesis S itself. Nothing here bears on its truth |
 | 3 | A section Mechanisms and independence defines both terms, states three proved facts and cites Buss, Frandsen and Shallit. The rest is called a classification | No proof that the classification is complete, and no separating example for symmetry |
 | 4 | The count is 35 of 37. A37 is given as two variants, and nothing is claimed about the lemma of the paper | Section 11 of the paper has to be compared by someone who has it. The curve of A16 is undefined in the known values. The statements of list A are not reproduced in this doc, so a reader still needs the file of known values |
 | 5 | The Lean project states R1 and R2 in full for every linear family with relative kernels, and the Krylov kill law and preservation law: file Family, 28 theorems, 127 in all, 86 audited. The Report gives the coverage result by result | Thirty results have proof steps only and twenty have none. The closed form of the Möbius function is not formalized |
@@ -162,7 +162,7 @@ All sixteen points were acted on in the revision of 11 December 2026. Four are c
 | 11 | Each count and each fact is stated once: 21 instances, six combinations, no "now" and no "corrected" | Nothing |
 | 12 | The Setting has a table of ten names with the standard notion behind each | The names are still used in the text |
 | 13 | The tensor section cites Strassen and the noncommutative rank; the preprint is a remark | Nothing |
-| 14 | The first sentence of the Verdict states the scope | The title is unchanged |
+| 14 | The first paragraph of the Abstract, which replaced the Verdict on 15 December 2026, states the scope | The title is unchanged |
 | 15 | The Formal verification section records who wrote and who checked what | No independent review has taken place |
 | 16 | R36 says that the hardness is for arbitrary lists and proves nothing about Krylov stacks | Nothing |
 

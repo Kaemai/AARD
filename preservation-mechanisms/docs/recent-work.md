@@ -1,6 +1,6 @@
 # Recent work and avenues
 
-> **Repository copy.** This is the *Recent work and avenues* tab of the project's working document, revision 12, exported on 15 December 2026. In the text a "tab" is one of the six files of this folder: [Report](report.md), [Proofs](proofs.md), [Theorem index](theorem-index.md), [General theorems](general-theorems.md), [Referee review](referee-review.md), [Recent work and avenues](recent-work.md). The Lean project that the text calls `aard_lean_project.zip` is the folder [`lean/`](../lean/); the test scripts E1 to E52 and their log belong to the folder `tests/`, and the top-level [README](../README.md) says what is in the repository. Display formulas are LaTeX; [pdf/recent-work.pdf](pdf/recent-work.pdf) is a typeset copy.
+> **Repository copy.** This is the *Recent work and avenues* tab of the project's working document, revision 12, exported on 15 December 2026. In the text a "tab" is one of the six files of this folder: [Report](report.md), [Proofs](proofs.md), [Theorem index](theorem-index.md), [General theorems](general-theorems.md), [Referee review](referee-review.md), [Recent work and avenues](recent-work.md). The Lean project that the text calls `aard_lean_project.zip` is the folder [`lean/`](../lean/); the test scripts E1 to E58 and their log belong to the folder `tests/`, and the top-level [README](../README.md) says what is in the repository. Display formulas are LaTeX; [pdf/recent-work.pdf](pdf/recent-work.pdf) is a typeset copy.
 
 15 December 2026
 
