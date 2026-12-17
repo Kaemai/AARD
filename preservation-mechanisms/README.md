@@ -29,7 +29,7 @@ The work was produced using Claude to execute and run the generator architecture
 
 | Path | Contents |
 | --- | --- |
-| [`docs/report.md`](docs/report.md) | The report: 114 numbered results R1 to R114, each a theorem, a counterexample or a labelled observation, with the tests, the formal verification, the status of every claim, related work, open questions and sources |
+| [`docs/report.md`](docs/report.md) | The report: 116 numbered results R1 to R116, each a theorem, a counterexample or a labelled observation, with the tests, the formal verification, the status of every claim, related work, open questions and sources |
 | [`docs/proofs.md`](docs/proofs.md) | The written proofs |
 | [`docs/theorem-index.md`](docs/theorem-index.md) | The 37 earlier AARD statements one by one: the theorem of the report that contains each, its proof, its Lean reference |
 | [`docs/general-theorems.md`](docs/general-theorems.md) | The named general theorems behind the results, with their place in Mathlib |
@@ -95,10 +95,19 @@ Read this before relying on a result.
    is needed. The family and its ranks are published (Derksen and Makam 2018, read only in an automatic
    account of the arXiv version); the statement on stacks was not found in what was read, and two searches
    do not show that it is new.
+   R115 and R116 were added the same day, after Kareem Ibrahem supplied a preprint of 10 December 2026 that
+   states a proof of the abelian quotients conjecture of Kovács and Praeger (Lee and six co-authors,
+   arXiv:2612.17646; read in full, not reviewed). R115 rests on its Theorem B: the orders of the roots of
+   unity in the splitting field of a rational polynomial of degree n are the r for which the prime powers of
+   the cyclic factors of (Z/r)* sum to at most n. R96 had left this as a case of that conjecture; for n ≤ 9
+   the earlier results already decide it. R116 does not rest on the preprint: it gives the least number of
+   roots of a rational polynomial two of whose roots have a quotient of order r, for every r up to 45 and
+   for 60, by a count over the subgroups of affine groups, and the complete list of orders for at most
+   seven roots. No Lean theorem was written for the two.
 3. **The formal verification is partial.** The Lean project states six results in full (the kill law R1, the
    kernel law R2, uniform loss R17, the counterexample R25, the equivalence in R21 and the main statement of
-   R92) and checks proof steps of fifty-five more. Fifty-three results have no Lean theorem, among them the
-   thirteen of 16 and 17 December 2026, R102 to R114. The theorem for R84
+   R92) and checks proof steps of fifty-five more. Fifty-five results have no Lean theorem, among them the
+   fifteen of 16 and 17 December 2026, R102 to R116. The theorem for R84
    is conditional: it takes three parts of one statement of list C as its hypothesis. Seventy-six of the 208
    theorems were added on 16 December 2026. Those about windows are statements about a function u·A·v: the
    step from a sketch and a subspace to that function is in the written proofs only. The report's Formal
