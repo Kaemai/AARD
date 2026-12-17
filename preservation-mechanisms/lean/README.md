@@ -40,10 +40,10 @@ the terminal quantity and the criterion, in the forms ker A ≤ ker B and rank (
 further results the theorems here are the steps of the proof that carry the argument, as
 [`THEOREMS.md`](THEOREMS.md) names them. For R89, for R94 and for R28 with R99 the main statement is itself a
 theorem here, in the form that the proof uses: the box test for u·A₁^(e₁)⋯A_t^(e_t)·v, the criterion and the
-length bounds for u·A_w·v, and the rule of signs for a sum of exponential terms at integer arguments. Fifty-five
+length bounds for u·A_w·v, and the rule of signs for a sum of exponential terms at integer arguments. Fifty-six
 results have no theorem here: R4 to R8, R11, R13, R14, R19, R20, R23, R31, R33, R35, R40, R44, R45, R53, R55,
-R57 to R60, R63, R64, R66, R67, R69, R71 to R75, R81, R82, R85, R86, R90, R93, R95 and the fifteen results
-of 16 and 17 December 2026, R102 to R116. For R84 the theorem
+R57 to R60, R63, R64, R66, R67, R69, R71 to R75, R81, R82, R85, R86, R90, R93, R95 and the sixteen results
+of 16 and 17 December 2026, R102 to R117. For R84 the theorem
 of `Aard/SkolemBridge.lean` is conditional: it derives Hypothesis S from three parts of item C32 of list C,
 which it takes as a hypothesis.
 
