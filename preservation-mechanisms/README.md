@@ -29,12 +29,12 @@ The work was produced using Claude to execute and run the generator architecture
 
 | Path | Contents |
 | --- | --- |
-| [`docs/report.md`](docs/report.md) | The report: 113 numbered results R1 to R113, each a theorem, a counterexample or a labelled observation, with the tests, the formal verification, the status of every claim, related work, open questions and sources |
+| [`docs/report.md`](docs/report.md) | The report: 114 numbered results R1 to R114, each a theorem, a counterexample or a labelled observation, with the tests, the formal verification, the status of every claim, related work, open questions and sources |
 | [`docs/proofs.md`](docs/proofs.md) | The written proofs |
 | [`docs/theorem-index.md`](docs/theorem-index.md) | The 37 earlier AARD statements one by one: the theorem of the report that contains each, its proof, its Lean reference |
 | [`docs/general-theorems.md`](docs/general-theorems.md) | The named general theorems behind the results, with their place in Mathlib |
 | [`docs/referee-review.md`](docs/referee-review.md) | A literature review and a referee's reading of the report: sixteen weak points and what was done about each |
-| [`docs/recent-work.md`](docs/recent-work.md) | The source of list C and its formal proofs, the publications found around it on 15 December 2026, and nine directions that the report had not investigated, with what was done with eight of them on the same day (R84 to R91); and the literature reviews of 15 and 16 December 2026, the second for the twelve recommended improvements behind R102 to R111; and the paper read in full on 17 December 2026 behind R113 |
+| [`docs/recent-work.md`](docs/recent-work.md) | The source of list C and its formal proofs, the publications found around it on 15 December 2026, and nine directions that the report had not investigated, with what was done with eight of them on the same day (R84 to R91); and the literature reviews of 15 and 16 December 2026, the second for the twelve recommended improvements behind R102 to R111; and the paper read in full on 17 December 2026 behind R113, with the search for the family of R114 |
 | [`docs/pdf/`](docs/pdf/) | The same six documents as paginated PDF files. Display formulas appear there as LaTeX source; the markdown files show them rendered on GitHub |
 | [`aard/`](aard/) | The earlier AARD findings as statements: results A1 to A37 of version 9 of the paper *Random Krylov matrices of a nonderogatory matrix: independent minors and rank preservation*, the literature it cites, and list C: the hypothesis it uses and the 41 Lean statements of the archive that the hypothesis comes from, with a note that names the source |
 | [`lean/`](lean/) | A Lean 4 project: 208 theorems in 20 files, proved from Mathlib |
@@ -89,10 +89,16 @@ Read this before relying on a result.
    the exact rate. Their Status paragraph says which statements are that paper's and which are derived, that
    one statement of R112 rests on a single enumerated instance, that no search of the literature was made for
    R112, and that no Lean theorem was written for the two.
+   R114 was added the same day, from a proposal of Kareem Ibrahem: for exterior multiplication from the p-th
+   to the (p+1)-th exterior power in dimension 2p + 1, the computable number d_h of R106 is 1 and the least
+   number of stacked members is p + 1, about half of log₂ k. So the logarithmic factor in the bound of R106
+   is needed. The family and its ranks are published (Derksen and Makam 2018, read only in an automatic
+   account of the arXiv version); the statement on stacks was not found in what was read, and two searches
+   do not show that it is new.
 3. **The formal verification is partial.** The Lean project states six results in full (the kill law R1, the
    kernel law R2, uniform loss R17, the counterexample R25, the equivalence in R21 and the main statement of
-   R92) and checks proof steps of fifty-five more. Fifty-two results have no Lean theorem, among them the
-   twelve of 16 and 17 December 2026, R102 to R113. The theorem for R84
+   R92) and checks proof steps of fifty-five more. Fifty-three results have no Lean theorem, among them the
+   thirteen of 16 and 17 December 2026, R102 to R114. The theorem for R84
    is conditional: it takes three parts of one statement of list C as its hypothesis. Seventy-six of the 208
    theorems were added on 16 December 2026. Those about windows are statements about a function u·A·v: the
    step from a sketch and a subspace to that function is in the written proofs only. The report's Formal
