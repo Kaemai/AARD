@@ -99,8 +99,8 @@ Read this before relying on a result.
    states a proof of the abelian quotients conjecture of Kovács and Praeger (Lee and six co-authors,
    arXiv:2612.17646; read in full, not reviewed). R115 rests on its Theorem B: the orders of the roots of
    unity in the splitting field of a rational polynomial of degree n are the r for which the prime powers of
-   the cyclic factors of (Z/r)* sum to at most n. R96 had left this as a case of that conjecture; for n ≤ 9
-   the earlier results already decide it. R116 does not rest on the preprint: it gives the least number of
+   the cyclic factors of (Z/r)* sum to at most n. R96 had left this as a case of that conjecture; for n ≤ 17
+   results published before the preprint already decide it (Kovács and Praeger 1989, read in full, with R96). R116 does not rest on the preprint: it gives the least number of
    roots of a rational polynomial two of whose roots have a quotient of order r, for every r up to 45 and
    for 60, by a count over the subgroups of affine groups, and the complete list of orders for at most
    seven roots. No Lean theorem was written for the two.
