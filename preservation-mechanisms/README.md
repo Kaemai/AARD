@@ -34,11 +34,11 @@ The work was produced using Claude to execute and run the generator architecture
 | [`docs/theorem-index.md`](docs/theorem-index.md) | The 37 earlier AARD statements one by one: the theorem of the report that contains each, its proof, its Lean reference |
 | [`docs/general-theorems.md`](docs/general-theorems.md) | The named general theorems behind the results, with their place in Mathlib |
 | [`docs/referee-review.md`](docs/referee-review.md) | A literature review and a referee's reading of the report: sixteen weak points and what was done about each |
-| [`docs/recent-work.md`](docs/recent-work.md) | The source of list C and its formal proofs, the publications found around it on 15 December 2026, and nine directions that the report had not investigated, with what was done with eight of them on the same day (R84 to R91); and the literature reviews of 15 and 16 December 2026, the second for the twelve recommended improvements behind R102 to R111; and the paper read in full on 17 December 2026 behind R113, with the search for the family of R114 |
+| [`docs/recent-work.md`](docs/recent-work.md) | The source of list C and its formal proofs, the publications found around it on 15 December 2026, and nine directions that the report had not investigated, with what was done with eight of them on the same day (R84 to R91); and the literature reviews of 15 and 16 December 2026, the second for the twelve recommended improvements behind R102 to R111; and the papers read in full on 17 December 2026 behind R113 and R114, with the searches for the family of R114 and for its blow-ups |
 | [`docs/pdf/`](docs/pdf/) | The same six documents as paginated PDF files. Display formulas appear there as LaTeX source; the markdown files show them rendered on GitHub |
 | [`aard/`](aard/) | The earlier AARD findings as statements: results A1 to A37 of version 9 of the paper *Random Krylov matrices of a nonderogatory matrix: independent minors and rank preservation*, the literature it cites, and list C: the hypothesis it uses and the 41 Lean statements of the archive that the hypothesis comes from, with a note that names the source |
 | [`lean/`](lean/) | A Lean 4 project: 208 theorems in 20 files, proved from Mathlib |
-| `tests/` | 73 Python scripts, E1 to E72, with their helper modules and the full log of one run. **Not in the repository yet**; they are added in a later commit |
+| `tests/` | 74 Python scripts, E1 to E73, with their helper modules and the log of their runs. **Not in the repository yet**; they are added in a later commit |
 
 ## Standing of the results
 
@@ -92,9 +92,13 @@ Read this before relying on a result.
    R114 was added the same day, from a proposal of Kareem Ibrahem: for exterior multiplication from the p-th
    to the (p+1)-th exterior power in dimension 2p + 1, the computable number d_h of R106 is 1 and the least
    number of stacked members is p + 1, about half of log₂ k. So the logarithmic factor in the bound of R106
-   is needed. The family and its ranks are published (Derksen and Makam 2018, read only in an automatic
-   account of the arXiv version); the statement on stacks was not found in what was read, and two searches
-   do not show that it is new.
+   is needed. The family and its ranks are published (Derksen and Makam 2018; Kareem Ibrahem supplied the
+   arXiv version, which was read in full and has no statement on stacks), and two searches do not show that
+   the statement on stacks is new. The least size of an injective blow-up is p + 1 over every field: no
+   smaller size is injective, by the stacks, and a blow-up of that size is published (Derksen and Makam 2019,
+   read only in an automatic account of the arXiv version). The proofs give a second proof of the published
+   statement. For the other sizes the report records what the two papers and a preprint of 2026 state and
+   what a test finds for p ≤ 7; the general case is not derived.
    R115 and R116 were added the same day, after Kareem Ibrahem supplied a preprint of 10 December 2026 that
    states a proof of the abelian quotients conjecture of Kovács and Praeger (Lee and six co-authors,
    arXiv:2612.17646; read in full, not reviewed). R115 rests on its Theorem B: the orders of the roots of
