@@ -29,16 +29,16 @@ The work was produced using Claude to execute and run the generator architecture
 
 | Path | Contents |
 | --- | --- |
-| [`docs/report.md`](docs/report.md) | The report: 117 numbered results R1 to R117, each a theorem, a counterexample or a labelled observation, with the tests, the formal verification, the status of every claim, related work, open questions and sources |
+| [`docs/report.md`](docs/report.md) | The report: 120 numbered results R1 to R120, each a theorem, a counterexample or a labelled observation, with the tests, the formal verification, the status of every claim, related work, open questions and sources |
 | [`docs/proofs.md`](docs/proofs.md) | The written proofs |
 | [`docs/theorem-index.md`](docs/theorem-index.md) | The 37 earlier AARD statements one by one: the theorem of the report that contains each, its proof, its Lean reference |
 | [`docs/general-theorems.md`](docs/general-theorems.md) | The named general theorems behind the results, with their place in Mathlib |
 | [`docs/referee-review.md`](docs/referee-review.md) | A literature review and a referee's reading of the report: sixteen weak points and what was done about each |
-| [`docs/recent-work.md`](docs/recent-work.md) | The source of list C and its formal proofs, the publications found around it on 15 December 2026, and nine directions that the report had not investigated, with what was done with eight of them on the same day (R84 to R91); and the literature reviews of 15 and 16 December 2026, the second for the twelve recommended improvements behind R102 to R111; and the papers read in full on 17 December 2026 behind R113 and R114, with the searches for the family of R114 and for its blow-ups, and the search behind R117 |
+| [`docs/recent-work.md`](docs/recent-work.md) | The source of list C and its formal proofs, the publications found around it on 15 December 2026, and nine directions that the report had not investigated, with what was done with eight of them on the same day (R84 to R91); and the literature reviews of 15 and 16 December 2026, the second for the twelve recommended improvements behind R102 to R111; and the papers read in full on 17 December 2026 behind R113 and R114, with the searches for the family of R114 and for its blow-ups, the search behind R117, and the check and the reading behind R118 to R120 |
 | [`docs/pdf/`](docs/pdf/) | The same six documents as paginated PDF files. Display formulas appear there as LaTeX source; the markdown files show them rendered on GitHub |
 | [`aard/`](aard/) | The earlier AARD findings as statements: results A1 to A37 of version 9 of the paper *Random Krylov matrices of a nonderogatory matrix: independent minors and rank preservation*, the literature it cites, and list C: the hypothesis it uses and the 41 Lean statements of the archive that the hypothesis comes from, with a note that names the source |
 | [`lean/`](lean/) | A Lean 4 project: 208 theorems in 20 files, proved from Mathlib |
-| `tests/` | 75 Python scripts, E1 to E74, with their helper modules and the log of their runs. **Not in the repository yet**; they are added in a later commit |
+| `tests/` | 76 Python scripts, E1 to E75, with their helper modules and the log of their runs. **Not in the repository yet**; they are added in a later commit |
 
 ## Standing of the results
 
@@ -117,10 +117,24 @@ Read this before relying on a result.
    the proof is published (Drungilas and Dubickas 2004, not read in full). A search of 17 December 2026
    found no statement of the least number for roots that are not conjugate; the search was not exhaustive.
    No Lean theorem was written for R117.
+   R118 to R120 were added the same day, from two statements that Kareem Ibrahem proposed. R118: if a
+   variable t occurs in one entry of a square matrix, the determinant is t·C + D, and at a point where the
+   cofactor C is not zero exactly one value of t gives a singular matrix, so t = 0 or t = 1 does not, over
+   every field. Finding such a point is the same question for a matrix one size smaller. R119: along a
+   staircase of p such entries exactly (q − 1)^p values make every nested minor nonsingular, and p
+   determinants find a nonsingular point with values 0 and 1. R120: in a Jacobi–Trudi matrix the step
+   repeats D times, where D is the side of the Durfee square, once the zero parts of the smaller partition
+   are removed, so the probability of a zero determinant is at most 1 − (1 − 1/q)^D. This bound is exact
+   for hooks. It is weaker than the upper bound that Anzis and five co-authors conjecture whenever D ≥ 2,
+   and it does not prove that conjecture. The first step for Jacobi–Trudi matrices is published in their
+   paper (2018, read only in an automatic account of the arXiv version). R118 is elementary, and the
+   problem behind it, maximum rank matrix completion, is a published one (Ivanyos, Karpinski and Saxena
+   2010, read in its abstract only). No search was made for earlier statements of R119, and none beyond
+   that paper for R120. No Lean theorem was written for the three.
 3. **The formal verification is partial.** The Lean project states six results in full (the kill law R1, the
    kernel law R2, uniform loss R17, the counterexample R25, the equivalence in R21 and the main statement of
-   R92) and checks proof steps of fifty-five more. Fifty-six results have no Lean theorem, among them the
-   sixteen of 16 and 17 December 2026, R102 to R117. The theorem for R84
+   R92) and checks proof steps of fifty-five more. Fifty-nine results have no Lean theorem, among them the
+   nineteen of 16 and 17 December 2026, R102 to R120. The theorem for R84
    is conditional: it takes three parts of one statement of list C as its hypothesis. Seventy-six of the 208
    theorems were added on 16 December 2026. Those about windows are statements about a function u·A·v: the
    step from a sketch and a subspace to that function is in the written proofs only. The report's Formal
