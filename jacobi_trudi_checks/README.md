@@ -1,15 +1,17 @@
 # Checks for the paper on concatenated Hankel blocks and Jacobi-Trudi determinants over finite fields
 
 Programs and logs behind Sections 5 and 6 of the paper *Concatenated Hankel blocks over finite fields and a conjecture of
-Blasiak, Dwivedi and Grinberg on Jacobi-Trudi determinants*. Every count is exact. The checks do not enter the proofs.
+Blasiak, Dwivedi and Grinberg on Jacobi-Trudi determinants*. Every count is exact. The checks do not enter the proofs, with one exception: over F_2 the proof of Proposition 7 uses
+22 probabilities over polynomials of degree at most 7, and section 6 of the log of `durfee2_checks.py` recomputes them.
 
 ## How to run
 
     python3 run_checks.py            # about half a minute
     python3 run_checks.py --long     # about a quarter of an hour on four processors
+    python3 durfee2_checks.py        # about a minute; Proposition 7 only
 
-Needs gcc and Python 3.8 or later, and no other package. The script compiles the C programs into a scratch folder (the folder
-named by the environment variable JT_BIN, or a temporary one) and prints a log. The log ends with the number of checks and the
+Needs gcc and Python 3.8 or later, and no other package. Each script compiles the C programs into a scratch folder (the folder
+named by the environment variable JT_BIN, or a temporary one) and prints a log. Each log ends with the number of checks and the
 number that failed. The exit status is 0 only if none failed.
 
 ## Files
@@ -22,8 +24,11 @@ number that failed. The exit status is 0 only if none failed.
 | `jt_patterns.c` | First method for all patterns with k parts: enumeration of the variables of each representative. |
 | `jt_moebius.c` | Second method for all patterns: Moebius inversion over the subspaces of the kernel. It computes no determinant. |
 | `jt_dual.c` | Rank distribution of the dual space of Proposition 6. |
+| `durfee2_checks.py` | Runs the checks for Proposition 7 (Durfee square of side at most 2) and prints their log. |
+| `jt_hooks.c` | For lambda = (a+d, a \| b+d, b) in Frobenius notation: how often the three hook Schur functions (a+d\|b), (a\|b+d), (a\|b) vanish together. |
 | `ff.h`, `ff_test.c` | Tables of the fields F_q for q = 2, 3, 4, 5, 7, 8, 9, 11, 13, and a test of the field axioms for them. |
-| `results_default.txt`, `results_long.txt` | Logs of the two runs of 17 December 2026 (UTC: 18 December). |
+| `results_default.txt`, `results_long.txt` | Logs of the two runs of `run_checks.py` of 17 December 2026 (UTC: 18 December). |
+| `results_durfee2.txt` | Log of the run of `durfee2_checks.py` of the same day. |
 | `ff_test.txt` | Output of `ff_test`. |
 
 A pattern is written as its k entries, each between 1 and k, for example `41221` for the partition (6,3,3,2,1). The programs
@@ -31,7 +36,7 @@ A pattern is written as its k entries, each between 1 and k, for example `41221`
 L is the number of variables of the representative, D the side of its Durfee square, and `singular` the number of the q^L
 assignments with determinant 0.
 
-## Sections of the log
+## Sections of the log of run_checks.py
 
 1. **Theorem 1.** Exact counts for matrices made of Hankel blocks, against the product over j = 1..b of (1 - q^-j).
 2. **The Lemma of Section 3** (Lemma 2.10 of Arora, Ram and Venkateswarlu): simple extensions of simple maps, by brute force.
@@ -42,14 +47,28 @@ assignments with determinant 0.
 6. **Proposition 5.** Partitions with equal patterns and different sizes have equal corank distributions.
 7. **Proposition 6.** The dual-rank identity, and how often its criterion holds.
 
+## Sections of the log of durfee2_checks.py
+
+Here lambda = (a+d, a | b+d, b), and rho = q^3 Pr[the three hooks vanish together], so that P(lambda) = 1/q + 1/q^2 - rho/q^3.
+
+1. **Reduction to hooks.** Direct corank counts of the Jacobi-Trudi matrix against the hook count; the uniform law when the
+   two differences are unequal.
+2. **No overlap** (|a - b| >= d): the exact value of rho.
+3. **Overlap** (|a - b| < d): the lower bounds of the proof, the bound of Conjecture A, and the exact values used in the proof.
+4. **The partition (7,3,2,1,1,1,1).** It is above the bound with the Durfee side when q is congruent to 2 or 3 modulo 5.
+5. **The identities of the proof** on random power series over F_2, F_3, F_5, F_7, with a fixed pseudo-random sequence.
+6. **Over F_2:** the probabilities over polynomials that the proof uses, the tail bound, and the lemma with every index it allows.
+7. **Fields of even order:** the bound 2/q - 1/q^2 for the three coefficients of the proof, over F_2, F_4 and F_8.
+
 ## Runs of 17 December 2026
 
 Machine: four processors, gcc 11.4.0, Python 3.10.12, OpenMP on.
 
-| Mode | Checks | Failed | Time |
+| Script and mode | Checks | Failed | Time |
 | --- | --- | --- | --- |
-| default | 65,655 | 0 | 34 s |
-| long | 128,031 | 0 | 838 s |
+| `run_checks.py`, default | 65,655 | 0 | 34 s |
+| `run_checks.py --long` | 128,031 | 0 | 838 s |
+| `durfee2_checks.py` | 11,910 | 0 | 57 s |
 
 No pattern is above the bound of Conjecture A in these cases:
 
@@ -67,4 +86,7 @@ No pattern is above the bound of Conjecture A in these cases:
 - Where only the second method was run, the counts rest on that method and on the known answers that it reproduces in the
   same run: the shifted staircases and the patterns with distinct hook lengths in the Durfee square.
 - `jt_patterns.c` and `bh.c` carry their own copy of the field tables of `ff.h`.
-- The formulas with the residue of q modulo 5 in section 4 of the log are fitted to nine values. They are not proved.
+- The formulas with the residue of q modulo 5 in section 4 of the log of `run_checks.py` are fitted to nine values. They are
+  not proved. The formula for (7,3,2,1,1,1,1) in the log of `durfee2_checks.py` is proved in the paper.
+- `durfee2_checks.py` enumerates at most 19 variables over F_2 and fewer over the larger fields. Proposition 7 is proved in
+  the paper for every size.
