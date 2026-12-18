@@ -1,0 +1,105 @@
+run_checks.py; Python 3.10.12; gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0; OpenMP on; 4 processors
+
+[1] Theorem 1, the block-Hankel law: exact count of nonsingular matrices against prod_{j<=b} (1 - q^-j)
+   cases by field size: F_2: 98, F_3: 35, F_4: 25, F_5: 16
+   174 cases (every composition of k within the size limit; prefixes empty, of full permitted length, and of random length; prescribed values random); disagreements: 0
+   with a prefix of length w_1 in the first block, one more than permitted, the law fails in 96 of 172 cases
+   [4 s]
+
+[2] The Lemma of Section 3 (Lemma 2.10 of Arora, Ram and Venkateswarlu): simple extensions, by brute force
+   q=2 N=3 d=0: 1 simple maps on a d-dimensional domain (formula 1); each has [6] simple extensions; q^N - q^(d+1) = 6
+   q=2 N=3 d=1: 6 simple maps on a d-dimensional domain (formula 6); each has [4] simple extensions; q^N - q^(d+1) = 4
+   q=2 N=4 d=0: 1 simple maps on a d-dimensional domain (formula 1); each has [14] simple extensions; q^N - q^(d+1) = 14
+   q=2 N=4 d=1: 14 simple maps on a d-dimensional domain (formula 14); each has [12] simple extensions; q^N - q^(d+1) = 12
+   q=2 N=4 d=2: 168 simple maps on a d-dimensional domain (formula 168); each has [8] simple extensions; q^N - q^(d+1) = 8
+   q=3 N=3 d=0: 1 simple maps on a d-dimensional domain (formula 1); each has [24] simple extensions; q^N - q^(d+1) = 24
+   q=3 N=3 d=1: 24 simple maps on a d-dimensional domain (formula 24); each has [18] simple extensions; q^N - q^(d+1) = 18
+   [0 s]
+
+[3] Theorem 2 and Corollary 3: shifted staircases (p + (k-1)n, ..., p + n, p) with k >= n + 1, by direct enumeration
+   outward-shifted (p > n): 65 cases, each equal to 1 - prod_(j<=n+1) (1 - q^-j)
+      F_2: (3,2) (4,3) (5,4) (4,3,2) (5,4,3) (6,5,4) (5,4,3,2) (6,5,4,3) (7,6,5,4) (6,5,4,3,2) (7,6,5,4,3) (8,7,6,5,4) (7,6,5,4,3,2) (8,7,6,5,4,3) (9,8,7,6,5,4) (8,7,6,5,4,3,2) (9,8,7,6,5,4,3) (10,9,8,7,6,5,4) (7,5,3) (8,6,4) (9,7,5) (9,7,5,3) (10,8,6,4) (11,9,7,5) (11,9,7,5,3) (12,10,8,6,4) (13,11,9,7,5) (13,11,9,7,5,3) (14,12,10,8,6,4) (13,10,7,4) (14,11,8,5) (15,12,9,6)
+      F_3: (3,2) (4,3) (5,4) (4,3,2) (5,4,3) (6,5,4) (5,4,3,2) (6,5,4,3) (7,6,5,4) (6,5,4,3,2) (7,6,5,4,3) (8,7,6,5,4) (7,6,5,4,3,2) (7,5,3) (8,6,4) (9,7,5) (9,7,5,3)
+      F_4: (3,2) (4,3) (5,4) (4,3,2) (5,4,3) (6,5,4) (5,4,3,2) (6,5,4,3) (7,5,3)
+      F_5: (3,2) (4,3) (5,4) (4,3,2) (5,4,3) (6,5,4) (5,4,3,2)
+   their conjugates (Corollary 3): 48 cases, each with the same probability
+   inward-shifted (p <= n): 41 cases, each equal to 1 - prod_(j<=n) (1 - q^-j), the theorem of Blasiak, Dwivedi and Grinberg
+   [1 s]
+
+[4] The partition (6,3,3,2,1): the bound with the Durfee side 3 in place of the number of parts 5 fails
+   F_2: numbers of h by corank 0, 1, 2, 3: 320, 616, 84, 4 of 1024; P = 11/16 = 1/q + 1/q^2 - 1/q^4; bound with 3: 43/64; bound with 5: 23003/32768
+   F_3: numbers of h by corank 0, 1, 2, 3: 33534, 24570, 936, 9 of 59049; P = 35/81 = 1/q + 1/q^2 - 1/q^4; bound with 3: 313/729; bound with 5: 6295147/14348907
+   F_4: numbers of h by corank 0, 1, 2, 3: 724992, 318528, 5040, 16 of 1048576; P = 79/256 = 1/q + 1/q^2 - 1/q^4; bound with 3: 1261/4096; bound with 5: 334189549/1073741824
+   F_5: numbers of h by corank 0, 1, 2, 3: 7437500, 2309500, 18600, 25 of 9765625; P = 149/625 = 1/q + 1/q^2 - 1/q^4; bound with 3: 3721/15625; bound with 5: 7312206221/30517578125
+   P minus the bound with the Durfee side 3, by the second method, for the three partitions with five parts that are above
+   that bound at some field size of the table:
+   (6,3,3,2,1): q=2: 1/64; q=3: 2/729; q=4: 3/4096; q=5: 4/15625; q=7: 6/117649; q=8: 7/262144; q=9: 8/531441; q=11: 10/1771561; q=13: 12/4826809   [= (q-1)/q^6 in each case]
+   (6,5,3,3,3): q=2: -1/128; q=3: -2/2187; q=4: 3/16384; q=5: 0; q=7: -6/823543; q=8: -7/2097152; q=9: 8/4782969; q=11: 10/19487171; q=13: -12/62748517   [= e(q-1)/q^7 in each case]
+   (8,6,5,2,2): q=2: -1/256; q=3: -4/6561; q=4: 9/65536; q=5: 0; q=7: -36/5764801; q=8: -49/16777216; q=9: 64/43046721; q=11: 100/214358881; q=13: -144/815730721   [= e(q-1)^2/q^8 in each case]
+   here e = 1, 0, -1 according as q is congruent to +-1, 0, +-2 modulo 5
+   [7 s]
+
+[5] Conjecture A for every partition with k parts, pattern by pattern (Proposition 5).  Second method: Moebius inversion
+    over the subspaces of the kernel (jt_moebius).  First method: enumeration of the variables (jt_patterns), where it is feasible.
+   k=2 q=2: 4 patterns, 5 subspaces, 0.0 s; above the bound with k: 0; equal to it: 1; largest ratio below it: 0.800000 (pattern 11); above the bound with the Durfee side: 0; known answers checked: 3 with distinct hook lengths, 2 staircases; enumeration agrees on every pattern (0 s)
+   k=2 q=3: 4 patterns, 6 subspaces, 0.0 s; above the bound with k: 0; equal to it: 1; largest ratio below it: 0.818182 (pattern 11); above the bound with the Durfee side: 0; known answers checked: 3 with distinct hook lengths, 2 staircases; enumeration agrees on every pattern (0 s)
+   k=2 q=4: 4 patterns, 7 subspaces, 0.0 s; above the bound with k: 0; equal to it: 1; largest ratio below it: 0.842105 (pattern 11); above the bound with the Durfee side: 0; known answers checked: 3 with distinct hook lengths, 2 staircases; enumeration agrees on every pattern (0 s)
+   k=2 q=5: 4 patterns, 8 subspaces, 0.0 s; above the bound with k: 0; equal to it: 1; largest ratio below it: 0.862069 (pattern 11); above the bound with the Durfee side: 0; known answers checked: 3 with distinct hook lengths, 2 staircases; enumeration agrees on every pattern (0 s)
+   k=2 q=7: 4 patterns, 10 subspaces, 0.0 s; above the bound with k: 0; equal to it: 1; largest ratio below it: 0.890909 (pattern 11); above the bound with the Durfee side: 0; known answers checked: 3 with distinct hook lengths, 2 staircases; enumeration agrees on every pattern (0 s)
+   k=2 q=8: 4 patterns, 11 subspaces, 0.0 s; above the bound with k: 0; equal to it: 1; largest ratio below it: 0.901408 (pattern 11); above the bound with the Durfee side: 0; known answers checked: 3 with distinct hook lengths, 2 staircases; enumeration agrees on every pattern (0 s)
+   k=2 q=9: 4 patterns, 12 subspaces, 0.0 s; above the bound with k: 0; equal to it: 1; largest ratio below it: 0.910112 (pattern 11); above the bound with the Durfee side: 0; known answers checked: 3 with distinct hook lengths, 2 staircases; enumeration agrees on every pattern (0 s)
+   k=2 q=11: 4 patterns, 14 subspaces, 0.0 s; above the bound with k: 0; equal to it: 1; largest ratio below it: 0.923664 (pattern 11); above the bound with the Durfee side: 0; known answers checked: 3 with distinct hook lengths, 2 staircases; enumeration agrees on every pattern (0 s)
+   k=2 q=13: 4 patterns, 16 subspaces, 0.0 s; above the bound with k: 0; equal to it: 1; largest ratio below it: 0.933702 (pattern 11); above the bound with the Durfee side: 0; known answers checked: 3 with distinct hook lengths, 2 staircases; enumeration agrees on every pattern (0 s)
+   k=3 q=2: 27 patterns, 16 subspaces, 0.0 s; above the bound with k: 0; equal to it: 1; largest ratio below it: 0.976744 (pattern 323); above the bound with the Durfee side: 0; known answers checked: 14 with distinct hook lengths, 6 staircases; enumeration agrees on every pattern (0 s)
+   k=3 q=3: 27 patterns, 28 subspaces, 0.0 s; above the bound with k: 0; equal to it: 1; largest ratio below it: 0.987220 (pattern 323); above the bound with the Durfee side: 0; known answers checked: 14 with distinct hook lengths, 6 staircases; enumeration agrees on every pattern (0 s)
+   k=3 q=4: 27 patterns, 44 subspaces, 0.0 s; above the bound with k: 0; equal to it: 1; largest ratio below it: 0.992863 (pattern 323); above the bound with the Durfee side: 0; known answers checked: 14 with distinct hook lengths, 6 staircases; enumeration agrees on every pattern (0 s)
+   k=3 q=5: 27 patterns, 64 subspaces, 0.0 s; above the bound with k: 0; equal to it: 1; largest ratio below it: 0.995700 (pattern 323); above the bound with the Durfee side: 0; known answers checked: 14 with distinct hook lengths, 6 staircases; enumeration agrees on every pattern (0 s)
+   k=3 q=7: 27 patterns, 116 subspaces, 0.0 s; above the bound with k: 0; equal to it: 1; largest ratio below it: 0.998120 (pattern 323); above the bound with the Durfee side: 0; known answers checked: 14 with distinct hook lengths, 6 staircases; enumeration agrees on every pattern (0 s)
+   k=3 q=8: 27 patterns, 148 subspaces, 0.0 s; above the bound with k: 0; equal to it: 1; largest ratio below it: 0.998668 (pattern 323); above the bound with the Durfee side: 0; known answers checked: 14 with distinct hook lengths, 6 staircases; enumeration agrees on every pattern (0 s)
+   k=3 q=9: 27 patterns, 184 subspaces, 0.0 s; above the bound with k: 0; equal to it: 1; largest ratio below it: 0.999023 (pattern 323); above the bound with the Durfee side: 0; known answers checked: 14 with distinct hook lengths, 6 staircases; enumeration agrees on every pattern (1 s)
+   k=3 q=11: 27 patterns, 268 subspaces, 0.0 s; above the bound with k: 0; equal to it: 1; largest ratio below it: 0.999430 (pattern 323); above the bound with the Durfee side: 0; known answers checked: 14 with distinct hook lengths, 6 staircases
+   k=3 q=13: 27 patterns, 368 subspaces, 0.0 s; above the bound with k: 0; equal to it: 1; largest ratio below it: 0.999640 (pattern 323); above the bound with the Durfee side: 0; known answers checked: 14 with distinct hook lengths, 6 staircases
+   k=4 q=2: 256 patterns, 67 subspaces, 0.0 s; above the bound with k: 0; equal to it: 1; largest ratio below it: 0.995769 (pattern 4434); above the bound with the Durfee side: 0; known answers checked: 59 with distinct hook lengths, 12 staircases; enumeration agrees on every pattern (0 s)
+   k=4 q=3: 256 patterns, 212 subspaces, 0.0 s; above the bound with k: 0; equal to it: 1; largest ratio below it: 0.998758 (pattern 4434); above the bound with the Durfee side: 0; known answers checked: 59 with distinct hook lengths, 12 staircases; enumeration agrees on every pattern (3 s)
+   k=4 q=4: 256 patterns, 529 subspaces, 0.0 s; above the bound with k: 0; equal to it: 1; largest ratio below it: 0.999585 (pattern 4434); above the bound with the Durfee side: 0; known answers checked: 59 with distinct hook lengths, 12 staircases
+   k=4 q=5: 256 patterns, 1120 subspaces, 0.0 s; above the bound with k: 0; equal to it: 1; largest ratio below it: 0.999836 (pattern 4434); above the bound with the Durfee side: 0; known answers checked: 59 with distinct hook lengths, 12 staircases
+   k=4 q=7: 256 patterns, 3652 subspaces, 0.0 s; above the bound with k: 0; equal to it: 1; largest ratio below it: 0.999963 (pattern 4434); above the bound with the Durfee side: 0; known answers checked: 59 with distinct hook lengths, 12 staircases
+   k=4 q=8: 256 patterns, 5917 subspaces, 0.0 s; above the bound with k: 0; equal to it: 1; largest ratio below it: 0.999980 (pattern 4434); above the bound with the Durfee side: 0; known answers checked: 59 with distinct hook lengths, 12 staircases
+   k=4 q=9: 256 patterns, 9104 subspaces, 0.1 s; above the bound with k: 0; equal to it: 1; largest ratio below it: 0.999988 (pattern 4434); above the bound with the Durfee side: 0; known answers checked: 59 with distinct hook lengths, 12 staircases
+   k=4 q=11: 256 patterns, 19156 subspaces, 0.1 s; above the bound with k: 0; equal to it: 1; largest ratio below it: 0.999995 (pattern 4434); above the bound with the Durfee side: 0; known answers checked: 59 with distinct hook lengths, 12 staircases
+   k=4 q=13: 256 patterns, 35872 subspaces, 0.2 s; above the bound with k: 0; equal to it: 1; largest ratio below it: 0.999998 (pattern 4434); above the bound with the Durfee side: 0; known answers checked: 59 with distinct hook lengths, 12 staircases
+   k=5 q=2: 3125 patterns, 374 subspaces, 0.1 s; above the bound with k: 0; equal to it: 1; largest ratio below it: 0.999087 (pattern 55545); above the bound with the Durfee side: 1 (patterns 41221; their Durfee sides: 3 in 1); known answers checked: 261 with distinct hook lengths, 20 staircases
+   k=5 q=3: 3125 patterns, 2664 subspaces, 0.4 s; above the bound with k: 0; equal to it: 1; largest ratio below it: 0.999868 (pattern 55545); above the bound with the Durfee side: 1 (patterns 41221; their Durfee sides: 3 in 1); known answers checked: 261 with distinct hook lengths, 20 staircases
+   k=5 q=4: 3125 patterns, 12278 subspaces, 1.7 s; above the bound with k: 0; equal to it: 1; largest ratio below it: 0.999975 (pattern 55545); above the bound with the Durfee side: 3 (patterns 23113 32412 41221; their Durfee sides: 3 in 3); known answers checked: 261 with distinct hook lengths, 20 staircases
+   k=6 q=2: 46656 patterns, 2825 subspaces, 11.8 s; above the bound with k: 0; equal to it: 1; largest ratio below it: 0.999787 (pattern 666656); above the bound with the Durfee side: 23 (patterns 115121 223111 231113 241113 252312 335114 336114 341122 346114 351122 354114 413111 ...; their Durfee sides: 3 in 13, 4 in 10); known answers checked: 1137 with distinct hook lengths, 30 staircases
+   in every case: equality with the bound for the pattern (k,...,k) only; the largest value below the bound is
+   u_k - (q-1) prod_(i<=k-2) (q^i - 1) / q^(k(k+1)/2), the value for one repeated index (Proposition 6), u_k being the bound;
+   for k = 3 the 27 patterns take the five values 1/q, u_2, (q^3+q^2-2q+1)/q^4, u_3 - (q-1)^2/q^6 and u_3
+   patterns with Durfee side 1 or 2 above the bound with the Durfee side, over all cases: 0
+   summary (k: field sizes with no pattern above the bound; * = confirmed by both methods)
+      k=2: 2*, 3*, 4*, 5*, 7*, 8*, 9*, 11*, 13*
+      k=3: 2*, 3*, 4*, 5*, 7*, 8*, 9*, 11, 13
+      k=4: 2*, 3*, 4, 5, 7, 8, 9, 11, 13
+      k=5: 2, 3, 4
+      k=6: 2
+   [21 s]
+
+[6] Proposition 5: partitions with the same pattern have the same corank distribution (direct enumeration of both)
+   620 pairs of partitions with equal patterns and different sizes: equal distributions in every pair
+   [1 s]
+
+[7] Proposition 6: the dual-rank identity, for every pattern with all indices positive (last entry k)
+    R = P[det J != 0] / prod_(j<=k) (1 - q^-j) = sum over B in D of (-1)^rank(B) / prod_(j=k-rank(B)+1..k) (q^j - 1)
+   k=2 q=2: 2 patterns, identity exact in each; no element of rank one; largest dim D = 1; condition q^(k-2) N_2 >= q^l - 1 holds in 2; l <= k - 1 in 2 of them
+   k=2 q=3: 2 patterns, identity exact in each; no element of rank one; largest dim D = 1; condition q^(k-2) N_2 >= q^l - 1 holds in 2; l <= k - 1 in 2 of them
+   k=3 q=2: 9 patterns, identity exact in each; no element of rank one; largest dim D = 4; condition q^(k-2) N_2 >= q^l - 1 holds in 9; l <= k - 1 in 6 of them
+   k=3 q=3: 9 patterns, identity exact in each; no element of rank one; largest dim D = 4; condition q^(k-2) N_2 >= q^l - 1 holds in 9; l <= k - 1 in 6 of them
+   k=3 q=4: 9 patterns, identity exact in each; no element of rank one; largest dim D = 4; condition q^(k-2) N_2 >= q^l - 1 holds in 9; l <= k - 1 in 6 of them
+   k=3 q=5: 9 patterns, identity exact in each; no element of rank one; largest dim D = 4; condition q^(k-2) N_2 >= q^l - 1 holds in 9; l <= k - 1 in 6 of them
+   k=3 q=7: 9 patterns, identity exact in each; no element of rank one; largest dim D = 4; condition q^(k-2) N_2 >= q^l - 1 holds in 9; l <= k - 1 in 6 of them
+   k=4 q=2: 64 patterns, identity exact in each; no element of rank one; largest dim D = 9; condition q^(k-2) N_2 >= q^l - 1 holds in 54; l <= k - 1 in 20 of them
+   k=4 q=3: 64 patterns, identity exact in each; no element of rank one; largest dim D = 9; condition q^(k-2) N_2 >= q^l - 1 holds in 48; l <= k - 1 in 20 of them
+   k=5 q=2: 625 patterns, identity exact in each; no element of rank one; largest dim D = 16; condition q^(k-2) N_2 >= q^l - 1 holds in 292; l <= k - 1 in 70 of them
+   [0 s]
+
+65655 checks, 0 failed, 34 s
