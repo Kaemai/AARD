@@ -4,6 +4,10 @@ Programs and logs behind Sections 5 and 6 of the paper *Concatenated Hankel bloc
 Blasiak, Dwivedi and Grinberg on Jacobi-Trudi determinants*. Every count is exact. The checks do not enter the proofs, with one exception: over F_2 the proof of Proposition 7 uses
 22 probabilities over polynomials of degree at most 7, and section 6 of the log of `durfee2_checks.py` recomputes them.
 
+The subfolder [`column_step/`](column_step/), added on 19 December 2026, holds the check behind Theorems 8 and 9 of the paper:
+the exact values for three parts with λ_3 ≥ 3, and the bound of Conjecture A for four parts with λ_4 ≥ 4, at every field size.
+There the last step of the proof of Theorem 9 is a computation with integers, and its README says which.
+
 ## How to run
 
     python3 run_checks.py            # about half a minute
@@ -82,7 +86,8 @@ No pattern is above the bound of Conjecture A in these cases:
 
 ## Limits
 
-- This is a verification in the listed cases. It is not a proof of Conjecture A.
+- This is a verification in the listed cases. It is not a proof of Conjecture A. The paper proves the conjecture for the
+  partitions of Proposition 7 and of Theorems 8 and 9; for the last two see [`column_step/`](column_step/).
 - Where only the second method was run, the counts rest on that method and on the known answers that it reproduces in the
   same run: the shifted staircases and the patterns with distinct hook lengths in the Durfee square.
 - `jt_patterns.c` and `bh.c` carry their own copy of the field tables of `ff.h`.

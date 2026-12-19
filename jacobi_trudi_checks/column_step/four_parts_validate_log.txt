@@ -1,0 +1,10 @@
+q =  2:  603 comparisons, 0 failed  (0 s)
+q =  3:  603 comparisons, 0 failed  (0 s)
+q =  4:  603 comparisons, 0 failed  (0 s)
+q =  5:  603 comparisons, 0 failed  (0 s)
+q =  7:  603 comparisons, 0 failed  (2 s)
+q =  8:  603 comparisons, 0 failed  (3 s)
+q =  9:  603 comparisons, 0 failed  (4 s)
+q = 11:  603 comparisons, 0 failed  (8 s)
+q = 13:  603 comparisons, 0 failed  (16 s)
+total: 5427 comparisons, 0 failed
