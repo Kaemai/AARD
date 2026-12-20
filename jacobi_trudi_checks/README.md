@@ -8,6 +8,13 @@ The subfolder [`column_step/`](column_step/), added on 19 December 2026, holds t
 the exact values for three parts with λ_3 ≥ 3, and the bound of Conjecture A for four parts with λ_4 ≥ 4, at every field size.
 There the last step of the proof of Theorem 9 is a computation with integers, and its README says which.
 
+[`working-notes.md`](working-notes.md), added on 20 December 2026, is the record of the work around the paper that is not in
+it: a stepwise form of Conjecture A and the points at which a general proof stops, statements that were tested and are false,
+blocks of rows and the dual of a projection, and, from 20 December 2026, matrix spaces over a finite field in which every
+translate holds a nonsingular matrix (the subspaces of the 2 × 2 and 3 × 3 matrices over F_2 up to equivalence, tests for the
+property, the levels of the reduced determinant polynomial, and how the tests compose under a decomposition into blocks).
+The notes are work in progress and have not been reviewed. Their programs and logs are not in the repository yet.
+
 ## How to run
 
     python3 run_checks.py            # about half a minute
