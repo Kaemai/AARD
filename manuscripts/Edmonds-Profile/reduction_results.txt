@@ -1,0 +1,4 @@
+Threshold 1 {'path increases': 1075, 'longest path': 3, 'pole escapes': 191, 'total queries': 5696, 'instances': 360, 'accepted columns': 1283}
+Threshold 2 {'pole escapes': 191, 'total queries': 5546, 'instances': 360, 'accepted columns': 1283}
+Matrix response {'trace tests': 3110, 'full spans': 40}
+PASS

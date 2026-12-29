@@ -1,0 +1,118 @@
+\ch{Hooks, shifts and the sign of the correction}{Hooks and shift profiles}\label{sec:shift}
+Put $H(z)=1+\sum_{i>0}h_iz^i$ and $\psi=1/H$. Let $A$ and $B$ be the increasing lists of the $D$ arm lengths $\lambda_i-i$ and leg lengths $\lambda'_i-i$ at diagonal cells. Their lengths agree. Use
+\[
+ T_H(a,b)=\sum_{\ell=0}^b h_{a+b+1-\ell}\psi_\ell,\qquad
+ G=(T_H(a,b))_{a\in A,b\in B}.
+\]
+\begin{lem}[Elimination and conjugation]\label{l:hook}
+$G$ has the same nullity as the original square, and $T_{1/H}(b,a)=-T_H(a,b)$. In particular the conjugate partition has the same nullity law.
+\end{lem}
+\begin{proof}
+With endpoint set $E=\{\lambda_i+k-i\}$, use the polynomial kernel
+$K=\{f:\deg f<k,\ [z^e]Hf=0\ (e\in E)\}$ obtained by reversing vector coordinates. Set $y=(Hf)_{<k}$, so $f=(\psi y)_{<k}$. The missing low positions are $k-1-b$ for $b\in B$. Indeed equality with an endpoint would give $\lambda_i+\lambda'_j=i+j-1$, impossible by testing membership of the cell $(i,j)$. Counting shows these are all missing positions. At $k+a$ the coefficient multiplying $y_{k-1-b}$ is exactly $T_H(a,b)$. Splitting $[z^{a+b+1}]H\psi=0$ proves the second identity. The change $H\mapsto1/H$ preserves uniformity since $\psi_i=-h_i$ plus a polynomial in earlier symbols.
+\end{proof}
+
+Let $G_j$ be the first $j$ rows and $P_j=\Pr(\rk G_j=j)$. Write $F_j$ for deficiency of $G_{j-1}$. Choose a normalized affine relation vector independently with coefficient one at row $j$ and earlier coefficients uniform. Let $\eta_j$ be the probability of $F_j$ conditional on this relation vanishing.
+\begin{prop}[Exact signed correction, J 9.1 and HS 1.1]
+For $2\le j\le D$ put $C_j=(\eta_j-\Pr(F_j))/q$. Then
+\[
+ P_{j-1}-P_j=q^{j-1-D}(1-\eta_j),\qquad
+ Q=B_D+\sum_{j=2}^D B_{D-j}q^{j-D}C_j .
+\]
+\end{prop}
+\begin{proof}
+Each fixed normalized relation vanishes with probability $q^{-D}$ by exposing the largest participating arm in increasing leg order. When old rows are independent there is one normalized relation exactly on a failed extension. Multiply the joint probability by the $q^{j-1}$ coefficient choices. Rearrange as $P_j=(1-q^{j-1-D})P_{j-1}+q^{j-D}C_j$ and iterate from $P_1=1-q^{-D}$.
+\end{proof}
+The target requires the sum to be at least $B_k-B_D$, a possibly negative number.
+
+\nxt{An exact, positive expansion by shift growth}
+For any stride $s\ge1$ use ordinary polynomial multiplication, without truncating shifts. Define
+\[
+ W_\ell=\{f:z^{is}f\in K,\ 0\le i\le\ell\},\quad
+ \nu_\ell=\dim W_\ell,\quad M_\ell=\E(q^{\nu_\ell}-1),\quad r=\nu_0-\nu_1 .
+\]
+Let $N_\ell=(k-s\ell)_+$, $E(\ell)=\bigcup_{i=0}^{\ell}(E-is)\cap\mathbb Z_{\ge0}$, and $D_\ell=\#([0,N_\ell)\setminus E(\ell))$, using integer intervals.
+\begin{thm}[Shift moments, SD 2.1]\label{t:shift}
+At every stride
+\[
+ M_\ell=q^{N_\ell-|E(\ell)|}(1-q^{-D_\ell}),\qquad
+ r=\dim(K+z^sK)-\dim K .
+\]
+Moreover
+\[
+ Q=1-\frac{M_0-q M_1}{q-1}
+       +\sum_{j\ge2}q^{j-1}\E\!\left(q^{\nu_1}\oi_{\{r\ge j\}}\right).
+\]
+\end{thm}
+\begin{proof}
+The shifted conditions are precisely degree $<N_\ell$ and vanishing at $E(\ell)$. For the $j$th allowed valuation $v_j$, indexed from zero, there are $(q-1)q^{N_\ell-1-v_j}$ polynomials. Each forbidden index $e>v_j$ determines the fresh coefficient $h_{e-v_j}$. There are $|E(\ell)|-v_j+j$ such equations. Summing the resulting geometric series proves the moment. Shifting identifies $W_1$ with $K\cap z^sK$. A nonzero finite polynomial space cannot be invariant under multiplication by $z^s$, so $r=0$ exactly on success. When $r\ge1$,
+\[
+ [\nu_0]_q-1=q[\nu_1]_q+q^{\nu_1}\sum_{j=2}^{r}q^{j-1}.
+\]
+Replace one by the indicator of failure to include $r=0$, then average.
+\end{proof}
+
+\textbf{Relation degrees.} A related calculation applies to the row polynomials in the ordinary reset model. Given a $k$-space $U$ with polynomial basis $W_1,\ldots,W_k$, put $h_\ell=\dim\sum_{j<\ell}z^jU$. Choose minimal relation rows $(p_i)$ with $\sum_i p_iW_i=0$ in order of degree, extending the span of their leading vectors. For degrees $\delta_i$ thus selected,
+\[
+ h_\ell=k\ell-\sum_i(\ell-\delta_i)_+,\qquad
+ \#\{i:\delta_i=\ell\}=2h_\ell-h_{\ell-1}-h_{\ell+1}.
+\]
+Leading-term cancellation gives spanning and independent leading vectors give uniqueness. Write $e(U)=\sum_i\delta_i$ for the total relation degree of the group. Grouping the signed inversion by the \emph{original} degree on both sides of a cut gives $J=\sum_e J_e$. For $d\ge5$ and minimum gap $A<d$, [J, Thm.~5.2] proves $J_A>0$ and $\sum_{e\le2A}J_e\ge J_A/16$. Higher degrees can still affect the sign.
+
+\nxt{Conjugation reverses an entire profile}
+Split indices by residue modulo $s$ and use $t=z^s$. In class $a$ let $E_a=\{j:a+sj\in E\}$, $b_a=1+\max E_a$ or zero for an empty class, and $n_a=\#\{j\ge0:a+sj<k\}$. Record every maximal interval $[u_i,u_i+L_i)$ omitted from $[0,b_a)$, with residue $a_i=a$. If there are $c$ intervals, form $R=s+c$ coordinates with upper degree bounds $n_a,L_i$, respectively, and congruences
+\[
+ (Hf)_a-\sum_{i:a_i=a}t^{u_i}g_i=0\bmod t^{b_a},\qquad
+ f=\sum_{a=0}^{s-1}z^a f_a(t).
+\]
+Lowering every bound by $\ell\ge0$ leaves exactly $W_\ell$ after eliminating the $g_i$. For negative $\ell$, keep the congruences and enlarge all bounds, defining $\nu_\ell$ as the full solution dimension.
+
+\begin{thm}[Profile reversal, SD \S2]\label{t:profile}
+For each realization there is a decreasing integer tuple $\gamma_1,\ldots,\gamma_R$ with sum zero such that $\nu_\ell=\sum_i(\gamma_i-\ell)_+$. For the conjugate partition at the same stride,
+\[
+ \gamma'_i(H^{-1})=-\gamma_{R+1-i}(H),\qquad
+ \nu'_\ell(H^{-1})=\nu_{-\ell}(H)-R\ell\quad(\ell\ge0).
+\]
+\end{thm}
+\begin{proof}
+Let the original degree caps be $c_i$. The unrestricted solution module has finite codimension $\sum_a b_a=\sum_i c_i$, since multiplication by the unit $H$ makes the congruence map onto. Choose a polynomial basis minimizing the sum of shifted degrees $d(v)=\max_i(\deg v_i-c_i)$. Its shifted leading vectors are independent. Otherwise a highest-degree participant can be reduced by monomial multiples of the others. The degree of a combination is therefore the maximum of the shifted degrees of its summands. Taking $\gamma_i=-d(v_i)$ gives the formula, and counting with all caps sufficiently enlarged gives zero sum.
+
+Set $N=\max E$. The conjugate endpoints are $[0,N]\setminus(N-E)$ by the cell argument in Lemma~\ref{l:hook}. On each residue word this reverses order and exchanges zeros and ones. The number of zero-to-one transitions, hence $R$, is unchanged. The annihilator of the image with caps enlarged by $\ell$ has dimension $\nu_{-\ell}-R\ell$. Its coefficient vector $y$ must vanish on each omitted interval and the next $\ell$ positions in that word, within the target. Extend by zero beyond each last endpoint. On reflection, $Y=\sum_j y_jz^{N-j}$ is supported outside the shortened conjugate constraints $E'(\ell)$. Testing the enlarged $f$ coordinates says $[z^N]YHf=0$ for every $\deg f<k+s\ell$, so $YH\bmod z^{N+1}$ has degree $<N+1-k-s\ell$. This gives precisely the shortened conjugate kernel by multiplication by $H^{-1}$. Taking successive differences in both directions recovers the tuple.
+\end{proof}
+
+\nxt{Alternating gaps two and three}
+Consider the self-conjugate family with
+\[
+ A=B=\{5i:0\le i\le m\}\cup\{5i+2:0\le i<m\},\qquad
+ k=5m+1,\quad D=2m+1,\quad m\ge2.
+\]
+At stride five there is one omitted interval and $R=6$. The caps are $(m+1,m,m,m,m,m)$. Counting the missing valuations gives $M_\ell=q^{-6\ell}(1-q^{-(2m+1-2\ell)})$ for $0\le\ell\le m$ and zero thereafter. Put
+\[
+ A_m=1-\frac{M_0-qM_1}{q-1},\qquad p_i=\Pr(r\ge i),\qquad
+ L=A_m+qp_2+q^2p_3.
+\]
+\begin{cor}[Paired tails, SD (2.10)]\label{c:tails}
+$0\le Q-L\le(q+q^2)M_1\le q^{-4}+q^{-5}$. In particular $L\ge B_k$ suffices.
+\end{cor}
+\begin{proof}
+Couple conjugate systems by $H,H^{-1}$ and write $r'$ for the number of negative entries of the original tuple. On $r\ge a$ for $a=4,5$, set $j=7-a$. Then $r'<j$ and $\nu'_1=\nu_1+r-r'\ge\nu_1+2a-6$. Therefore
+\[
+ q^{a-1}q^{\nu_1}\oi_{\{r\ge a\}}
+ \le q^{j-1}(q^{\nu'_1}-1)\oi_{\{r'<j\}} .
+\]
+Here $q^{2a-6}-1\ge q^{2a-7}$. On averaging, the right side uses the part of the depth-one excess absent from the retained threshold $j$. Self-conjugacy equates the two marginal laws. Add the two pairs to Theorem~\ref{t:shift}.
+\end{proof}
+
+\textbf{Direct binary check.} For $m=2$ the raw sequence has 21 independent bits. Counting in the original windows, without eliminating prescribed rows, gives
+\[
+ \begin{array}{c|rrr}
+ & Q&r\ge2&r\ge3\\\hline
+ \text{count out of }2^{21}&652\,288&236\,352&8\,288
+ \end{array}
+\]
+Thus $L=307/1024$ and $Q=637/2048>B_{11}$. The two-event test passes here. The general estimate recorded in [SD, Thm.~4.1] is
+\[
+ Q\ge1-x-x^2+2x^{D+1}-\left(17-14x+\frac{x}{1-x}\right)x^5
+ \ \ge\ B_k-18x^5 .
+\]
+This uniform lower bound leaves a possible fifth-order deficit. The argument in [HS, \S\S2--3] proves $C_2,C_3>0$ and positivity through step $D-4$, leaving at most four terminal steps. The next section examines the conditional distribution responsible for those terms.

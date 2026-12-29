@@ -1,0 +1,154 @@
+\ch{The kernel law and the information it retains}{Kernel laws}
+Let $T_\theta:X\to Y$ depend linearly on a uniform parameter $\theta$ in a finite-dimensional $F$-space $\Theta$. Given $W\le X$ and $N\le Y$, the relevant map is $W\to Y/N$. Define
+\[
+ K_\theta=\{w\in W:T_\theta w\in N\},\qquad
+ \rho_N(U)=\rk\bigl(\Theta\longrightarrow\operatorname{Hom}(U,Y/N)\bigr),\quad U\le W.
+\]
+Preservation means $K_\theta=0$. Loss is $\dim K_\theta$. A second measurement restores exactly the dimensions on which it is injective inside this kernel.
+
+\begin{thm}[Subspace inversion, R1--R3]\label{t:inv}
+Put $\mu_j=(-1)^jq^{\binom j2}$. For $U\le W$,
+\[
+ \Pr(U\le K_\theta)=q^{-\rho_N(U)},\qquad
+ \Pr(K_\theta=U)=\sum_{V\ge U,\ V\le W}\mu_{\dim V-\dim U}\,q^{-\rho_N(V)} .
+\]
+For an affine family $A+T_\theta$, multiply each containment term at $V$ by the indicator that $-A|_V\bmod N$ belongs to the evaluation image at $V$.
+\end{thm}
+\begin{proof}
+The fibre over zero is a kernel of codimension $\rho_N(U)$. An affine fibre is empty or a translate of that kernel. Substitute this containment probability into the second sum, then interchange expectation and summation. For a realized $K_\theta\ge U$ of relative dimension $d$, the inner sum is
+$\sum_j\gb dj\mu_j=\prod_{j=0}^{d-1}(1-q^j)$.
+This is one for $d=0$ and zero otherwise. The identity follows by expanding $\prod_{j<d}(1-tq^j)$ using the Gaussian recurrence, then setting $t=1$.
+\end{proof}
+\begin{cor}[First moments and the missing term]
+Write $\nu=\dim K_\theta$, $S_j=\sum_{\dim V=j}\Pr(V\le K_\theta)$. Then
+\[
+ S_j=\E\gb{\nu}j,\quad S_1-qS_2\le \Pr(\nu>0)\le S_1,\quad
+ \Pr(\nu=0)=1-S_1+\E\bigl([\,\nu\,]_q-1\bigr)_+ .
+\]
+\end{cor}
+\begin{proof}
+Count $j$-subspaces in the realized kernel. For $d\ge1$, $[d]_q-1=q[d-1]_q$ and $\gb d2\ge[d-1]_q$ by counting planes containing a fixed line. The last identity separates the first line from the excess.
+\end{proof}
+
+\aside{A useful diagnostic}{Once the one-vector law fixes $S_1$, every improvement in the zero-kernel probability must come from configurations with at least two independent kernel vectors. This fact explains the recurring role of planes in both the reset problem and the hook calculation.}
+\origin{[R] R1--R6, R21, R56, R70. The inversion is the classical finite subspace-lattice identity.}
+
+\nxt{Shared parameters, independent stages and dual observations}
+For a family of evaluations write $E(U)\le\Theta^*$ for the span of the linear functionals read on $U$. It has dimension $\rho_N(U)$ and $E(U+V)=E(U)+E(V)$. Consequently
+\[
+ \frac{\Pr(U+V\le K_\theta)}{\Pr(U\le K_\theta)\Pr(V\le K_\theta)}
+       =q^{\dim(E(U)\cap E(V))}.
+\]
+Containment events have nonnegative covariance. Injectivity need not. For independent binary $a,b,c$ consider $T=\operatorname{diag}(a,b,a+b,c)$. The two coordinate planes on the first and last pairs each survive with probability $1/4$, yet never together. With $T=\operatorname{diag}(a,b,a,c)$ they survive together with probability $1/8>1/16$.
+
+\begin{lem}[Reuse and the cost of a transcript]
+Suppose a fixed schedule reads spaces $E_i\le\Theta^*$. Write $H_i=\sum_{j<i}E_j$ and $\Omega=\sum_i\dim(E_i\cap H_i)$. A consistent transcript has mass $q^{-\dim\sum_i E_i}$, a factor $q^\Omega$ above the mass for fresh independent parameters. Total variation distance between the laws is $1-q^{-\Omega}$.
+\end{lem}
+\begin{proof}
+The joint image lies in the product of individual images, of codimension $\Omega$, by telescoping dimension increments. The two laws are uniform on these nested spaces. Subtract their probabilities on the smaller support. On an adaptive path specified by exact read values the same fibre count applies, with its own read spaces. A branch specified only by inequalities may be a union of fibres.
+\end{proof}
+
+\textbf{Hankel example.} Let $S_{ij}=s_{i+j}$ have $k$ rows and $m$ columns, with one uniform list. For polynomial inputs $u_a$ of degree $<m$ the output dimension is
+$\dim\sum_a\langle u_a,zu_a,\ldots,z^{k-1}u_a\rangle$.
+Independence of all $kd$ coordinates for $d$ inputs is equivalent to the absence of a nontrivial relation $\sum_a f_a u_a=0$ with $\deg f_a<k$. Taking $u,zu$ with $0\ne u$ and $\deg u<m-1$ gives dimension $k+1$ and distance $1-q^{1-k}$ from the independent uniform law. This is the seed-reuse calculation [T].
+
+\textbf{Composition.} A vertical stack of $d$ independent copies has kernel $\bigcap_i K_i$, so Theorem~\ref{t:inv} uses $d\rho_N$. For a chain $T_d\cdots T_1$ with independent parameters, evolve $J_0=W$, $J_i=T_i J_{i-1}$. For each predecessor $J$, the probability of $J_i\le L$ is $q^{-\rho_L^{(i)}(J)}$. Invert on $L$ to obtain the transition probabilities and multiply them along paths. The dimension of an image alone suffices only when the next transition is insensitive to its position.
+
+\origin{[R] R18--R20, R26, R58, R62, R75--R83, R92.}
+
+\nxt{Recovery, inverse laws and windows of one sequence}
+\textbf{Three distinct questions.} For $A:X\to Y$, write $C=AR$ and $D=LA$. The joint observation $LAR$ retains rank $r=\rk A$ precisely when $R$ maps onto $X/\ker A$ after projection and $L$ is injective on $\im A$. Under these conditions $A=C(LAR)^{-}D$ for any inner inverse satisfying $MM^{-}M=M$ at $M=LAR$. Indeed $A=CH$ for some $H$, and $L$ is injective on $\im C$, so $CM^{-}M=C$. This proves reconstruction. The probability of success and the cost of finding a suitable pair are separate questions.
+
+For a collection of allowed maps, a finite stack is injective on $W$ exactly when the intersection of all kernels on $W$ is zero. Choose a new map reducing the remaining kernel until it vanishes. This takes at most $\dim W$ effective steps. With individual costs, maximizing immediate gain does not generally minimize total cost. For stacks of $k$-row Krylov maps on the whole $n$-space, [R] R42 records the sharp minimum $\max(t,\lceil n/k\rceil)$ for $t$ nonconstant invariant factors. The upper bound uses chain lengths majorized by the invariant-factor degrees.
+
+\textbf{What can be reconstructed from probabilities?} If $\Pr(U\le K)$ is known for every $U$, inversion gives the entire kernel law. More subtly, [R] R34 and R37 invert injectivity probabilities on all levels by starting at maximal rank and subtracting its known contributions at the next level. Even every relative kernel cannot distinguish a fixed map $T$ from $cT$ for $c\in F^\times$. Offsets change the question. A one-row random functional is determined by all $\Pr(sv=a)$, since these give every Fourier coefficient of its law.
+
+\begin{prop}[Window recurrence, R28 and R46]
+For $S$ of size $k\times n$, $B$ of size $n\times k$ and $Z$ square of order $n$, the sequence $\Delta(m)=\det(SZ^mB)$ satisfies a recurrence of order at most $\binom nk$. If $Z$ is invertible and the sequence is not identically zero, no $\binom nk$ consecutive terms vanish.
+\end{prop}
+\begin{proof}
+This scalar is $(\bigwedge^k S)(\bigwedge^k Z)^m(\bigwedge^k B)$. Apply Cayley--Hamilton. Invertibility gives a nonzero constant coefficient, so a zero block propagates in both directions.
+\end{proof}
+
+Products of such sequences are matrix coefficients of tensor products. A product may vanish identically when factors vanish on complementary residue classes. Over characteristic zero the Skolem--Mahler--Lech theorem gives a finite exceptional set and finitely many progressions. Here we use only that qualitative statement. An effective cutoff of the kind invoked in R35 and R84 depends on additional input labelled S in [R]. The proof files for that input have not been audited here.
+
+\origin{[R] R21, R26, R34--R38, R42, R46--R50, R84--R91, R110--R111.}
+\nxt{Symmetry of the parameter space and of the window}
+\begin{prop}[A conservation law, R15 and R34]
+For any random $k\times n$ matrix $S$ let $p_U$ be the probability of injectivity on a $k$-space $U$. Then
+\[
+ \frac1{\gb nk}\sum_{\dim U=k}p_U
+      =\Pr(\rk S=k)\frac{q^{k(n-k)}}{\gb nk}.
+\]
+For every $(n-k)$-space $K$,
+\[
+ \Pr(\ker S=K)=q^{-k(n-k)}\sum_{\dim U=k}
+       p_U\prod_{j=1}^{\dim(U\cap K)}(1-q^j).
+\]
+\end{prop}
+\begin{proof}
+A full-rank map preserves the complements of its kernel. They are the graphs of all maps from a fixed complement into the kernel. This proves the first formula. To prove the second, fix the actual full-rank kernel $H$. Project $K$ along $H$ onto a complement, with image dimension $r$. Over that image a random graph meets $K$ in the kernel of a uniform $r\times r$ linear map after subtracting a fixed map and taking values modulo $K\cap H$. Indeed $\dim H/(K\cap H)=r$. For its nullity $b$, the mean of $\prod_{j=1}^b(1-q^j)$ is
+\[
+ \sum_{i=0}^r \gb ri q^{-ri}(-1)^i q^{\binom{i+1}{2}}
+   =\prod_{j=1}^r(1-q^{j-r})=\oi_{\{r=0\}},
+\]
+using the binomial identity twice. Rank-deficient maps contribute nothing. Now $r=0$ is exactly $K=H$.
+\end{proof}
+
+\textbf{A field multiplier.} Identify the ambient space with $F_{q^n}$ and take complementary dimensions $\dim C=k$, $\dim V=n-k$. The nonzero multipliers with $hC\cap V\ne0$ form $\{v/c:v\in V^\times,c\in C^\times\}$, where the superscript removes zero. Each line of pairs contributes one candidate. The failure probability for uniform nonzero $h$ is therefore at most
+\[
+ \frac{(q^k-1)(q^{n-k}-1)}{(q-1)(q^n-1)} .
+\]
+Equality holds when $k=1$ or $n-k=1$. Repeated ratios account for the entire slack [K, Thm.~23 and Prop.~34]. The result applies to the irreducible polynomial model. A multiplier group can be transitive on vectors while still having several orbits on subspaces.
+
+\textbf{Characteristic zero.} If $Z$ has distinct nonzero eigenvalues then the window determinant is a sum $\sum_I c_I(\prod_{i\in I}\lambda_i)^m$ by Cauchy--Binet. Group equal products before counting. On a residue class modulo $b$, group equal $b$th powers instead. A Vandermonde matrix shows that identically zero on this class is equivalent to cancellation in each group. This explains how complex roots of unity enter a window even if the starting matrix is rational.
+\nxt{Duality, stabilizers and two kinds of projection}
+\begin{lem}[Frobenius pairing and inversion, R9]
+In a finite-dimensional commutative algebra $R$ with nondegenerate pairing $(u,v)\mapsto\lambda(uv)$, take a unit $h$ and subspaces $C,N$. Then
+\[
+ \dim(hC\cap N)-\dim(h^{-1}C^\perp\cap N^\perp)
+   =\dim C+\dim N-\dim R .
+\]
+\end{lem}
+\begin{proof}
+Associativity gives $(hC)^\perp=h^{-1}C^\perp$. Apply the dimension formula to $hC+N$ and its orthogonal complement. For complementary dimensions the two intersection dimensions agree pointwise.
+\end{proof}
+
+\textbf{Stabilizers.} Suppose invertible linear changes $a,b,c$ on parameters, outputs and inputs satisfy $cW=W$, $bN=N$ and $T_\theta(cx)=bT_{a\theta}(x)$. Then $\rho_N(cU)=\rho_N(U)$ by composing evaluation with isomorphisms. Inversion can therefore be summed over the orbits of these $c$, weighted by orbit sizes. For cyclic $Z$, units in $F[Z]$ stabilizing $W$ qualify. If the stabilizer consists only of scalars it fixes each subspace, so the evaluation count does not decrease [R, R102]. The Frobenius argument in \S\ref{sec:orbit} avoids needing a large stabilizer of $W$.
+
+\begin{prop}[Uniform projection preserves a normalized comparison]
+Let $M:F^w\to F^n$ be random, $w\ge n$, and let $U$ be an independent uniform $n$-space in $F^w$. Put $b_{n,w}=\prod_{j=0}^{n-1}(1-q^{j-w})$. Then
+\[
+ \frac{\Pr(M|_U\text{ invertible})}{B_n}
+   =\frac{\Pr(\rk M=n)}{b_{n,w}}.
+\]
+\end{prop}
+\begin{proof}
+Conditioning on a full-rank $M$, success has constant probability $q^{n(w-n)}/\gb wn$ by the complement count. Evaluating the same experiment with uniform $M$ gives $B_n$ on restriction and $b_{n,w}$ before it, identifying that constant. A deficient $M$ contributes zero.
+\end{proof}
+
+\textbf{Where this stops.} A quotient arising from earlier rows is rarely known to have this independent uniform distribution. For an arbitrary fixed projection the inherited dual constraints can have higher rank than the low-rank generators available before projection. The signed formula in \S3.2 explains why the comparison can reverse. Preserving an average over the full Grassmannian supplies a reference value for a biased law, with no pointwise implication.
+
+\nxt{Complex characters of subspace orbits}
+Let $E=F_{q^n}$, $G=E^\times/F^\times$, and let $C,V\le E$ have complementary dimensions over $F$. The success indicator for multiplication by $g$ is $f(g)=\oi_{\{gC\cap V=0\}}$. Use the complex characters $\chi$ of $G$ and the transform $\widehat f(\chi)=\sum_g f(g)\chi(g)$. The finite field remains the ground field for all incidence calculations.
+
+\begin{prop}[Orbit incidence followed by Fourier analysis]\label{p:orbf}
+For each dimension $j$, take one subspace $D$ per $G$-orbit of $j$-spaces. Put $H_D=\{g:gD=D\}$ and $A_D(U,\chi)=\sum_{x:xD\le U}\chi(x)$. Then
+\[
+ \widehat f(\chi)=\sum_{j=0}^{\min(\dim C,\dim V)}\mu_j
+       \sum_{D}\frac{A_D(V,\chi)\overline{A_D(C,\chi)}}{|H_D|}.
+\]
+Only stabilizers on which $\chi$ is trivial contribute.
+\end{prop}
+\begin{proof}
+Invert the condition $gC\cap V=0$ on the lattice of subspaces. For fixed $g$, a $j$-space in that intersection in the orbit of $D$ has $|H_D|$ descriptions $gxD$ with $xD\le C$ and $gxD\le V$. Multiply by $\chi(g)$ and sum. Changing variables to $y=gx$ gives $\chi(g)=\chi(y)\overline{\chi(x)}$. The last assertion follows by summing a character on each coset of $H_D$.
+\end{proof}
+
+\textbf{An extra symmetry.} If $C^q=aC$ and $V^q=bV$, where the powers apply elementwise, then $f(g)=f((a/b)g^q)$. Thus
+$\widehat f(\chi)=\chi(a/b)\widehat f(\chi^q)$.
+If $\chi^{q^r}=\chi$ but $\chi(a/b)^{1+q+\cdots+q^{r-1}}\ne1$, this coefficient must vanish. Likewise the pairing in \S1.4 exchanges $(C,V)$ and $(C^\perp,V^\perp)$ under inversion of $g$, conjugating the transform. These rules can identify redundant tests before counting any of the higher incidences.
+
+\textbf{What composition buys.} Suppose an unknown probability law $p$ on $G$ is tested at all translates via $b_i(h)=\sum_g p(g)f_i(hg)$ for several pairs of subspaces. Then
+$\widehat b_i(\chi)=\widehat f_i(\chi)\overline{\widehat p(\chi)}$.
+The law is determined precisely when each nontrivial character survives at least one test. Sufficiency follows by inversion. For necessity, a sufficiently small real multiple of a missing character's real part can be added to the uniform law, leaving all data unchanged. This also explains why a second orbit related by duality alone cannot remove a missing frequency.
+\origin{General incidence derivation here. Compare the specific Krylov orbits and spectral tests in [R] R39, R43--R45, R63 and R69.}

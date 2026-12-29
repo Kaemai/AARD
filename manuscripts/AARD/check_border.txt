@@ -1,0 +1,12 @@
+Border q=2 d=1: 4 identities, 48 bordered matrices
+Border q=2 d=2: 8 identities, 1024 bordered matrices
+Border q=2 d=3: 32 identities, 98304 bordered matrices
+Border q=3 d=2: 12 identities, 28431 bordered matrices
+Border totals: 56 identities, 127807 matrix evaluations.
+Correction signs: 14 negative, 12 zero, 30 positive.
+Flag q=2 dim K=3 r=2: 4096 all map pairs, 8 symmetric matrices each, 16 kernel subspaces each, 7 observed joint values
+Flag q=3 dim K=2 r=2: 6561 all map pairs, 27 symmetric matrices each, 6 kernel subspaces each, 4 observed joint values
+Flag q=2 dim K=4 r=3: 25 selected map pairs, 64 symmetric matrices each, 67 kernel subspaces each, 15 observed joint values
+Flag q=3 dim K=3 r=3: 25 selected map pairs, 729 symmetric matrices each, 28 kernel subspaces each, 8 observed joint values
+Flag totals: 10707 joint laws, 229740 symmetric assignments, 107277 exact kernel masses.
+Every equality passed.

@@ -1,0 +1,165 @@
+\ch{Jacobi--Trudi determinants and Hankel blocks}{Jacobi--Trudi determinants}
+Set $h_i=0$ for $i<0$, $h_0=1$, with $h_i$ for $i>0$ independent uniform in $F$. A partition $\lambda$ with $k$ positive parts has success probability
+\[
+ Q(\lambda)=\Pr\!\left(\det(h_{\lambda_i-i+j})_{i,j=1}^k\ne0\right).
+\]
+The Anzis--Chen--Gao--Kim--Li--Patrias conjecture [A, Conj.~5.10] asks whether $Q(\lambda)\ge B_k$. The shifted-staircase conjectures [B] ask for exact values in a narrower family.
+
+\begin{thm}[Prescribed Hankel blocks, J 2.1]\label{t:hankel}
+Let $\sum_{r=1}^b w_r=k$ with $w_r\ge1$. Form the horizontal concatenation of $k\times w_r$ blocks $H_r=(u_{r,i+j})$ with zero-based indices. In block $r$ prescribe any first $t_r<w_r$ symbols. Draw all other symbols independently and uniformly. Then $\Pr(\det H\ne0)=B_b$.
+\end{thm}
+\begin{proof}
+Give $E=F^k$ basis $e_{r,j}$ in column order. Choose uniformly a pair $(A,s)$ with $Ae_{r,j}=e_{r,j+1}$ for each nonterminal column and with $s$ taking the prescribed values. The rows $sA^i$ for $0\le i<k$ form the block array $\OO_k(A,s)$. With $T=\sum_r t_r$ there are $q^{kb+k-T}$ pairs and $q^{kb+k-b-T}$ possible arrays.
+
+For an invertible target $H$, the first row fixes $s$. In $HA$ the first $k-1$ rows must be the final $k-1$ rows of $H$. The last row is fixed on nonterminal columns by the shift constraints. Each choice of the $b$ terminal entries gives a unique $A$ by multiplying by $H^{-1}$ on the left. The required columns then agree and the rows follow by induction. Thus each invertible target has exactly $q^b$ preimages. The two experiments have the same success probability.
+
+Map $E$ to $E\oplus F$ by $v\mapsto(Av,sv)$. This map is simple, meaning its domain contains no nonzero invariant subspace, exactly when $\OO_k(A,s)$ is invertible. Indeed its unobservable kernel is invariant by Cayley--Hamilton. The restriction on nonterminal columns is simple since repeated shifts of any nonzero vector reach a terminal coordinate. Conditional on that restriction, every terminal image is independent uniform in $E\oplus F$.
+
+By Arora, Ram and Venkateswarlu [C, Lemma 2.10], a simple map on a fixed $j$-space in an $N$-space has $q^N-q^{j+1}$ simple extensions to a specified containing $(j+1)$-space, for $j+1<N$. Take $N=k+1$ and multiply the fractions $1-q^{j-k}$ for $j=k-b,\ldots,k-1$.
+\end{proof}
+\origin{[J] \S2 and [H]. For one block see [D]. For the unrestricted count see [E]. Proper prefixes keep the terminal images free. Prescribing an entire row can force singularity.}
+
+\nxt{The staircase formula and three prescribed-row cases}
+\begin{cor}[Shifted staircases, J 2.3]
+For $\lambda_i=p+(k-i)n$, $p>n\ge1$ and $k\ge n+1$,
+\[
+ Q(\lambda)=Q(\lambda')=B_{n+1}.
+\]
+\end{cor}
+\begin{proof}
+Reverse rows. With zero-based row $i$ and one-based column $j$, the entry is $h_{p-k+j+(n+1)i}$. Group columns by residue modulo $n+1$. Each group is Hankel with its own symbols. Its final column has $j\ge k-n$, so its first-row index is positive. Apply Theorem~\ref{t:hankel}. Conjugation follows from the inverse-series identity in \S\ref{sec:shift}.
+\end{proof}
+For $p\le n$, $k\ge n+1$, [B, Thm.~3.2] gives $B_n$. For $k\le n$ the windows are disjoint and the value is $B_k$ when $p\ge k$, otherwise $B_{k-1}$. Thus the progression case including its conjugate is covered. Rectangles have value $B_1$.
+
+\textbf{Wide windows.} For $1\le e_1<\cdots<e_n$, $n\le w$, put $R_i=(h_{e_i-w+1},\ldots,h_{e_i})$, $t=\#\{i:e_i<w\}$ and $P=\Pr(\rk R=n)$. If $t>0$ let $p=w-e_1$. The first $t$ rows are independent because their pivot columns differ. The prescribed assertion is
+\[
+ (W_1)\qquad P\ \ge\ \prod_{i=1}^{n-1}(1-q^{i-w})=B_{w-1}/B_{w-n}.
+\]
+A square uses $e_i=\lambda_{k+1-i}+i-1$ and has Durfee rank $D=k-t$. Each additional row at distance $w$ is fresh, multiplying success by $1-q^{n-w}$. Thus a square proof gives the rectangular assertion by padding.
+
+\begin{prop}[First nonzero entry, J 1.2]\label{p:red}
+To prove $Q\ge B_k$ it suffices to prove $W_1$ for squares in three cases, namely $t=p=1$, $t=1<p$ and $t\ge2$.
+\end{prop}
+\begin{proof}
+For a free square with starts $0=s_1<\cdots<s_k$, condition on the first nonzero first-row entry being at $p$. Divide by it. For $p<k$ the endpoints become $k-p+s_i$. For $p=k$ expand at the last pivot and repeat if the smallest remaining endpoint is zero. Induct on the resulting smaller square, allowing the empty determinant. If $Q_p$ is conditional success, the zero first row contributes nothing and
+\[
+ P_{\rm free}=\sum_{p=1}^k(1-x)x^{p-1}Q_p\ge (1-x^k)B_{k-1}=B_k .
+\]
+\end{proof}
+A negative $Q_p-B_{k-1}$ need not defeat the original conjecture. The exact free-square condition is $\sum_p x^{p-1}(Q_p-B_{k-1})\ge0$.
+
+\nxt{What is known for overlaps and omissions}
+\tagline{RECORDED RESULTS \quad / \quad HYPOTHESES MATTER}
+Write $j_i=\max(0,w-e_{i+1}+e_i)$. The following sufficient conditions for $W_1$ are transcribed from the proof ranges in [J, \S4.1] and [O]. Some include finite integer certificates. An inconclusive estimate is not a failed instance of $W_1$.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}L{.22\linewidth}Y@{}}\toprule
+Setting& Sufficient conditions\\\midrule
+First pivot $p=1$& All $j_i\le w/2$ and either $w\ge15$ or $q\ge19$. The earlier width 147 was improved in this case.\\
+Long first overlap& $p=1$, $j_1>w/2$ and every later overlap equal to one common $j\le w/2$.\\
+Two initial steps& $p=1$, profile $(a,b,j,\ldots,j)$ with $1\le a,b,j\le\lfloor w/2\rfloor$ and at most $w$ rows [O].\\
+One prescription& $t=1$, $w\ge147$, all overlaps $\le w/2$, and either $p-1\le\lfloor w/8\rfloor$ or $j_i<w/2$ for every $i\ge2$.\\
+Several prescriptions& $t\ge2$, $v=w-t\ge40$ and $j_i\le \lfloor v/2\rfloor-2\lceil\log_2 v\rceil-6$ for $i>t$.\\
+Small overlaps& $w\ge5$, all $j_i\le3$, and either $w\ge8$ or $q\in\{2,3\}$.\\
+Separated blocks& Split at $j_i=0$. One block of size three, the others of size at most two, and $w\ge7$.\\\bottomrule
+\end{tabularx}
+\end{center}
+The first row of the table leaves $13{,}335$ multiplicity vectors in 27 width--field pairs outside that estimate. Separately, [J, Thm.~3.3] gives the original bound for $D\le2$, $k\le3$, and $k=4$ with $\lambda_4\ge4$. For four free rows any overlap gives $Q-B_4\ge(q-1)^3(q+1)/q^{10}$. These statements have different scopes.
+
+\textbf{Omitted starts.} Let $p=1$, $w=n$, $N=w+d-1$ and omit $d$ internal starts $O$ from $\{0,\ldots,N\}$. The recorded strict margins for $P-B_{w-1}$, for every placement, are
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}\toprule
+$d$&2&3&4&5\\\midrule
+Sufficient width $w$&6&12&26&31\\
+Strict margin&$1/(32q^4)$&$1/(64q^5)$&$1/(8q^6)$&$1/(8q^7)$\\\bottomrule
+\end{tabular}
+\end{center}
+Complete all starts to form a $(w+d)\times w$ Hankel matrix $H$. If its rank is below $w$, the retained square fails. Otherwise $K=\ker H^\mathsf T$ has dimension $d$ and the retained square succeeds exactly when $K\to F^O$ is bijective. Indeed a dependence of the retained rows is a vector of $K$ zero on $O$. This projection exchanges a large square for a small kernel with a structured law.
+
+\nxt{Two input lists and a signed comparison}
+In the completed problem the omitted starts become \emph{observations}. A hole now means a missing position \emph{between} those observations. In $O=\{10,11,13,14,15\}$ there are five omitted starts and one hole. These counts cannot be interchanged.
+
+For $0\le u\le\lfloor d/2\rfloor$, put $t=d-u$. At an observation $z$ take the row
+\[
+ (f_z,\ldots,f_{z-t+1}\mid g_z,\ldots,g_{z-u+1}),\qquad
+ \rho_u=\begin{cases}(1-x^2)x^{d-2u-1}&2u<d,\\1-x&2u=d.\end{cases}
+\]
+The recorded construction [J, Prop.~4.1] uses homogeneous binary forms $f,g$ of degrees $a=w+u,b=w+d-u$. The coefficients of $X^jY^{a-j}$ and $X^jY^{b-j}$ are $f_j,g_j$. For the exact law, condition on coprimality and $Y^{a+b-2}\notin f\mathcal H_{b-2}+g\mathcal H_{a-2}$, where $\mathcal H_j$ consists of degree-$j$ forms. The two generators describe the annihilator of the completed moment functional. Restricting their monomial multiples to $O$ produces the displayed rows.
+
+For the reference mass $\Phi=\sum_u\rho_u P_u$ condition only the two endpoint pairs to be nonzero, with $P_u$ denoting conditional success. If both exterior distances are at least $d$, those endpoints are unread and the lists are independent uniform on the relevant coordinates. This is the ordinary model. The weights sum to $1-x^{d+1}$, so $\Phi$ is a mass. For $d\ge5$ and $w\ge(d+1)(d+5+\lceil d/6\rceil)$, [J, Thm.~4.2] gives
+\[
+ |P-\Phi|<1/(8q^{d+2}),\qquad \Phi\ge B_{d+1}\ \Longrightarrow\
+ P>B_{w-1}+1/(8q^{d+2}).
+\]
+
+\begin{prop}[Conditional reset difference]\label{p:reset}
+At fixed type suppose independent earlier groups leave a right kernel $K$ of dimension $m$ for $m$ remaining observations in one group. In reversed time let their delays be $\Lambda$. For $U\le K$ write $h(U)=\dim\sum_{z\in\Lambda} Z^zU$, using untruncated polynomial shifts in the two slots. Let $e_i(U)$ be the dimension of intersection of the two shifted spans at cut $i$. The conditional success before splitting minus success after splitting is
+\[
+ \sum_{U\le K}\mu_{\dim U}\,q^{-h(U)}(1-q^{-e_i(U)}).
+\]
+\end{prop}
+\begin{proof}
+One list pair defines a single uniform functional on the shifted span. Splitting gives two independent functionals, increasing the constraint exponent by $e_i(U)$. Apply Theorem~\ref{t:inv} twice. If earlier rows are dependent both completions fail and this branch contributes zero.
+\end{proof}
+
+\nxt{Where the averaged reset method closes}
+Cap gaps at $d$. A reset replaces an internal gap $a_i<d$ by $d$, making the observations on its two sides independent at a fixed type. Write $a^{(i)}$ for the new gap vector and
+\[
+ J(a)=\sum_{i=1}^{d-1}\{\Phi(a)-\Phi(a^{(i)})\}.
+\]
+The fully separated value is $(1-x^{d+1})B_d=B_{d+1}$. If $J\ge0$ throughout a family closed under these resets, choose an active nonnegative difference and repeat. The process terminates because each step removes an active gap.
+
+\textbf{A second cancellation.} Let $D_j$ be the sum over cuts of uncut minus reset masses of nullity at least $j$. Each nonzero fixed row combination vanishes with probability $q^{-d}$ on both sides, by exposing its last nonzero observation in each slot. Consequently $\sum_jq^{j-1}D_j=0$ while $D_1=-J$. Hence $J=\sum_{j\ge2}q^{j-1}D_j$. For four holes [F] compares the grouped expression through $D_4$ and proves strict ordinary average for every $d\ge5$. A single reset may leave the four-hole class. That comparison by itself gives no induction to the fully separated value.
+
+\tagline{RECORDED SUFFICIENT REGIMES FOR THE ORDINARY MODEL}
+Assume at least one active gap and both exterior distances at least $d$. The following are separate results, with $A=\min_i a_i$.
+\begin{itemize}
+\item \textbf{Large minimum gap.} For $d\ge448$ and $A\ge\lceil d/3\rceil$, both $J>0$ and $\Phi>B_{d+1}$ hold [P]. The same conclusions follow if $d\ge(4R)^6$ with $R=\max(3,\lceil d/A\rceil)$ [G].
+\item \textbf{Irregular groups.} If $b$ groups separated at the cap have maximum size $H$, either $b\ge16H\sqrt d$ or $b\ge1024H^2$ suffices [S]. Cutting instead at a scale $D_0\le d$ with maximum stretch size $H$, [J, Thm.~6.1] gives both strict bounds for $D_0\ge\sqrt d\max(4096H^2,128H\log_2 d)$.
+\item \textbf{Dense observations.} With $h$ holes in $g\ge1$ clusters and each of the $g+1$ runs of length at least $\max(2h,h+2g+29)$, [J, Thm.~7.1] gives $|\Phi-B_{g+2}|\le q^{-g-10}$ and $\Phi>B_{d+1}$. For $H\ge2$ isolated holes separated from each other and the ends by $6H+70$ or more, $d\ge1024(H+6)^2$ gives both strict bounds [J, Thm.~7.2].
+\end{itemize}
+In the two dense regimes [J, Thm.~8.1] transfers directly to $P>B_{w-1}+1/(16q^{g+3})$ at every admissible width for free squares or $p-1\le d/16$, also for $p-1\le d/4$ if $d\ge128$. Here $g=H$ for isolated holes.
+
+\origin{[J] \S\S4--8. In particular the constant 1024 replaces the earlier 4096 in the isolated-hole result of [Dg].}
+\nxt{Constructive pivots and contact between adjacent rows}
+\begin{prop}[A staircase of private variables, R118--R120]
+For every partition of Durfee rank $D$, fix arbitrarily all symbols except the diagonal hook symbols $h_{d_i}$, where $d_i=\lambda_i+\lambda'_i-2i+1$ for $1\le i\le D$. One can make the determinant nonzero by choosing each of those symbols in $\{0,1\}$. With uniform symbols the probability that every successive square in this construction is invertible is $(1-q^{-1})^D$.
+\end{prop}
+\begin{proof}
+The largest index $\lambda_1+k-1$ occurs only in the upper right entry. Its cofactor is, up to sign, the determinant for $(\lambda_2-1,\ldots,\lambda_k-1)$ after discarding zero parts with unit triangular rows. Iterate. At step $i$ the remaining length is $\lambda'_i-i+1$ and the largest index is $d_i$. Work back from the empty determinant. Whenever the cofactor is nonzero the next determinant is affine with nonzero slope, so exactly one value fails. At least one of zero and one succeeds. Multiplying the conditional factors proves the count.
+\end{proof}
+This is a constructive existence result. Requiring every cofactor to succeed can discard many successful original squares. For $D\ge2$ the argument alone supplies no proof of the sharper product benchmark.
+
+\textbf{Direct exposure of overlaps.} Suppose the $j$ old rows are independent with span $U\le F^w$ and the new row has a fixed overlap $\pi$ in $w-g$ coordinates, followed by $g$ independent uniform entries. Write $p_0$ for the dimension of the projection of $U$ on those first $w-g$ coordinates. Counting the fibre gives
+\[
+ \Pr(R_{\rm new}\in U\mid U,\pi)=
+       \oi_{\{\pi\in\operatorname{pr}U\}}q^{j-p_0-g}.
+\]
+This is exact when the overlap is determined by the past. Averaging requires the joint distribution of membership and projection dimension. Bounding one of them separately can destroy the desired scale $q^{j-w}$.
+
+\textbf{One prescribed row.} A different way to measure complexity counts the free-to-free overlaps of length at least two. If there are $t_*$ of them, the signed expansion after removing the pivot has no ranks above $2t_*+3$, improved to $2t_*+2$ at $p=1$. For $w\ge5$, first pivot and $t_*\le1$, the benchmark holds even when that exceptional overlap is long [OR, pp.~1--7]. Negative contributions survive below the cutoff. Thus the cutoff makes a finite comparison possible without determining its sign.
+\nxt{Projective-line bundles and the cost of a hole}
+\tagline{GEOMETRIC COMPOSITION IN THE EARLIER RECORD \quad / \quad [JR] AND [J, LEMMA 7.3]}
+One reason to average the list types before comparing ranks is an exact cancellation of automorphism counts. This argument connects three models of the same experiment, namely polynomial windows, extensions of vector bundles on $\PP^1_F$, and projections at missing coordinates.
+
+Write $\mathcal O(j)$ for the degree-$j$ line bundle. For list type $u$ put $Q_u=\mathcal O(d-u)\oplus\mathcal O(u)$. The ordinary weights satisfy
+\[
+               \rho_u\,|\operatorname{Aut}Q_u|=q^4B_1B_2 .
+\]
+For $d>2u$ an automorphism has two nonzero scalar diagonal entries and an arbitrary section of $\mathcal O(d-2u)$ off the diagonal. Its count is $(q-1)^2q^{d-2u+1}$. At equality the count is $|\GL_2(F)|=q^4 B_2$. Substitution proves the identity in both cases.
+
+\textbf{Completion.} For $b=1$ or $2$ completed intervals of lengths $R_j$ with $\sum R_j=d+h$, set $\mathcal A=\bigoplus_j\mathcal O(-R_j)$. In the extension
+\[
+ 0\longrightarrow\mathcal A\xrightarrow{\phi}\mathcal E
+        \longrightarrow Q_u\longrightarrow0
+\]
+the connecting map after twisting by $-1$ is the completed observation matrix. Monomial bases give its repeated coefficients. Its kernel is $H^0(\mathcal E(-1))$. Full column rank therefore requires a splitting
+$\mathcal E=\bigoplus_{i=1}^{b+2}\mathcal O(-m_i)$ with $m_i\ge0$, $\sum m_i=h$. The remaining test is the restriction of $H^1(\phi(-1))$ to the $h$ missing coordinates. In coefficient bases a hole $k$ in interval $j$ gives a column formed by concatenating the $m_i$ entries $\phi_{ij}[k],\ldots,\phi_{ij}[k-m_i+1]$ over $i$. Call the resulting square $C$.
+
+\textbf{Recorded identity.} For $n=b+2$, $\tau=\sum_{i,j}(m_i-R_j-1)_+$, and a uniform morphism for each decreasing splitting type,
+\[
+ \Phi=\sum_{\mathbf m}
+ \frac{B_1 B_2 q^{n^2+\tau}}{|\operatorname{Aut}\mathcal E|}
+ \Pr(\phi\text{ has rank }b\text{ at every geometric point},\ \det C\ne0).
+\]
+The factor $|\operatorname{Aut}\mathcal E|^{-1}$ accounts for changing frames of the middle bundle. The earlier cancellation is what removes $u$. The formula reduces the determinant size to $h$ while retaining the locations of the holes. The splitting type alone does not specify the restriction to those coordinates. The detailed normalization, including short intervals, is in [J, pp.~29--30].

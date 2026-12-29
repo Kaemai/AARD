@@ -1,0 +1,49 @@
+\input{style.tex}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\V}{\mathcal V}
+\newcommand{\U}{\mathcal U}
+\newcommand{\W}{\mathcal W}
+\newcommand{\N}{\mathbb N}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\vect}{\operatorname{vec}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\sect}[1]{\section{#1}}
+\newcommand{\para}[1]{\par\noindent\textbf{#1.}\enspace}
+\newif\ifsolo
+\solotrue
+\begin{document}
+\input{applications}
+\section{Sources and reproducibility}
+The comparison is also part of the accompanying manuscript. The section numbers and theorem numbers differ between the two editions. The statements, proofs and tables use one shared source. The experiments directory contains the coefficient checks, design generators and the 64-row example over the four-element field.
+
+For the earlier profile reduction \cite{profile}, select a coordinate basis of the response space minimizing the sum of the squared counts \(c_i\) of rows taken from each gain. The factor \(P_d=\prod_{c_i>d}(c_i+1)\) measures exceptional-variable interpolation on the reduced equations. The one-direction criterion developed here uses a different parameter and can be tested without constructing that profile first.
+
+The two preprints by Matoya are cited for their stated theorems. Consequences derived by interpolation, bordered matrices and specialization are included in the comparison irrespective of priority. The existence of a reduction does not imply that the cited authors studied the corresponding application.
+\begin{thebibliography}{10}
+\raggedright
+\bibitem{iks} G.~Ivanyos, M.~Karpinski and N.~Saxena,
+Deterministic polynomial time algorithms for matrix completion problems,
+\emph{SIAM J. Comput.} \textbf{39} (2010), 3736--3751.
+\href{https://doi.org/10.1137/090781231}{doi:10.1137/090781231}.
+\bibitem{soma} T.~Soma, Fast deterministic algorithms for matrix completion problems,
+\emph{SIAM J. Discrete Math.} \textbf{28} (2014), 490--502.
+\href{https://doi.org/10.1137/130909214}{doi:10.1137/130909214}.
+\bibitem{ikqs} G.~Ivanyos, M.~Karpinski, Y.~Qiao and M.~Santha,
+Generalized Wong sequences and their applications to Edmonds' problems,
+\emph{J. Comput. System Sci.} \textbf{81} (2015), 1373--1386.
+\href{https://doi.org/10.1016/j.jcss.2015.04.006}{doi:10.1016/j.jcss.2015.04.006}.
+\bibitem{matoya2} K.~Matoya, A deterministic algorithm for Edmonds' problem with coefficients of rank at most two, preprint,
+\href{https://hexagonmath.org/pdf/2612.09001v2}{Hexagon 2612.09001v2} (2026), Theorem~1 and Section~13.
+\href{https://github.com/tomabou/edmonds-2r/blob/main/lean/Edmonds.lean}{Lean entry \texttt{SymbolicRank.edmonds\_rank\_two}}.
+\bibitem{matoyab} K.~Matoya, A deterministic polynomial-time algorithm for Edmonds' problem with bounded coefficient rank, preprint,
+\href{https://hexagonmath.org/pdf/2612.09187v2}{Hexagon 2612.09187v2} (2026), Theorem~1 and Sections~10--11.
+\href{https://github.com/tomabou/math/blob/main/edmonds-coefficient-rank/Main.lean}{Lean entry \texttt{BoundedRank.fixed\_coefficient\_rank}}.
+
+\input{apprefs}
+\bibitem{profile} K.~Ibrahem, \emph{Commutative rank via balanced bases of response spaces}, revised manuscript, 28 December 2026. Sections 1--11.
+\end{thebibliography}
+\end{document}

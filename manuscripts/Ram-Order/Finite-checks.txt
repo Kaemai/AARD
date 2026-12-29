@@ -1,0 +1,12 @@
+q=2 n=1 pairs=9 subspaces=5 strict_intervals=2
+q=2 n=2 pairs=81 subspaces=32 strict_intervals=17
+q=2 n=3 pairs=484 subspaces=207 strict_intervals=87
+q=2 n=4 pairs=2601 subspaces=1680 strict_intervals=381
+q=2 n=5 pairs=49 subspaces=112 strict_intervals=19
+q=2 n=6 pairs=121 subspaces=636 strict_intervals=45
+q=3 n=1 pairs=9 subspaces=5 strict_intervals=2
+q=3 n=2 pairs=81 subspaces=37 strict_intervals=17
+q=3 n=3 pairs=484 subspaces=335 strict_intervals=87
+q=3 n=4 pairs=2601 subspaces=4805 strict_intervals=381
+q=3 n=5 pairs=49 subspaces=283 strict_intervals=19
+All comparisons passed.

@@ -1,0 +1,37 @@
+== Anzis-Staircases ==
+Matched Examples.txt
+== Ram-Restrictions ==
+Matched Finite-checks.txt
+== Ram-Order ==
+Matched Finite-checks.txt
+== AARD ==
+Testing couplings
+Matched check_couplings.txt
+Testing triples
+Matched check_triples.txt
+Testing scc
+Matched check_scc.txt
+Testing translates
+Matched check_translates.txt
+Testing skew
+Matched check_skew.txt
+Testing border
+Matched check_border.txt
+Testing windows
+Matched check_windows.txt
+Testing orbit
+Matched check_orbit.txt
+Testing extension
+Matched check_extension.txt
+All nine logs reproduced.
+== Edmonds-Profile ==
+PASS profile
+PASS family
+PASS reduction
+PASS jets
+PASS field_design
+PASS interleave
+PASS separated
+PASS export_example
+PASS audit
+All finite checks passed.

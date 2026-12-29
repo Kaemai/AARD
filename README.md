@@ -1,7 +1,36 @@
 # AARD
 Arithmetic Abstraction and Relational Discovery
 
-## Findings
+## Research manuscripts by Kareem Ibrahem
+
+[**Main findings and verification guide**](manuscripts/Review-Guide.pdf) · [Open questions](manuscripts/Open-Questions.pdf) · [Sources and checks](manuscripts/)
+
+The 28 December 2026 collection presents proofs for two staircase conjectures, a formula for counting restrictions of partial linear maps, and an exponential width lower bound that survives invertible affine changes of variables. The general Anzis inequality, deterministic polynomial-time commutative rank for arbitrary pencils, and unrestricted polynomial identity testing remain open in these papers.
+
+| Manuscript | Result and scope | Materials |
+| --- | --- | --- |
+| [Anzis and Hankel blocks](manuscripts/Anzis-Staircases/Anzis-Staircases.pdf) | Exact probabilities for arithmetic progressions and their conjugates, including the two staircase conjectures of Blasiak, Dwivedi and Grinberg. | [Proof files](manuscripts/Anzis-Staircases/) |
+| [Counting restrictions, Ram 2.7](manuscripts/Ram-Restrictions/Ram-Restrictions.pdf) | A quotient of integer determinants counts restrictions to a specified similarity type over every finite field. | [Proof files](manuscripts/Ram-Restrictions/) |
+| [The restriction order, Ram 2.8](manuscripts/Ram-Order/Ram-Order.pdf) | Comparability, least chains, shellings of intervals, and flag counts in the stated ranges. | [Proof files](manuscripts/Ram-Order/) |
+| [Width under affine changes](manuscripts/Affine-ROABP/Affine-ROABP.pdf) | Every nonzero multiple of the explicit polynomial requires exponential width in every variable order for read-once oblivious algebraic branching programs. | [Proof files](manuscripts/Affine-ROABP/) |
+| [Edmonds and commutative rank](manuscripts/Edmonds-Profile/Edmonds-Profile.pdf) | A deterministic algorithm with polynomial cost under bounds on the profile or on the Krylov gap for supplied directions. | [Proof files](manuscripts/Edmonds-Profile/) |
+| [Polynomial identity testing](manuscripts/Congruence-PIT/Congruence-PIT.pdf) | A two-ended search runs in polynomial time when path rank is polynomially bounded. An explicit family shows the limit of that approach. | [Proof files](manuscripts/Congruence-PIT/) |
+
+The [project overview](manuscripts/AARD/AARD-Manuscript.pdf) connects the finite-field results. The [Edmonds companion paper](manuscripts/Edmonds-Profile/Edmonds-Comparison.pdf) compares response tests and calibration examples.
+
+These manuscripts are available for independent review. The six Lean projects check selected statements. Page 2 of the [guide](manuscripts/Review-Guide.pdf) identifies the parts proved on paper. To check the files from the repository root, run the following commands.
+
+```sh
+cd manuscripts
+sha256sum -c SHA256SUMS
+bash check-finite.sh
+```
+
+The [reproduction instructions](manuscripts/#reproduce-the-evidence) cover the Lean 4.19.0 builds, finite checks, and PDF sources. [Citation metadata](manuscripts/CITATION.cff) is available for this collection.
+
+Kareem Ibrahem made extensive use of OpenAI tools and Claude throughout AARD, including the Anzis proof. He takes responsibility for the manuscripts.
+
+## Earlier findings
 
 Three pieces of work on random structured matrices over finite fields, by Kareem Ibrahem (AARD project).
 Each folder gives the statements, the proofs, the scripts that test them and the Lean files that check parts
@@ -15,7 +44,7 @@ of them, and says what a third party needs to verify the work without relying on
 
 The first two findings are independent of each other. The third rests on the statements of the first.
 
-## Standing
+### Standing
 
 - **For independent review.** None of this is peer reviewed. The pages of the first two findings were written
   for reviewers. For the third, Claude wrote the proofs and no mathematician has reviewed them independently.
@@ -33,14 +62,14 @@ The first two findings are independent of each other. The third rests on the sta
 - **Machine-checked parts.** Each folder says which statements have Lean proofs and which do not, and what the
   check trusts.
 
-## Verifying
+### Verifying
 
 Each folder's README gives the commands. The scripts are plain Python 3 without packages; `files/SHA256SUMS.txt`
 in the first two folders lists a fingerprint for every file, so a copy received elsewhere can be matched to
 this one. In those two folders `files/` holds the materials as they were published for review, and `lean/` is
 the unpacked copy of the Lean project archive in `files/`.
 
-## Declaration on the use of AI tools
+### Declaration on the use of AI tools
 
 The results were found with AARD (Arithmetic Abstraction and Relational Discovery), a prompting protocol in
 which a language model proposes candidate constructions, a fixed series of checks filters them, and the

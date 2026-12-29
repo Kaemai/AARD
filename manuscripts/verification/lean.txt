@@ -1,0 +1,61 @@
+== Anzis-Staircases ==
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Checking Statement.lean
+Checking ARV.lean
+'Anzis.extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Grid.lean
+Checking Observe.lean
+Checking Match.lean
+Checking Stair.lean
+Checking Verification.lean
+'Anzis.generalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Anzis.conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Anzis.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Anzis.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS. All local sources rebuilt. Axiom reports accepted.
+== Edmonds-Profile ==
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Checking Statement.lean
+Checking Verification.lean
+'Edmonds.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Profile.lean
+'Edmonds.Profile.counts_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Hybrid.lean
+'Edmonds.Hybrid.grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Edmonds.Hybrid.escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Edmonds.Hybrid.closed_trial' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Difference.lean
+'Edmonds.Difference.push_through' does not depend on any axioms
+'Edmonds.Difference.resolvent_difference' depends on axioms: [propext]
+'Edmonds.Difference.left_difference' depends on axioms: [propext]
+'Edmonds.Difference.telescope' depends on axioms: [propext, Quot.sound]
+Checking Calibration.lean
+'Edmonds.Calibration.certificate_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Edmonds.Calibration.solution_in_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Edmonds.Calibration.certified_response' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS. All local sources rebuilt. Axiom reports accepted.
+== Congruence-PIT ==
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Checking Statement.lean
+Checking Verification.lean
+'TwoEnd.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS. All local sources rebuilt. Axiom reports accepted.
+== Ram-Restrictions ==
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Checking Statement.lean
+Checking Verification.lean
+'Restrictions.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS. All local sources rebuilt. Axiom reports accepted.
+== Ram-Order ==
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Checking Statement.lean
+Checking Verification.lean
+'RestrictionOrder.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS. All local sources rebuilt. Axiom reports accepted.
+== Affine-ROABP ==
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Checking Statement.lean
+Checking Verification.lean
+'Orbits.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS. All local sources rebuilt. Axiom reports accepted.
+All six Lean projects passed.

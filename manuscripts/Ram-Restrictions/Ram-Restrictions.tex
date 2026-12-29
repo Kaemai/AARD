@@ -1,0 +1,132 @@
+\input{style.tex}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\F}{\mathbb F_q}
+\begin{document}
+\paper{Counting restrictions of partial linear maps\\by a determinant quotient}{Restriction numbers of partial maps}
+\begin{abstract}
+Let $T:W\to V$ be linear, with $W$ a subspace of a finite vector space. We count the subspaces $U\subseteq W$ on which $T$ has a prescribed similarity type, keeping $V$ fixed. The answer to Ram's Problem 2.7 is a quotient of two integer determinants differing in one column. The entries are powers of the field size, computable from partitions. Factoring maps by their kernels bounds the auxiliary list of types and gives polynomial bit complexity for bounded domain codimension and bounded number of primary blocks in the target. Every nonzero counting polynomial is monic, with degree given by a difference of intertwining dimensions.
+\end{abstract}
+
+\section{The count and its inputs}
+A partial map $X$ consists of $W_X\subseteq V_X$ and $T_X:W_X\to V_X$ over $\F$. An isomorphism is a linear isomorphism of ambient spaces carrying domains onto domains and intertwining the maps there. We write $X$ also for its isomorphism type. Put $n_X=\dim V_X$, $w_X=\dim W_X$, $c_X=n_X-w_X$. For $n_A=n_B=n$ define
+\[
+ R_q(A,B)=\#\{U\le W_B:(U,V_B,T_B|_U)\simeq A\}.
+\]
+Ram~\cite[Problem 2.7]{Ram} asks for an explicit formula. His Theorem 2.29 treats an operator as upper type $B$. Both types here may have proper domains. In quiver language the arrows are inclusion and $T$, and the quotient of a restriction is concentrated at the domain vertex. This identifies the count with a Hall number and connects its polynomiality to the tame-quiver theorem of Deng and Ruan~\cite{DR}. We derive the formula and polynomiality directly. The image decomposition below is related to the category-counting factorization in Leinster~\cite[Theorem 1.6]{Lei}.
+
+Define $D_0(X)=V_X$, $D_{j+1}(X)=\{x\in W_X:T_Xx\in D_j(X)\}$ and $d_j(X)=\dim D_j(X)$. The stable space carries an operator $O_X$ of dimension $o_X$. The classification of partial linear maps~\cite[Theorem 2.2]{Ram} gives the following data.
+\begin{itemize}
+\item $S_X$ is the list of lengths of the shifts, with multiplicity. A length-$a$ shift has basis $e_1,\ldots,e_a$, domain spanned by the first $a-1$ vectors and $e_i\mapsto e_{i+1}$ there. A length-one shift accounts for an unused ambient coordinate.
+\item For each monic irreducible $f$, let $\rho_X(f)$ be the partition of exponents $u$ in the summands $\F[t]/(f^u)$ of $O_X$. Set $e_f=\deg f$. Missing partitions are empty. The polynomial $t$ is allowed.
+\end{itemize}
+Indeed the direct sum of these blocks has
+\begin{equation}\label{depth}
+ d_j(X)=o_X+\sum_{a\in S_X}(a-j)_+,\qquad
+ o_X=\sum_f e_f|\rho_X(f)|,\qquad \ell(S_X)=c_X,
+\end{equation}
+where $(x)_+=\max(x,0)$. The sequence of drops in $d_j$ is the conjugate of $S_X$, so this model has exactly the classification invariants.
+
+\section{The two determinants}
+A morphism $g:X\to Y$ is a linear map $V_X\to V_Y$ sending $W_X$ into $W_Y$ and satisfying $gT_X=T_Yg$ on $W_X$. Write $h(X,Y)=\dim\Hom(X,Y)$.
+\begin{lemma}\label{hom}
+The exponent $h(X,Y)$ is
+\begin{equation}\label{exp}
+ \sum_{a\in S_X}\sum_{b\in S_Y}(b-a+1)_+
+ +c_Xo_Y+\sum_f e_f\sum_{u\in\rho_X(f)}\sum_{v\in\rho_Y(f)}\min(u,v).
+\end{equation}
+If a morphism is injective on the ambient space, then $\rho_X(f)\subseteq\rho_Y(f)$ as diagrams at every label.
+\end{lemma}
+\begin{proof}
+A shift generator of length $a$ can go to any vector of $D_{a-1}(Y)$ and determines all other images in the block. Equation~\eqref{depth} gives the first two terms. An invariant subspace maps into the stable part. Distinct primary labels have zero intertwining space by coprimality. At a common label the image of a cyclic generator can be any vector killed by $f^u$, contributing $e_f\min(u,v)$ dimensions. For an injection, apply it to the subspace killed by $f$ in $f^{j-1}O_X(f)$, where $O_X(f)$ denotes the primary module. Its dimension over $\F[t]/(f)$ equals the height of column $j$ of $\rho_X(f)$. This proves every column inequality.
+\end{proof}
+
+Write $H_{XY}=q^{h(X,Y)}$. For ordered lists $L,M$, let $H[L,M]$ denote the corresponding matrix. A plus sign after a list appends one entry.
+\begin{theorem}\label{ratio}
+If $w_A>w_B$ or any containment $\rho_A(f)\subseteq\rho_B(f)$ fails, then $R_q(A,B)=0$. Otherwise let $P$ contain one copy of each type $X$ with
+\[
+ n_X<n,\qquad c_X\le c_A,\qquad \rho_X(f)\subseteq\rho_B(f)\quad\text{for every }f.
+\]
+Order $P$ by increasing $(n_X,w_X)$ with arbitrary tie breaks, and put $L=P+A$. Then
+\begin{equation}\label{ratioeq}
+ R_q(A,B)=\frac{\det H[L,P+B]}{\det H[L,L]},\qquad
+ \det H[L,L]=\prod_{X\in L}|\Aut X|>0.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Write $I_{XY}$ for the number of injective morphisms. An injection $A\to B$ identifies $A$ with the restriction to its domain image, since it is an ambient isomorphism. For each realized domain, fixing one identification makes all the others its composites with $\Aut A$. Thus
+\begin{equation}\label{fibre}
+ I_{AB}=|\Aut A|\,R_q(A,B).
+\end{equation}
+The vanishing conditions follow immediately and from Lemma~\ref{hom}.
+
+For a subspace $K\le V_X$ with $T_X(K\cap W_X)\subseteq K$, the quotient has ambient space $V_X/K$, domain $(W_X+K)/K$ and the induced action. Let $Q_{XC}$ count such kernels with quotient type $C$. A morphism with kernel $K$ induces an injection of that quotient. Conversely an injection of the quotient composed with the quotient map has kernel exactly $K$. Choose one isomorphism from each quotient onto its representative once and for all. This yields a disjoint union over quotient types with cardinalities $Q_{XC} I_{CY}$.
+
+For $X\in L$ and $Y\in L\cup\{B\}$, all contributing quotients occur in $L$. Their codimension is at most $c_X$ by surjectivity on the ambient space modulo the domain. Their primary diagrams embed in those of $Y$ by Lemma~\ref{hom}. If their dimension is $n$, necessarily $X=A$ and $K=0$. The image domain in this argument is $gW_X$, which can be smaller than $W_Y\cap gV_X$.
+
+Consequently, for $Z=A,B$,
+\[
+ H[L,P+Z]=Q[L,L]\,I[L,P+Z].
+\]
+The first factor is lower triangular with ones on the diagonal, since every nonzero kernel decreases the ambient dimension. The second is upper triangular. Indeed injections cannot decrease either dimension, and equality of both forces an isomorphism. The last row has zeros in the columns of $P$. The common first diagonal entries are $|\Aut X|$ for $X\in P$, and the last is $I_{AZ}$. Take determinants and use~\eqref{fibre}. This includes $n=0$, when $P$ is empty.
+\end{proof}
+
+\begin{example}\label{shift}
+Take $A=(2,1)$ and $B=(3)$ with no operator blocks. With rows and initial columns indexed by $\varnothing,(1),(1,1),(2)$, append $A$ to the rows and append both $A,B$ to the columns. Formula~\eqref{exp} gives
+\[
+\begin{pmatrix}
+1&1&1&1&1&1\\
+1&q&q^2&q^2&q^3&q^3\\
+1&q^2&q^4&q^4&q^6&q^6\\
+1&1&1&q&q&q^2\\
+1&q&q^2&q^3&q^4&q^5
+\end{pmatrix}.
+\]
+Replacing the fifth column by the sixth multiplies the determinant by $q+1$. This agrees with the $q+1$ lines in the domain plane of the shift of length three. None is invariant.
+\end{example}
+
+\section{Size and polynomiality}
+\begin{corollary}
+Suppose $n\ge1$. Put $c=c_A$ and $s=\sum_f\ell(\rho_B(f))$. The order of either determinant is at most
+\[
+ 1+\binom{n-1+c}{c}\prod_f\prod_{v\in\rho_B(f)}(1+v)
+ \ \le\ 1+\binom{n-1+c}{c}(n+1)^s.
+\]
+For fixed $c,s$ the count is computable in polynomial bit time in $n$ and $\log q$ from the partitions with label matching and degrees supplied.
+\end{corollary}
+\begin{proof}
+Pad each shift list with zeros to length $c$. Even ignoring monotonicity there are only $\binom{n-1+c}{c}$ nonnegative lists of sum at most $n-1$. A primary row bounded by $v$ has $v+1$ possible lengths. Enumerate the lists, discarding inadmissible choices. Each integer entry has at most $1+\lceil n^2\log_2 q\rceil$ bits since $h(X,Y)\le n_X n_Y$. Exact elimination takes polynomial bit time in the order and entry length, for instance by fraction-free elimination with intermediate minors bounded by Hadamard's inequality.
+\end{proof}
+
+\begin{theorem}
+For fixed joint data of partitions, label equalities and degrees, $R_q(A,B)$ is the value of an integer polynomial. If that polynomial is nonzero, it is monic of degree $h(A,B)-h(A,A)$.
+\end{theorem}
+\begin{proof}
+Admissible field sizes are unbounded. From one realization, extend the field by degrees coprime to all $e_f$, preserving the Frobenius orbit sizes. Replace $q$ in each matrix entry by a variable $z$. The denominator polynomial is monic. Indeed the determinant on $\Hom(X,X)$ is nonzero at the identity, and has degree at most $n_X$. Thus
+\[
+ |\Aut X|=q^{h(X,X)}(1+O(q^{-1})).
+\]
+Here we used the elementary bound of $d q^{h-1}$ zeros for a nonzero polynomial of total degree $d$ in $h>0$ variables. It follows by induction, separating assignments where the leading coefficient in the last variable vanishes. The zero-dimensional case is immediate. Apply~\eqref{ratioeq} along the unbounded field sizes to get the assertion about the denominator.
+
+Monic division in $\mathbb Z[z]$ gives a polynomial quotient and a remainder of smaller degree. The remainder divided by the denominator tends to zero and takes integer values on the admissible sequence. It vanishes eventually, so the remainder is identically zero. If the quotient is nonzero, a morphism with nonzero ambient determinant exists for every sufficiently large admissible $q$. Apply the same zero bound on $\Hom(A,B)$ and divide by $|\Aut A|$ using~\eqref{fibre}. The leading term is $q^{h(A,B)-h(A,A)}$, as required.
+\end{proof}
+
+\section{A check by counting flags}
+Let $d=w_B-w_A\ge0$ and $0\le j\le d$. The intermediate counts satisfy
+\[
+ \sum_{C:\ w_C=w_A+j}R_q(A,C)R_q(C,B)
+   ={\genfrac{[}{]}{0pt}{}{d}{j}}_q R_q(A,B),\qquad
+ {\genfrac{[}{]}{0pt}{}{d}{j}}_q=\prod_{i=0}^{j-1}\frac{q^{d-i}-1}{q^{j-i}-1},
+\]
+where all types have ambient dimension $n$ and the brackets denote a Gaussian binomial coefficient. For each realized bottom domain $U$, the intermediate domains correspond to $j$-spaces of $W_B/U$. Counting them by type proves the identity. This gives a separate check on the domain convention and on the order of the two arguments.
+
+\section{Formal verification}
+The Lean statement \texttt{Restrictions.Claims} and theorem \texttt{Restrictions.main} consist of two assertions. The first, \texttt{RestrictionFormula}, takes finite sets of maps, kernels and injections indexed by any finite linear order. Its hypotheses give the two factorizations as equivalences of sets, the triangularity conditions, the shared columns and the last fibre. Lean derives the determinant identity, the nonvanishing denominator and the quotient from those data. The second, \texttt{FibreLaw}, constructs the last fibre equivalence for actual linear maps on a common ambient space. Each partial map uses an arbitrary linear extension off its domain. Only values on the domain enter the conditions. The proof works over any field.
+
+The identification of the auxiliary list by partial-map classification, the verification of the kernel hypotheses for this list, the exponent formula and the complexity and polynomiality arguments are given in the text. The Lean results do not assume the determinant quotient as a hypothesis. The supplementary program agrees with direct enumeration on $6\,569$ pairs over $\mathbb F_2$ and $\mathbb F_3$, including shifts and blocks at $t,t-1$ through dimension four.
+\begin{thebibliography}{9}
+\bibitem{Ram} S. Ram, Enumerating matrices with prescribed entries in an adjoint orbit, preprint (2026). \href{https://arxiv.org/abs/2606.27497}{arXiv:2606.27497}.
+\bibitem{DR} B. Deng and S. Ruan, Hall polynomials for tame type, \emph{J. Algebra} \textbf{475} (2017), 171--206. \href{https://arxiv.org/abs/1512.03504}{arXiv:1512.03504}.
+\bibitem{Lei} T. Leinster, The Euler characteristic of a category, \emph{Doc. Math.} \textbf{13} (2008), 21--49. \href{https://arxiv.org/abs/math/0610260}{arXiv:math/0610260}.
+\end{thebibliography}
+\end{document}

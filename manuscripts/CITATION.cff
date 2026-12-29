@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "Please cite the relevant manuscript and theorem for specific results, or this collection for the full project."
+title: "Arithmetic Abstraction and Relational Discovery (AARD)"
+authors:
+  - family-names: "Ibrahem"
+    given-names: "Kareem"
+version: "2026.12.28"
+keywords:
+  - finite fields
+  - symbolic matrix rank
+  - polynomial identity testing
+  - formal verification
+  - algebraic complexity

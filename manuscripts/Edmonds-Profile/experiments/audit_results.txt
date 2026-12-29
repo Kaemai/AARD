@@ -1,0 +1,3 @@
+F5 case (8,4,4). Seed rank 32. First jet rank 33. Verified scalar coefficients: 97920
+Changing one entry of the certificate was detected.
+PASS

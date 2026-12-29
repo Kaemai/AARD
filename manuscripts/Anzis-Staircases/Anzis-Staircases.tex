@@ -1,0 +1,353 @@
+\input{style.tex}
+\newcommand{\F}{\mathbb F_q}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\Om}{\mathcal O}
+\begin{document}
+\paper{The Anzis bound for arithmetic progressions\\and a conditional law for Hankel blocks}{Jacobi--Trudi determinants and Hankel blocks}
+\begin{abstract}
+For a square matrix of $b$ independent Hankel blocks over $\F$, the probability of
+invertibility is $B_b=\prod_{i=1}^b(1-q^{-i})$, even after prescribing a proper prefix
+of the first row of every block. Fixing the entire first row gives three possible
+probabilities, determined by whether the row is zero and whether it vanishes on the
+nonterminal columns. This yields the shifted staircase and block staircase formulas
+of Blasiak, Dwivedi and Grinberg, Conjectures 3.3 and 5.3. In particular, the upper
+bound of Anzis et al.\ on the singularity probability holds for every partition in
+arithmetic progression and its conjugate. The proof counts extensions of partial
+linear maps by a double count on a smaller domain. A Lean 4 verification includes
+the extension lemma, the exact determinant count and the Anzis bound in the conjectured range.
+\end{abstract}
+
+\section{The probability and the main results}
+Fix a finite field $\F$. Put $h_i=0$ for $i<0$, set $h_0=1$, and choose all $h_i$
+with positive index independently and uniformly in $\F$. Repeated indices denote
+the same random variable. For a partition $\lambda$ with $k$ positive parts let
+\[
+ J_\lambda=(h_{\lambda_i-i+j})_{1\le i,j\le k},\qquad
+ Q(\lambda)=\pr(\det J_\lambda\ne0),\qquad
+ B_b=\prod_{i=1}^b(1-q^{-i}),\quad B_0=1.
+\]
+The Jacobi--Trudi identity identifies $\det J_\lambda$ with the Schur function
+under this specialization. Anzis, Chen, Gao, Kim, Li and Patrias
+\cite[Conjecture 5.10]{Anzis} proposed $Q(\lambda)\ge B_k$. The benchmark $B_k$
+is the invertibility probability for a uniform $k\times k$ matrix, by exposing its
+columns successively. We treat a family in which many entries coincide.
+
+\begin{theorem}[Arithmetic progressions]\label{th:stair}
+Let $k,p\ge1$, $n\ge0$, $\lambda_i=p+(k-i)n$ and $b=\min(k,n+1)$.
+For $\lambda'$ the conjugate partition,
+\begin{equation}\label{eq:stair}
+ Q(\lambda)=Q(\lambda')=
+ \begin{cases}
+ B_b,&p\ge b,\\
+ B_{b-1},&p<b .
+ \end{cases}
+\end{equation}
+Both shapes satisfy the Anzis bound with their respective numbers of parts.
+\end{theorem}
+
+For $k\ge n+1$ and $p>n\ge1$, the singularity probability is thus $1-B_{n+1}$.
+These are precisely the shifted and conjugate block staircase predictions
+\cite[Conjectures 3.3 and 5.3]{BDG}. Blasiak, Dwivedi and Grinberg proved the
+other positive-step cases in \cite[Theorem 3.2 and Corollary 5.2]{BDG}.
+Their result includes an earlier staircase conjecture of Anzis et al.
+The unrestricted inequality for arbitrary $\lambda$ is outside the conclusion of
+Theorem~\ref{th:stair}.
+
+\section{A conditional block count}
+Let $w_1,\ldots,w_b\ge1$ sum to $k$. For $1\le r\le b$ let $H_r$ have
+entries $u_{r,i+j}$ in rows $0\le i<k$ and columns $0\le j<w_r$.
+Write $H=(H_1\mid\cdots\mid H_b)$. The last column in each block is
+\emph{terminal}. Regard the first row $s$ as a linear form on the column
+space $E=\F^k$. Let $N$ be the span of the $k-b$ nonterminal coordinate vectors.
+
+\begin{theorem}[Prescribing the first row]\label{th:block}
+Fix $s$ arbitrarily and draw all $u_{r,j}$ with $w_r\le j\le w_r+k-2$
+independently and uniformly. Then
+\begin{equation}\label{eq:three}
+ \pr(\det H\ne0\mid s)=
+ \begin{cases}
+  0,&s=0,\\
+  B_{b-1},&s\ne0,\ s|_N=0,\\
+  B_b,&s|_N\ne0.
+ \end{cases}
+\end{equation}
+In particular, one may prescribe any subset of nonterminal entries of the
+first row and draw every remaining coefficient independently and uniformly.
+The probability is then $B_b$.
+\end{theorem}
+
+The last assertion follows from \eqref{eq:three} by first exposing all of
+$s|_N$. In the zero case exactly $q^b-1$ of the $q^b$ possible terminal
+vectors are nonzero, giving $(1-q^{-b})B_{b-1}=B_b$. This also explains why a
+proper prefix of each block may be fixed. With $t$ prescribed nonterminal
+symbols the number of invertible assignments is $q^{bk+k-b-t}B_b$.
+
+For $b=1$ the proper-prefix assertion follows from the prescribed Hankel
+rank count of Dwivedi and Grinberg \cite[Corollary 1.7]{DG}. The
+unconditional block count can also be recovered from Krishnaswamy and
+Pillai \cite[Theorem 3.1]{KP}. In their notation choose shift lengths
+$(a,w_1,\ldots,w_b)$, where $a=\max_r w_r$, and degree $k+a$.
+In a full-rank shift orbit the first seed is nonzero. Normalize it to
+the last coordinate vector, uniquely possible because the primitive
+companion action is transitive and free on nonzero vectors. Its first
+$a$ shifts, starting with shift zero, span the last $a$ coordinates.
+Projecting the other chains onto the first $k$ coordinates gives
+$H^{\mathsf T}$, since each chain uses only $k+w_r-1$ seed symbols.
+Their count $\prod_{j=1}^b(q^{k+a}-q^{k+a-j})$ divided by the
+$q^{b(k+a)}$ choices of the other seeds gives $B_b$.
+The conditioning in \eqref{eq:three} separates cases that this
+unconditional count combines.
+
+\section{Counting one additional image}
+A linear map defined on a subspace $U\subseteq V$ with values in $V$ is
+\emph{simple} if no nonzero subspace of $U$ is carried into itself.
+Equivalently, there is no nonzero vector whose entire forward trajectory
+stays in $U$. Indeed the span of such a trajectory is invariant. The image
+of a vector in $U$ need not belong to $U$.
+
+\begin{lemma}[Simple extensions, {\cite[Lemma 2.10]{ARV}}]\label{lem:arv}
+Let $U$ be a hyperplane of $W\subseteq V$ over $\F$. A fixed simple map
+$U\to V$ has exactly $|V|-|W|$ simple extensions to $W$. This includes
+$W=V$.
+\end{lemma}
+
+\begin{proof}
+Choose a linear form $c$ on $V$ with $U=W\cap\ker c$ and extend the given
+map arbitrarily to $A:V\to V$. Every extension to $W$ is uniquely
+$A_y(v)=Av+c(v)y$ on $W$, where $y\in V$. Call $y$ bad if the extension
+fails to be simple. We prove there are $|W|$ bad images by induction on
+$|W|$. Set
+\[
+ X=\{x\in W:c(x)=1\},\qquad D=\{v\in U:Av\in W\}.
+\]
+Count pairs $(x,y)$ with $x\in X$, $y$ bad and $Ax+y\in W$.
+For any bad $y$, an invariant nonzero subspace in $W$ cannot lie in $U$.
+Scale one of its vectors so that $c(x)=1$. This gives one incident $x$,
+and all incident vectors form $x+D$. Thus every bad $y$ occurs $|D|$ times.
+
+Fix $x\in X$. Define
+\[
+ R_x=\{v\in W:Av-c(v)Ax\in W\}=D\oplus\F x.
+\]
+If $Ax+y\in W$, any invariant subspace in $W$ lies in $R_x$, by subtracting
+$c(v)(Ax+y)$ from $A_yv$. Conversely, if $A_y$ has a nonzero invariant
+subspace inside $R_x$, it contains a vector $v$ with $c(v)=1$ by simplicity
+on $U$. Subtract $Av-Ax\in W$ from $A_yv$ to see that $Ax+y\in W$.
+Hence the incident bad images for $x$ are exactly the images giving a
+nonsimple restriction to $R_x$.
+
+If $R_x\subsetneq W$, induction applies on $R_x$ since $R_x\cap\ker c=D$
+and $A|_D$ is simple. It gives $|R_x|$ incident images. If $R_x=W$, each
+$y$ with $Ax+y\in W$ carries all of $W$ into $W$, again giving $|R_x|$
+images. This second case includes $\dim W=1$. Since $|X|=|W|/q$ and
+$|R_x|=q|D|$, the pair count is $|W||D|$. Dividing by $|D|$ proves the lemma.
+\end{proof}
+
+\section{The correspondence with observable pairs}
+For a linear endomorphism $A$ of $E$ and a linear form $s$ let
+\[
+ \Om(A,s)=\begin{pmatrix}s\\sA\\ \vdots\\sA^{k-1}\end{pmatrix}.
+\]
+This matrix is invertible exactly when $\ker s$ contains no nonzero
+$A$-invariant subspace. To see this, put $L_j=\bigcap_{0\le i<j}\ker(sA^i)$,
+with $L_0=E$. If $L_j=L_{j+1}$, then $A L_j\subseteq L_j$. Consequently,
+in the absence of a nonzero invariant subspace in $\ker s$, the dimensions
+strictly decrease until reaching zero, so $L_k=0$. In the converse direction
+every invariant subspace in $\ker s$ lies in $L_k$.
+
+\subsection{Fixing all of the first row}
+Let $e_{r,j}$ be the column coordinate vectors. Prescribe
+$Ae_{r,j}=e_{r,j+1}$ for $j<w_r-1$ and choose the $b$ terminal images
+independently and uniformly in $E$. The resulting $\Om(A,s)$ has the
+required Hankel pattern, since $sA^ie_{r,j}=sA^{i+j}e_{r,0}$.
+
+For each invertible target $H$ with first row $s$, we count the preimages.
+If $\Om(A,s)=H$, then $HA$ consists of the last $k-1$ rows of $H$ followed
+by a row $v$. In every nonterminal column $(r,j)$, the last entry of
+$HA$ is forced to be $u_{r,k+j}$. The $b$ terminal entries of $v$ may
+be arbitrary. For any such choice write $H^+$ for the resulting shifted
+array and put $A=H^{-1}H^+$. Its action on nonterminal vectors is the
+prescribed shift, by equality of the corresponding columns. The first
+$k-1$ row equations of $HA=H^+$ give $\Om(A,s)=H$ by induction.
+Thus each invertible $H$ has exactly $q^b$ preimages. There are $q^{bk}$
+maps $A$ and $q^{b(k-1)}$ targets. The invertibility probabilities agree
+without any assertion about singular fibers.
+
+Suppose now that $s\ne0$. On $N$ the shift has no nonzero invariant
+subspace, since repeated shifts of a nonzero vector reach a terminal
+coordinate. Distinct shifted coordinates cannot cancel. Set $U=N\cap\ker s$.
+The restriction of $A$ to $\ker s$ is uniform among extensions of
+$A|_U$ with values in $E$. Indeed, extend a basis of $U$ to bases of
+$N$ and $\ker s$ separately. The union of the two bases is independent
+after removing duplicates, and it extends to a basis of $E$. Thus every
+extension has the same number of completions.
+By Lemma~\ref{lem:arv}, adjoining vectors one at a time to reach $\ker s$
+gives
+\[
+ \pr(\Om(A,s)\text{ invertible})=
+ \prod_{j=\dim U+1}^{k-1}(1-q^{j-k})=B_{k-1-\dim U}.
+\]
+A nonsimple restriction can never become simple upon extension.
+If $s|_N=0$ then $\dim U=k-b$, while otherwise $\dim U=k-b-1$.
+For $s=0$ the matrix has a zero row. This proves Theorem~\ref{th:block}.
+
+\subsection{A general row recursion}
+The next form allows any simple initial map. It gives a second proof of the
+proper-prefix assertion and is the form used for formal verification.
+Let $V=E\oplus\F$, let $B$ be a set of $b$ coordinate indices, and let
+$N=\{x\in E:x_j=0\ (j\in B)\}$. Write $c_j(x)=x_j$.
+Fix $A_0:E\to E$ and $s_0:E\to\F$ such that
+$x\mapsto(A_0x,s_0x)$, restricted to $N$ in $E\oplus0$, is simple.
+
+\begin{proposition}\label{prop:rec}
+Independently choose $(u_j,t_j)\in E\oplus\F$ uniformly for $j\in B$,
+writing $(u_j)_i$ for coordinates numbered from zero. Define rows by
+\begin{equation}\label{eq:rec}
+ R_0=s_0+\sum_{j\in B}t_jc_j,\qquad
+ R_{i+1}=R_iA_0+\sum_{j\in B}(u_j)_i c_j\quad(0\le i<k-1).
+\end{equation}
+The matrix $R$ of these $k$ rows is invertible with probability $B_b$.
+\end{proposition}
+
+\begin{proof}
+First draw $(v_j,t_j)\in E\oplus\F$ uniformly and form
+$A=A_0+\sum_{j\in B} v_j c_j$ and $s=R_0$. The map $x\mapsto(Ax,sx)$
+extends the given map on $N$. Its simplicity is equivalent to
+invertibility of $\Om=\Om(A,s)$, because any invariant subspace inside
+$E\oplus0$ projects to one in $\ker s$. Lemma~\ref{lem:arv} gives
+\[
+ \prod_{j=k-b+1}^{k}(1-q^{j-(k+1)})=B_b .
+\]
+Set $u_j=\Om v_j$. The rows of $\Om$ obey \eqref{eq:rec}, so $R=\Om$.
+Conversely, given invertible $R$, set $v_j=R^{-1}u_j$. The same recurrence
+now gives $R_{i+1}=R_iA$, so $\Om=R$. This is a bijection of successful
+inputs. Keeping the unused last coordinate of every $u_j$ allows both
+sides to have identical sample spaces.
+\end{proof}
+
+For the Hankel specialization, use the prescribed shift on nonterminal
+vectors and let $A_0$ vanish on terminals. Let $s_0$ have the prescribed
+values on $N$ and vanish on terminals. Each nonterminal entry copies
+the entry immediately to its right within the block from the previous
+row. Every terminal column supplies fresh symbols. This realizes the
+proper-prefix model after conditioning on all nonterminal entries in row zero.
+
+\section{Applying the count to partitions}
+\begin{proof}[Proof of Theorem~\ref{th:stair}]
+Put $d=n+1$. Reverse the rows of $J_\lambda$ and index both axes from zero.
+The entry in position $(i,j)$ is
+\begin{equation}\label{eq:entry}
+ h_{p-k+1+di+j}.
+\end{equation}
+Grouping columns by their residue $r$ modulo $d$ gives $b=\min(k,d)$
+blocks. Within a block, write $j=r+d\ell$ to obtain the coefficient
+$h_{p-k+1+r+d(i+\ell)}$. Different residues use disjoint indices.
+The terminal columns are precisely $k-b,\ldots,k-1$.
+Every coefficient following a terminal entry of the first row has
+positive index, since $p-k+1+(k-b)+d\ge p+1$.
+
+If $p\ge b$, all terminal entries of row zero have positive indices.
+The fixed symbols in each block occupy a proper prefix, so the success
+probability is $B_b$. If $p<b$, all nonterminal entries in that row
+are zero and the terminal column $j=k-p$ contains $h_0=1$.
+Equation~\eqref{eq:three} gives $B_{b-1}$ for every realization of the row.
+
+Conjugation preserves the probability. Indeed the symmetric-function
+involution interchanging $h_i$ and the elementary functions $e_i$
+takes $s_\lambda$ to $s_{\lambda'}$ \cite[Theorem 4.1]{BDG}.
+The identity $(\sum_{i\ge0} h_i z^i)(\sum_{i\ge0}(-1)^i e_i z^i)=1$
+makes this an invertible triangular change of every finite coefficient
+list, which preserves the uniform law in every characteristic.
+Finally $b\le k$. The conjugate has $p+(k-1)n$ parts, at least $k$
+if $n\ge1$, and at least $b=1$ if $n=0$. The sequence $B_j$ is decreasing,
+so both bounds follow.
+\end{proof}
+
+\begin{example}
+Take $\lambda=(12,10,8,6,4)$ and $q=2$. Here $d=3$ and $k=5$.
+The first two rows after reversal are
+\[
+ \begin{pmatrix}1&h_1&h_2&h_3&h_4\\
+ h_3&h_4&h_5&h_6&h_7\end{pmatrix}.
+\]
+The three chains of column indices are $(0,3),(1,4),(2)$.
+Either fixed choice of $h_1$ yields $B_3=21/64$. Thus $10\,752$ of the
+$2^{15}$ assignments of $h_2,\ldots,h_{16}$ are successful for each choice.
+With $p=2$ instead, row zero is $(0,0,0,1,h_1)$ and the probability is
+$B_2=3/8$ for either value of $h_1$.
+\end{example}
+
+\section{Formal statement and verification}
+The accompanying Lean 4 project works over an arbitrary finite field
+$K$ of cardinality $q$. Put $d=n+1$, assume $1\le d\le k$ and
+$p\ge d$, and write $m=p+d(k-1)$, the largest positive symbol index.
+For $h=(h_1,\ldots,h_m)\in K^m$ let $J^*(h)$ denote the row-reversed
+matrix \eqref{eq:entry}. The main declaration \texttt{Anzis.main}
+proves \texttt{JacobiLaw K}, namely
+\[
+ \#\{h\in K^m:\det J^*(h)\ne0\}\,(q^{k+1})^d
+   = q^m\prod_{i=0}^{d-1}(q^{k+1}-q^{k-i}).
+\]
+Division gives $Q(\lambda)=B_d$. The declaration \texttt{Anzis.bound}
+extends the product to $i=k-1$ on the right and replaces $d$ by $k$
+in the multiplier on the left, proving the corresponding lower bound.
+The matrix uses a separate coordinate for each positive index. Thus
+the theorem counts ordinary symbol lists, including any unused entries.
+
+\subsection{Why the conditional count has the same probability}
+The proof first works with a fixed assignment $w$ of the early free
+symbols in the first $k-d$ positions of row zero, and a uniform
+$y\in\Omega=(K^k\times K)^k$. For offset $t=di+j<k-d$ use the
+prescribed zero, one or entry of $w$ in \eqref{eq:entry}. Otherwise
+write $t=k-d+r+d\ell$ with $0\le r<d$. The symbol is at depth $\ell$
+in terminal column $k-d+r$. This parametrizes the remaining indices
+by $0\le r<d$, $0\le\ell<k$. Each terminal column uses one scalar
+and the first $k-1$ coordinates of its vector.
+
+In the last step, take $w$ from an independent uniform list in $K^m$.
+The map \texttt{assemble} copies coordinates $1,\ldots,p-d$ from
+this list and takes the remaining $dk$ symbols from $y$. The proof
+constructs a preimage of each possible list and verifies additivity.
+All fibers have the same size by translation. This removes every
+auxiliary coordinate from the final count.
+
+\Needspace{32\baselineskip}
+\subsection{Correspondence between statements and files}
+\noindent
+\begin{tabular}{@{}p{.25\linewidth}p{.70\linewidth}@{}}
+\toprule
+\textbf{Source} & \textbf{Role in the proof}\\
+\midrule
+\texttt{Statement.lean} & Definitions and the five named propositions.\\
+\texttt{ARV.lean} & \texttt{extension} proves Lemma~\ref{lem:arv} by the incidence count.\\
+\texttt{Grid.lean} & \texttt{count\_formula} counts successive simple extensions.\\
+\texttt{Observe.lean} & \texttt{injective\_iff} proves the observability criterion.\\
+\texttt{Match.lean} & \texttt{matching} proves the bijection of successful inputs.\\
+\texttt{Stair.lean} & \texttt{simple\_shift} and \texttt{entry} give the shift and index calculation.\\
+\texttt{Verification.lean} & \texttt{generalized} proves Proposition~\ref{prop:rec}.
+\texttt{conditional}, \texttt{main} and \texttt{bound} establish the two counts and the inequality.\\
+\bottomrule
+\end{tabular}
+
+\medskip
+The complete first-row trichotomy, the complementary parameter cases
+and conjugation are proved in the text and lie outside the Lean claims.
+The verification uses exact finite cardinalities throughout.
+
+\begin{thebibliography}{9}
+\bibitem{Anzis} B. Anzis, S. Chen, Y. Gao, J. Kim, Z. Li and R. Patrias,
+Jacobi--Trudi determinants over finite fields, \emph{Ann. Comb.} \textbf{22}
+(2018), 447--489. \href{https://arxiv.org/abs/1611.00216}{arXiv:1611.00216}.
+\bibitem{ARV} A. Arora, S. Ram and A. Venkateswarlu, Unimodular polynomial
+matrices over finite fields, \emph{J. Algebraic Combin.} \textbf{53} (2021),
+1299--1312. \href{https://arxiv.org/abs/1907.04642}{arXiv:1907.04642}.
+\bibitem{BDG} J. Blasiak, O. D. Dwivedi and D. Grinberg, Multislant matrices
+and Jacobi--Trudi determinants over finite fields, \emph{Finite Fields Appl.}
+\textbf{91} (2023), 102262. \href{https://arxiv.org/abs/2302.07239}{arXiv:2302.07239}.
+\bibitem{DG} O. D. Dwivedi and D. Grinberg, On the rank of Hankel matrices
+over finite fields, \emph{Linear Algebra Appl.} \textbf{641} (2022), 156--181.
+\href{https://arxiv.org/abs/2109.05415}{arXiv:2109.05415}.
+\bibitem{KP} S. Krishnaswamy and H. K. Pillai, On multisequences and their
+extensions (2012). \href{https://arxiv.org/abs/1208.4501}{arXiv:1208.4501}.
+\end{thebibliography}
+\end{document}

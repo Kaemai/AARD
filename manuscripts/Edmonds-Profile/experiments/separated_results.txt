@@ -1,0 +1,10 @@
+Distinct nonempty prefix characters for 20 orders H=4,7,...,61
+m= 8 h= 5 F4 ranks grouped=32 interleaved=40
+Directly verified 40 original solves, ranks=[9, 40], 1384 prefix probes
+m=14 h= 8 F4 ranks grouped=56 interleaved=112
+Directly verified 112 original solves, ranks=[15, 112], 7868 prefix probes
+m=20 h=11 F4 ranks grouped=80 interleaved=220
+m=26 h=14 F4 ranks grouped=104 interleaved=364
+m=32 h=17 F4 ranks grouped=128 interleaved=544
+m=38 h=20 F4 ranks grouped=152 interleaved=760
+PASS

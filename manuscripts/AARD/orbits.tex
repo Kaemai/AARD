@@ -1,0 +1,170 @@
+\ch{Rational seeds for cyclic operators}{Rational seeds}\label{sec:orbit}
+\tagline{GEOMETRIC EXTENSION I \quad / \quad FROBENIUS ORBITS AND GREEDY BASES}
+Let $Z$ be cyclic on $V=F^n$, so its minimal polynomial equals its characteristic polynomial $\chi$. A seed $s\in V^*$ is a row over $F$. For $W\le V\otimes_F\bar F$ of dimension $k$ with basis matrix $B_W$, put
+\[
+ \OO_k(s)=\begin{pmatrix}s\\sZ\\\vdots\\sZ^{k-1}\end{pmatrix},
+ \qquad f_W(s)=\det(\OO_k(s)B_W),\qquad f_0=1 .
+\]
+A seed preserves $W$ if $f_W(s)\ne0$. It is cyclic if $\OO_n(s)$ is invertible. A basis change multiplies $f_W$ by a nonzero constant. In the polynomial model $V=F[t]/(\chi)$, write $s(c)=[t^{n-1}](hc\bmod\chi)$. This parametrizes all seeds since the top-coefficient pairing is nondegenerate. For $U\le V$ the containment exponent is
+$\rho(U)=\dim\sum_{i<k}Z^iU$.
+A seed is cyclic exactly when $h$ is a unit.
+
+\begin{thm}[Simultaneous preservation]\label{t:main}
+Let $W_1,\ldots,W_r$ be any prescribed list of subspaces over $\bar F$, each tested with its own $k_j=\dim W_j$ rows. Let $a$ be the number of distinct roots of $\chi$ in $F$, and $b$ the number of those roots with multiplicity at least two.
+\begin{enumerate}[label=\textbf{\alph*.}]
+\item If $r\le q-2$, a common cyclic seed over $F$ exists. Among uniformly chosen cyclic seeds its success probability is at least
+\[
+  \prod_{\ell=1}^{\max_j k_j}\left(1-\frac{m_\ell}{q-1}\right),
+  \qquad m_\ell=\#\{j:k_j\ge\ell\}.
+\]
+\item Every list of $q-1$ subspaces admits a common cyclic seed if and only if $a\le1$.
+\item Every list of $q-1$ subspaces admits a common seed, with cyclicity unrestricted, if and only if $b\le1$.
+\end{enumerate}
+The necessity examples use only subspaces defined over $F$.
+\end{thm}
+
+\aside{Quantifiers}{The seed can depend on the list. For a fixed $Z$, failure of a universal statement means there exists a bad list. It does not mean every list is bad. Even for a single line and $n>1$, a seed fixed in advance vanishes on some line.}
+
+For $q\ge3$, part (a) rules out total failure on a single subspace. For $q=2$, part (c) says a bad subspace exists precisely when $t^2(t+1)^2\mid\chi$. These are the two single-space questions recorded in [R], open question 2, pp.~213--214. The following proof uses a descent that allows non-rational intermediate subspaces.
+
+\nxt{A rank-one perturbation along a Frobenius orbit}
+Over $\bar F$ take the single Jordan chain at each eigenvalue $\lambda$, with
+$(Z-\lambda I)e_{\lambda,j}=e_{\lambda,j-1}$ and $e_{\lambda,0}=0$. Choose a chain over $F_{q^d}$ for one representative of an orbit of length $d$, then use its Frobenius conjugates. This is possible by solving the chain equations over the splitting field of that primary factor. A rational row is cyclic precisely when it is nonzero on every $e_{\lambda,1}$. Indeed the full observability kernel is invariant, and every nonzero invariant subspace over $\bar F$ contains an eigenvector.
+
+\begin{lem}[Two determinant reductions]\label{l:red}
+Write $A_\lambda=Z-\lambda I$. If $e_{\lambda,1}\in W$, then up to a nonzero constant
+\[
+ f_W(s)=s(e_{\lambda,1}) f_{A_\lambda W}(s).
+\]
+Alternatively suppose $\tau|_W\ne0$ and $\tau Z^i|_W=\lambda^i\tau|_W$ for all $i\ge0$. If $e_{\lambda,1}\notin W$, then $f_W(s+u\tau)$ is affine in $u$ and its linear coefficient is a nonzero constant times
+$f_{A_\lambda(W\cap\ker\tau)}(s)$. Both smaller spaces have dimension $k-1$.
+\end{lem}
+\begin{proof}
+In the first case put the eigenvector first in a basis of $W$. Starting at the bottom, subtract $\lambda$ times the preceding row. Expansion on the first column gives the result. In the second case take a first basis vector with $\tau$-value one, and the others in its kernel. The perturbation is a rank-one matrix supported in the first column. The same row operations leave $u$ only at the top. Its cofactor is the asserted determinant because $A_\lambda$ is injective on $W$.
+\end{proof}
+
+Choose an eigenvalue orbit $D=(\lambda_i)_{i=0}^{d-1}$ used by the list. Let $h$ be the greatest chain index used in this orbit by \emph{any} $W_j$. Relabel the orbit to start at a root attaining it. Put $\tau_i=e_{\lambda_i,h}^*$ in the dual basis. On every $W_j$ these functionals satisfy the second lemma hypothesis whenever nonzero, because $Z$ cannot raise a chain index. Thus
+\[
+ s(u)=s+\sum_{i=0}^{d-1}u^{q^i}\tau_i,\qquad u\in F_{q^d}
+\]
+is a rational row. If $h>1$ all eigenline values stay fixed. If $h=1$ and $s$ is cyclic, exactly one $u$ is excluded by cyclicity, since the altered values are conjugates.
+
+\aside{Why the entire orbit matters}{A single perturbation need not be rational. Summing its conjugates restores rationality. Taking the maximum height over the orbit keeps every summand of rank at most one on every space of the list. Both properties are needed.}
+
+\nxt{Descent and the quantitative estimate}
+We prove part (a) by induction on $\sum_j k_j$. Empty tests have no effect and an empty product is one. If any $W_j$ contains an eigenvector, use the first reduction in Lemma~\ref{l:red}. Its scalar factor is nonzero for every cyclic seed. Reducing one dimension only increases the proposed lower bound.
+
+Otherwise choose an orbit and height as above. A space is active if some $\tau_i$ is nonzero on it. Let $c\ge1$ be the number of active spaces. For each active space choose one such $i$ and use the smaller space in the second reduction. Keep the other spaces unchanged. A seed good for this shorter list makes each original active determinant a nonzero polynomial in $u$. Indeed, before substituting $u_i=u^{q^i}$, the determinant is multiaffine in all the $u_i$. The coefficient of the chosen variable alone is nonzero. Distinct subsets have distinct base-$q$ exponents, so substitution cannot cancel this coefficient. Its degree is at most $D_d=(q^d-1)/(q-1)$.
+
+The perturbations form an additive subgroup. Partition the cyclic seeds by its cosets, intersected with the cyclic set. Each nonempty cell has size $q^d$ or $q^d-1$. If a cell contains a good reduced seed, use that seed as the origin. The $c$ polynomials exclude at most $cD_d$ values together. At least a fraction $1-c/(q-1)$ of the cell succeeds for the original list. The union of these cells contains every successful reduced seed.
+
+To verify the claimed product, set $Q_0=q-1$, let $b_\ell$ count the active spaces of dimension exactly $\ell$, and $s_\ell=\sum_{j\ge\ell} b_j$. After reduction, $m_\ell$ becomes $m_\ell-b_\ell$. Since $m_\ell\ge s_\ell$,
+\[
+ \prod_\ell\frac{Q_0-m_\ell}{Q_0-m_\ell+b_\ell}
+ \ \le\ \prod_\ell\frac{Q_0-s_\ell}{Q_0-s_{\ell+1}}
+ =1-\frac c{Q_0}.
+\]
+This proves part (a). For a single $k$-space the resulting lower bound is $((q-2)/(q-1))^k$ on the cyclic sample space.
+
+\subsection{Which eigenlines must be protected?}
+For part (b) require the seed to be nonzero on every eigenline. For (c) require this only on the eigenlines belonging to repeated roots over $\bar F$. Call the corresponding orbits protected. When $r=q-1$, choose an orbit of height $h>1$ as long as one exists. If a space contains an eigenvector from that orbit, it is protected and the first reduction applies. Otherwise use the active-space argument. All $q^d$ values are admissible and
+$cD_d\le q^d-1$. At least one value survives. This is induction on total dimension with a separate terminal case, proved next, in which the list lies entirely in the span of the eigenlines.
+
+\nxt{The semisimple case and a common ordering}
+On the span of the eigenlines let $y_\lambda=s(e_{\lambda,1})$. By Cauchy--Binet,
+\[
+ f_{W_j}(s)=\sum_{|I|=k_j}\det(B_{W_j}[I,:])\,
+      \prod_{\lambda<\mu\text{ in }I}(\mu-\lambda)\prod_{\lambda\in I}y_\lambda .
+\]
+Use a single ordering throughout. The nonzero terms are precisely the bases of coordinate functionals on $W_j$. For each orbit, put $y_{\lambda_i}=z_D^{q^i}$. Each $z_D$ runs independently over $F_{q^d}$, or over its units for a protected orbit. Such assignments extend to rational seeds by choosing all higher chain coordinates zero.
+
+\begin{lem}[An uncancelled product term]\label{l:greedy}
+If at most one protected orbit is a singleton, the product of at most $q-1$ of these determinants is nonzero as a function of the allowed $z_D$.
+\end{lem}
+\begin{proof}
+Place one element of each nonsingleton protected orbit first, in any order. Place a second element of each last, in reverse orbit order. Put every other element in the middle. For each $W_j$ greedily select the first independent coordinates. At every prefix the number selected is the rank of the prefix, hence maximal. Sum the resulting incidence vectors to obtain an exponent vector $g$. Its prefix sums dominate those of every product term $e$. If $e=g$, equality holds separately in each prefix for each factor. Thus the greedy tuple alone produces $g$, with nonzero coefficient.
+
+All exponents are digits between $0$ and $q-1$. On an unprotected orbit the substituted exponents $0,\ldots,q^d-1$ give independent monomials as functions, by the polynomial root bound. On a protected orbit exponents are taken modulo $q^d-1$, so the only collision interchanges all-zero and all-$(q-1)$ digits. The corresponding monomial functions are independent across the product of orbits by successive univariate interpolation.
+
+If a distinct $e$ collided with $g$, the difference $g-e$ would be constant, equal to $\pm(q-1)$, on each changed orbit and zero elsewhere. It has sum zero, so a single changed singleton cannot suffice. The first and last nonzero entries belong to the same outermost changed nonsingleton orbit, by the reverse ordering. They have the same sign. But a nonzero vector of sum zero with nonnegative prefix sums starts positive and ends negative. This contradiction proves the lemma.
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[x=1.05cm,y=.6cm]
+\foreach \x/\a in {0/A,1/B,2/C,3/{\cdots},4/{\ast},5/{\cdots},6/C,7/B,8/A}
+ \node[font=\small] at (\x,0) {$\a$};
+\foreach \x/\c in {0/jade,1/ink,2/copper} {
+ \pgfmathsetmacro{\y}{1.25-.33*\x}
+ \draw[rounded corners=3pt,color=\c,thick] (\x,.34)--(\x,\y)--(8-\x,\y)--(8-\x,.34);}
+\end{tikzpicture}\par
+{\footnotesize The order pairs two coordinates of each protected orbit. A possible singleton lies in the middle.}
+\end{center}
+
+\nxt{Sharpness and the binary exceptional space}
+The lemma gives sufficiency in (b) and (c). Two constructions prove necessity. For distinct rational eigenvalues $\alpha,\beta$ choose respective eigenvectors $v,w$. All cyclic seeds have $X=s(v)$ and $Y=s(w)$ nonzero. Among the $q-1$ lines $\langle v-cw\rangle$, $c\in F^\times$, one is killed since $c=X/Y$ occurs.
+
+If both eigenvalues are repeated, take chain vectors $v',w'$ with $(Z-\alpha I)v'=v$ and $(Z-\beta I)w'=w$. The $q-1$ three-spaces
+\[
+ W_c=\langle v,w,v'+cw'\rangle,\qquad
+ f_{W_c}(s)=(\beta-\alpha)^2 XY(cY-X)
+\]
+exclude every seed. For the formula apply the polynomial $(Z-\alpha I)(Z-\beta I)$ to the last row by row operations. Only the last column survives there. If either $X$ or $Y$ vanishes all tests fail, and otherwise one fails. This completes Theorem~\ref{t:main}.\hfill$\square$
+
+\begin{cor}[Uniqueness in binary dimension three]\label{c:binary}
+Over $F_2$ a cyclic $Z$ has at most one rational three-space on which all seeds fail. When it exists it is $W_1$ above, with $\alpha=0,\ \beta=1$.
+\end{cor}
+\begin{proof}
+Work over the closure. The determinant polynomial $f_W$ is nonzero by induction using Lemma~\ref{l:red}, with a single top coordinate if there is no eigenvector. A homogeneous binary cubic vanishing on all binary inputs is $s^{[2]\mathsf T}As$ with $A$ alternating, by reducing monomials via $s_i^2=s_i$ and comparing the square-free coefficients.
+
+Take the invariant hull of $W$ as ambient space. It is cyclic, every functional on it extends, and the cubic description still holds. Any left eigenfunctional $\tau$ there is nonzero on $W$. The sketch at $\tau$ has rank one, so its determinant gradient vanishes. Thus $A^\mathsf T\tau^{[2]}=0$, hence $A\tau=0$. The directional derivative along $\tau$ vanishes identically. Lemma~\ref{l:red} forces the corresponding eigenvector into $W$. Its linear factor divides $f_W$. Intersect the linear factor with the residual quadratic. This intersection has codimension at most two and lies in the singular locus $\ker A$, so $\rk A\le2$. Thus $f_W$ splits into the three distinct rational factors of a pencil.
+
+After stripping one eigenvector, a plane with no eigenvector would have an irreducible failure locus by the incidence argument in the next subsection. Hence a second eigenvector strips off. These factors are distinct and rational, so the eigenvalues are $0,1$. The third factor gives $Z(Z-I)W=\langle v+w\rangle$. Its full inverse image has dimension three and equals the space displayed above.
+\end{proof}
+
+\nxt{Incidence geometry and the second-order term}
+\begin{prop}[The principal hypersurface, after R40 and R93]
+Over $\bar F$, let $U$ have dimension $k\ge1$ and contain no eigenvector of a cyclic $Z$. Then the zero locus of $f_U$ is irreducible and rational. The determinant has multiplicity one there.
+\end{prop}
+\begin{proof}
+Call $[u]\in\PP(U)$ full when $u,Zu,\ldots,Z^{k-1}u$ are independent. A cyclic module has only finitely many invariant subspaces, since they are ideals of $\bar F[t]/(\chi)$. The non-full points lie in the union of those of dimension $<k$, a proper closed set. Over the full locus the pairs $([u],s)$ with $sZ^ju=0$ for $0\le j<k$ form a rank $n-k$ vector bundle. It is rational and irreducible of dimension $n-1$.
+
+A killed non-full point forces $s$ to vanish on its invariant span, of dimension at least two. These exceptional seeds lie in a finite union of linear spaces of codimension at least two. Since $f_U$ is nonzero by Lemma~\ref{l:red} and homogeneous of positive degree, every component of its zero set has codimension one. The closure of the bundle image must contain all of them and is irreducible. The generic fibre therefore has dimension zero. It is a nonempty open subset of the projectivized kernel, hence a single point. A nonzero column of the adjugate recovers this point rationally.
+
+At such a seed let $u$ span the kernel in $U$ and let the left null vector have coefficients of a polynomial $y$ of degree $<k$. The adjugate formula gives derivative in direction $\tau$ proportional to $\tau y(Z)u$, with nonzero proportionality constant. Fullness makes $y(Z)u\ne0$. Thus the component is reduced.
+\end{proof}
+
+\textbf{Counting over the base field.} For rational, non-invariant $W$ and $e$ distinct rational eigenlines in $W$, the stronger quantitative estimate recorded in [R] R93 is
+\[
+ \left|\Pr_s(f_W(s)=0)-(1+e)q^{-1}\right|\le k^4q^{-2}
+\]
+for a uniform unrestricted seed. It requires additional point counts. Birationality alone gives no such constant. If the maximal invariant part has minimal polynomial $c_0$ coprime to $\chi/c_0$, primary decomposition separates its seed coordinates. Eliminating it gives success probability
+$\prod_{P\mid c_0}(1-q^{-\deg P})\,\Pr(f_{c_0(Z)W}\ne0)$
+over distinct irreducible $P$.
+
+\textbf{Why the coefficient varies.} For $Z=\operatorname{diag}\bigl(\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right),0,1\bigr)$ and $W=\langle e_1,e_2,e_3+e_4\rangle$ over $\mathbb F_{3^r}$, the determinant is proportional to $(a^2+b^2)(c-d)$. For odd $r$ failure is $x+x^2-x^3$. For even $r$ it is $3x-3x^2+x^3$. Splitting the quadratic changes both the component count and the correction [R, R112].
+
+\nxt{Optimal stacks from successive residual kernels}
+A second application of the same existence theorem resolves a cost question from [R, R42, p.~45] for cyclic operators in the following range. There is no requirement that the initial subspaces or the kernels at later stages be invariant.
+
+\begin{cor}[Simultaneous optimal ranks at every stage]\label{c:stack}
+Fix a cyclic $Z$, a list $W_1,\ldots,W_r$ of dimensions $d_j$ and positive block lengths $k_1,\ldots,k_s\le n$. Put $K_i=k_1+\cdots+k_i$, $K_0=0$. Suppose $r\le q-2$, or $r=q-1$ and at most one base-field root of $\chi$ is repeated. There are rational seeds $s_1,\ldots,s_s$ for which the vertical stack $T_i$ of the first $i$ blocks $\OO_{k_h}(s_h)$ satisfies
+\[
+ \rk(T_i|_{W_j})=\min(K_i,d_j)
+ \qquad (1\le i\le s,\ 1\le j\le r).
+\]
+All seeds may be required to be cyclic when $r\le q-2$, or at $r=q-1$ when $\chi$ has at most one distinct base-field root.
+\end{cor}
+\begin{proof}
+Before block $i$ take $U_j=W_j\cap\ker T_{i-1}$, initially $W_j$. In $U_j$ choose an arbitrary subspace of dimension $e_{ij}=\min(k_i,\dim U_j)$. Apply Theorem~\ref{t:main} to these chosen subspaces. The first $e_{ij}$ rows of the common block already have rank $e_{ij}$ on the chosen subspace. The entire block cannot have larger rank on $U_j$, by the definition of $e_{ij}$. Its new kernel there has dimension $(\dim U_j-k_i)_+$. Iterate.
+\end{proof}
+
+For $r\le q-2$ and independent uniform cyclic seeds the probability of attaining all the specified ranks is at least
+\[
+ \prod_{i=1}^s\prod_{\ell=1}^{k_i}
+ \left(1-\frac{\#\{j:d_j\ge K_{i-1}+\ell\}}{q-1}\right).
+\]
+Indeed, conditional on all earlier ranks being maximal, the residual dimensions are determined. Apply the lower bound in Theorem~\ref{t:main} to a fixed choice in each realized residual space and multiply the conditional bounds.
+
+\aside{Exact price for one subspace}{With blocks of $k$ rows, the minimum number for a $d$-space is $\lceil d/k\rceil$ whenever $q\ge3$, and also over $\mathbb F_2$ if $t^2(t+1)^2\nmid\chi$. Row count gives the lower bound. In the excluded binary case the space in \S2.5 with $d=k=3$ needs two blocks. One fails for every seed. Two suffice by the following construction.}
+
+For that example take $s(v)=1$, $s(w)=0$ at the first block. Choose $s(w')=0$. Then $s,sZ$ kill $w$ and are independent on $v,v'+w'$ since $sZ(v)=0$ and $sZ(v'+w')=1$. Use a second seed nonzero on $w$.

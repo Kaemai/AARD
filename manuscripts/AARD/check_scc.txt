@@ -1,0 +1,4 @@
+Two-copy translates: 268435456, low degree 66850, degree 2 1023, degree 3 65827, distinct nonzero cubics 1023
+Bidirectional pairs 7683
+By third-pair edge count: 108 1728 4293 
+By degree: 4=27 5=5805 6=297 7=0 8=0 9=0 

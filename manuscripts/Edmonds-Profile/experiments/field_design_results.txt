@@ -1,0 +1,22 @@
+Ordered feedback chain | exact field dimensions and deterministic settings
+Fields: 2 3 4 5 7 8 9 11 13 16 17 101
+m=h=8. Ranks verified by direct state solves. Product values use field codes.
+  q   equal   u only   u only P=0   u only nonzero product levels
+  2       8        7            7   []
+  3       8       14           14   []
+  4       9       32           21   [2, 3]
+  5       9       40           33   [2, 3]
+  7       9       56           42   [2, 3]
+  8       8       54           54   []
+  9       9       64           54   [3, 4]
+ 11       9       64           54   [2, 3]
+ 13       9       64           54   [2, 3]
+ 16       9       64           54   [2, 4]
+ 17       9       64           54   [2, 4]
+101       9       64           54   [2, 3]
+Masked function comparisons: 4428 triples, 8856 dimensions
+m=3..11, h=3..43, full single-input spans: 972 of 4428
+Direct checks: m=3..6 and h=3..12, plus (8,8), (8,9), (3,43)
+Independent designs verified: 1032, original state solves: 16605
+Single-input designs using 0, 1, 2 nonzero product levels: 83 48 385
+PASS

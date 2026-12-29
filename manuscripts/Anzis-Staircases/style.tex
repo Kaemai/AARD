@@ -1,0 +1,51 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs}
+\usepackage{microtype,booktabs,array,enumitem,etoolbox,graphicx,needspace}
+\usepackage{xcolor}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdfauthor={Kareem Ibrahem}}
+\pagestyle{plain}
+\raggedbottom
+\setlength{\parskip}{3pt plus .5pt minus .5pt}
+\setlength{\parindent}{15pt}
+\setlength{\emergencystretch}{1.5em}
+\widowpenalty=9000 \clubpenalty=9000 \displaywidowpenalty=9000
+\newcommand{\opening}[3]{%
+  \par\begingroup\centering\setlength{\parskip}{0pt}%
+  {\LARGE\rule{0pt}{26.64pt}#1\par}
+  \vspace{18pt}{\large Kareem Ibrahem\par}
+  \vspace{4pt}{\normalsize AARD project\par}
+  \vspace{13.4pt}{\small #2\quad$\cdot$\quad #3\par}
+  \endgroup}
+\renewenvironment{abstract}{%
+  \par\begingroup\small\setlength{\parskip}{0pt}%
+  \setlength{\leftskip}{25pt}\setlength{\rightskip}{25pt}%
+  \vspace{26pt}\noindent\textbf{Abstract.}\enspace\ignorespaces
+}{\par\endgroup\smallskip}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{algorithm}[theorem]{Algorithm}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\setlist{topsep=4pt,itemsep=2pt,parsep=0pt,leftmargin=*}
+\pdfstringdefDisableCommands{\def\\{ }}
+\newcommand{\paper}[2]{%
+  \hypersetup{pdftitle={\texorpdfstring{#2}{#1}}}%
+  \opening{#1}{Research manuscript}{28 December 2026}}
+\newcommand{\disclosure}{\par\Needspace{7\baselineskip}\medskip\noindent\begingroup\small
+  \textbf{Author statement.} Kareem Ibrahem is the sole author. He made extensive use of both OpenAI tools and Claude, Anthropic's AI model, in developing the Anzis proof and preparing this manuscript. He takes responsibility for the mathematical claims.\par\endgroup\smallskip}
+\BeforeBeginEnvironment{thebibliography}{\disclosure}
+\AtBeginEnvironment{thebibliography}{\small}

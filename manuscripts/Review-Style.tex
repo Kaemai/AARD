@@ -1,0 +1,56 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.08in,top=1.03in,bottom=1.06in,headheight=15pt,headsep=16pt,footskip=30pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs}
+\usepackage{microtype,booktabs,array,enumitem,xcolor,fancyhdr,etoolbox,graphicx}
+\usepackage{titlesec}
+\usepackage[unicode,colorlinks=true,allcolors=black]{hyperref}
+\definecolor{ink}{HTML}{112F44}
+\definecolor{accent}{HTML}{006960}
+\hypersetup{pdfauthor={Kareem Ibrahem},linkcolor=accent,citecolor=accent,urlcolor=accent}
+\titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\textcolor{accent}{\thesection}}{0.7em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsection}{0.65em}{}
+\titlespacing*{\section}{0pt}{2.6ex plus .6ex minus .3ex}{1.3ex}
+\titlespacing*{\subsection}{0pt}{2ex plus .5ex minus .3ex}{.7ex}
+\setlist{nosep,leftmargin=*}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{1.6pt plus .5pt}
+\setlength{\emergencystretch}{1.6em}
+\linespread{1.035}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Kareem Ibrahem}
+\fancyfoot[C]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\raggedbottom
+\widowpenalty=8000 \clubpenalty=8000
+\geometry{letterpaper,left=.88in,right=.88in,top=.82in,bottom=.87in,headheight=15pt,headsep=13pt,footskip=29pt}
+\definecolor{open}{HTML}{8B4211}
+\definecolor{soft}{HTML}{EAF3F1}
+\definecolor{ruleink}{HTML}{B6CACD}
+\definecolor{quiet}{HTML}{435D69}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\newcommand{\reviewhead}[3]{%
+ \hypersetup{pdftitle={#2},pdfsubject={Mathematical scope and verification}}%
+ \thispagestyle{plain}
+ {\noindent\sffamily\bfseries\footnotesize\color{accent}#1\hfill 28 DECEMBER 2026\par}
+ {\color{accent}\hrule height 1.1pt}\vspace{8pt}
+ {\noindent\LARGE\bfseries\color{ink}#2\par}
+ {\noindent\sffamily\color{quiet}Kareem Ibrahem\hfill #3\par}\vspace{3pt}}
+\newcommand{\topic}[2]{\par\addvspace{9pt}
+ {\noindent\large\bfseries\sffamily\color{ink}#1\hfill{\small\color{open}#2}\par}
+ {\color{ruleink}\hrule height .5pt}\vspace{2pt}}
+\newcommand{\key}[1]{{\sffamily\bfseries\color{ink}#1}}
+\newcommand{\citepaper}[1]{{\color{quiet}\footnotesize\sffamily #1\par}}
+\newcommand{\note}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{8pt}%
+\noindent\colorbox{soft}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup}
+\newcommand{\signature}{\par\medskip{\color{ruleink}\hrule height .5pt}
+ {\footnotesize\noindent\key{Author statement.} Kareem Ibrahem made extensive use of both OpenAI tools and Claude, Anthropic's AI model, throughout AARD and in developing the Anzis proof. He takes responsibility for the work.\par}}
+\newcommand{\code}[1]{{\fontsize{8.45}{10.2}\selectfont\texttt{#1}}}
+\newcommand{\project}[3]{\key{#1}\newline{\sffamily\bfseries\small #2}\newline\code{#3}}
+\newcommand{\partialstatus}{\textcolor{open}{Partially closed}}
+\newcommand{\closedstatus}{\textcolor{accent}{Closed}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\rowgap}{\noalign{\vskip4pt\color{ruleink}\hrule height .42pt\vskip4pt}}
+

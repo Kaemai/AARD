@@ -1,0 +1,165 @@
+\input{style.tex}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\aw}{\operatorname{aw}}
+\newcommand{\sep}{\operatorname{sep}}
+\newcommand{\Span}{\operatorname{span}}
+\begin{document}
+\paper{Sharp width bounds for affine orbits of\\read-once oblivious branching programs}{Affine orbits of read-once oblivious programs}
+
+\begin{abstract}
+Suppose every $2n$ of $3n$ linear forms in $2n$ variables are independent. Their product requires read-once oblivious width at least $2^n$ in every invertible affine coordinate system. This holds in every variable order and for every nonzero polynomial multiple. The bound is attained in suitable coordinates. More generally the exact minimum for $2n+t$ such factors is $2^t$ when $0\le t\le n$. We give an explicit homogeneous family of degree exactly $3n$ over every field. Over a small finite field, products over Frobenius orbits give a construction by ordinary algebraic branching programs of logarithmic width. The lower bound persists after arbitrary field extension.
+\end{abstract}
+
+\section{The orbit question}
+
+Let $K$ be a field. A read-once oblivious algebraic branching program (ROABP) in order $\pi$ represents a polynomial in $m$ variables as
+\[
+ u D_1(X_{\pi(1)})D_2(X_{\pi(2)})\cdots D_m(X_{\pi(m)})v,
+\]
+where $u,v$ are constant endpoint vectors and each $D_i$ is a matrix of univariate polynomials. The width is the largest intermediate dimension. Constant endpoints can be absorbed into the adjacent matrices. We place no bound on individual degree. Throughout, equality is formal polynomial equality.
+
+For $0\ne f\in K[X_1,\ldots,X_m]$, let $\aw_K(f)$ be the minimum ROABP width over all orders and all polynomials $f(AX+b)$ with $A\in\GL_m(K)$ and $b\in K^m$. Invertibility makes this equivalent to membership in the affine orbit of the corresponding width class. The number of variables is fixed.
+
+Saha and Thankey \cite[p.~50:16]{ST} asked for an explicit lower bound for the orbits of ROABPs. A polynomial that is difficult in every variable order can still become easy after a linear change of coordinates. We select the decisive factors after both choices. The related problems of hitting sets \cite{ST} and orbit membership \cite{RS} are separate.
+
+\begin{theorem}\label{th:split}
+Let $n\ge1$, $0\le t\le n$, and $d=2n+t$. Suppose $\ell_1,\ldots,\ell_d$ are affine forms in $2n$ variables over $K$ such that the linear parts of every $2n$ are independent. Put $f=\prod_{i=1}^d\ell_i$. For every field extension $E/K$,
+\[
+ \aw_E(f)=\min_{0\ne h\in E[X]}\aw_E(hf)=2^t .
+\]
+In fact, in every affine coordinate system the coefficient matrix of any nonzero multiple has rank at least $2^t$ across every partition into two sets of $n$ variables.
+\end{theorem}
+
+\begin{theorem}\label{th:all}
+For every field $K$ and $n\ge1$, there is an explicit homogeneous $f_n\in K[X_1,\ldots,X_{2n}]$ of degree $3n$ such that every nonzero multiple of $f_n(AX+b)$ requires ROABP width at least $2^n$ in every order. This holds for invertible affine maps and multipliers over any extension field. If $|K|\ge 3n$, a product of $3n$ linear forms over $K$ suffices. Over $K=\FF_q$ with $q<3n$, the polynomial has an ordinary algebraic branching program of width at most $\lceil\log_q(3n)\rceil$ over $K$.
+\end{theorem}
+
+Here an ordinary algebraic branching program can reuse all variables in each linear matrix layer. Theorem~\ref{th:all} gives a separation from that model. The exact upper bound in Theorem~\ref{th:split} applies over a field containing the factors. The companion manuscript \emph{Two-ended congruence tests for polynomial identities in affine matrix products} uses the same projected-factor argument to analyze an identity test.
+
+\section{A lower bound at a fixed partition}
+
+Write $X=(U,V)$ for a partition of the variables. Let $\sep_{U,V}(g)$ be the smallest $w$ such that
+\begin{equation}\label{eq:sep}
+ g=\sum_{j=1}^w p_j(U)q_j(V).
+\end{equation}
+The coefficient matrix has monomials in $U$ as rows, monomials in $V$ as columns, and the coefficient of the product as each entry. Its rank equals $\sep_{U,V}(g)$. Indeed, each summand in \eqref{eq:sep} gives an outer product, and a rank factorization of the finite nonzero part gives a representation of that length. Cutting a width-$w$ ROABP between two variable blocks exhibits \eqref{eq:sep} by summing over the intermediate state. In particular, a lower bound at every balanced partition applies to every variable order.
+
+Forbes, Shpilka, Tzameret and Wigderson \cite[Proposition~6.21]{FSTW} proved the fixed-partition lower bound for multiples of a product of matched affine forms. Their Corollary~6.22 places a matching in every balanced variable partition by using all pairs. We give a direct evaluation proof of the fixed-partition result. Our construction will instead use simultaneous independence of two projected lists, which survives changes of basis.
+
+\begin{lemma}\label{lem:grid}
+Let $U=(U_1,\ldots,U_k)$ and $V=(V_1,\ldots,V_k)$. If $g$ is a nonzero multiple of $\prod_{i=1}^k(U_i-V_i)$, then $\sep_{U,V}(g)\ge2^k$ over any field.
+\end{lemma}
+\begin{proof}
+Introduce $2k$ algebraically independent symbols $s_{i,0},s_{i,1}$ and work over their rational function field. Index rows and columns by bit vectors $a,b\in\{0,1\}^k$. Define
+\[
+ T_{a,b}=g\big((s_{i,a_i})_{i=1}^k,(s_{i,1-b_i})_{i=1}^k\big).
+\]
+When $a\ne b$, some $a_i=1-b_i$ and the corresponding factor is zero. On the diagonal the substitution simply renames the $2k$ variables bijectively, so $T_{a,a}\ne0$. Thus $T$ is invertible. Equation~\eqref{eq:sep} expresses $T$ as the product of a $2^k\times w$ matrix and a $w\times 2^k$ matrix. Hence $w\ge 2^k$.
+\end{proof}
+
+\begin{corollary}\label{cor:autom}
+Let $\alpha$ and $\beta$ be arbitrary polynomial algebra automorphisms of $K[U]$ and $K[V]$, respectively. The same bound holds for every nonzero multiple of
+\[
+ \prod_{i=1}^k \big(\alpha(U_i)-\beta(V_i)\big).
+\]
+\end{corollary}
+\begin{proof}
+Apply the simultaneous substitution given on the two blocks by $\alpha^{-1}$ and $\beta^{-1}$. It is invertible, preserves nonvanishing and carries each separated product to one separated product. The displayed divisor becomes the divisor of Lemma~\ref{lem:grid}.
+\end{proof}
+
+\begin{lemma}\label{lem:extend}
+Suppose $U$ and $V$ each consist of $n$ variables. Let $k\le n$ affine forms have independent linear parts after projection onto $U$ and also after projection onto $V$. Every nonzero multiple of their product has $\sep_{U,V}\ge 2^k$.
+\end{lemma}
+\begin{proof}
+Write the selected forms as $p_i(U)-q_i(V)$ by assigning each constant to $p_i$. Complete the linear parts on each side to a basis. This extends $p_1,\ldots,p_k$ and $q_1,\ldots,q_k$ to invertible affine coordinate systems on the two blocks. The combined inverse substitution used in Corollary~\ref{cor:autom} now gives $U_i-V_i$ for $i\le k$. If $k<n$, take the rational function field in the remaining variables as coefficient field. This preserves nonvanishing, and each term of \eqref{eq:sep} is still separated over the larger field. Lemma~\ref{lem:grid} applies.
+\end{proof}
+
+\section{Choosing the factors after the coordinate change}
+
+\begin{lemma}\label{lem:select}
+Let $v_e$, indexed by a finite set $D$ with $|D|\ge 2n+t$, be vectors in a finite-dimensional space $M$. Assume every $2n$ are independent and $0\le t\le n$. For linear maps $P,Q$ out of $M$ whose kernels have dimensions at most $n$, there is a set $S\subseteq D$ of size $t$ such that both $(Pv_e)_{e\in S}$ and $(Qv_e)_{e\in S}$ are independent.
+\end{lemma}
+\begin{proof}
+Suppose $k<t$ indices have been selected, beginning with the empty set. The indices forbidden by $P$ are
+\[
+ D_P=\{e\in D: v_e\in P^{-1}(\Span\{Pv_i:i\in S\})\}.
+\]
+Rank-nullity bounds the dimension of the inverse image by $n+k$. Because $n+k<2n$, at most $n+k$ of the given vectors lie there. Otherwise $n+k+1$ of them would be dependent, and extending these indices to a set of $2n$ would contradict the assumption. The same argument works for $Q$. Both forbidden sets contain $S$, whence
+\[
+ |D_P\cup D_Q|\le 2(n+k)-k=2n+k<|D|.
+\]
+An index outside the union extends both independent families. Repeating gives $t$ indices.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:split}]
+All the relevant determinants of linear parts remain nonzero over $E$ and after an invertible change of variables. Translation leaves the linear parts unchanged. Fix any such affine map and partition the resulting coordinates into two sets of $n$. The projections of the space of linear forms onto these two blocks each have kernel dimension $n$. Apply Lemma~\ref{lem:select} to the transformed linear parts. The resulting $t$ factors divide the transformed product and hence every multiple under consideration. Lemma~\ref{lem:extend} gives the claimed bound at this partition.
+
+For the upper bound, use the first $2n$ affine forms as coordinates. Their product becomes a monomial, which uses width one in every order. Each remaining affine form has width two in any fixed order. Indeed, for $c+\sum_i a_i X_i$ use the product
+\[
+ \begin{pmatrix}1&c\end{pmatrix}
+ \prod_{i\text{ in order}}\begin{pmatrix}1&a_i X_i\\0&1\end{pmatrix}
+ \begin{pmatrix}0\\1\end{pmatrix}.
+\]
+Taking Kronecker products of corresponding layers and endpoints multiplies the polynomials and multiplies the widths. The total width is at most $2^t$. Taking $h=1$ proves both equalities.
+\end{proof}
+
+\begin{example}
+In four variables take six distinct nodes $a$ and multiply the forms $X_1+aX_2+a^2X_3+a^3X_4$. The Vandermonde determinant makes every four independent. With five factors the minimum width is two. Adding the sixth raises it to four, and multiplying by any nonzero polynomial cannot bring it below four.
+\end{example}
+
+\section{An explicit family over every field}
+
+For a set $D$ of $3n$ distinct nodes in an extension of $K$ define
+\begin{equation}\label{eq:vand}
+ F_D(X)=\prod_{a\in D}\lambda_a(X),\qquad
+ \lambda_a(X)=\sum_{j=0}^{2n-1} a^j X_{j+1}.
+\end{equation}
+Any $2n$ coefficient rows form a Vandermonde matrix with determinant $\prod_{i<j}(a_j-a_i)\ne0$. If $|K|\ge3n$, choose the nodes in $K$. Over $\mathbb Q$ one can use $1,\ldots,3n$. Over an abstract large field the construction takes any supplied list of distinct elements. Theorem~\ref{th:split} applies with $t=n$.
+
+\subsection{An exact node count over small fields}
+
+Suppose $K=\FF_q$ and $q<3n$. Put $s=\lceil\log_q(3n)\rceil$. Work in an algebraic closure of $K$ and consider all orbits of $a\mapsto a^q$ of lengths at most $s$. Their union contains $\FF_{q^s}$, hence has at least $3n$ elements. For each $1\le r\le s$ there is an orbit of length exactly $r$. In $\FF_{q^r}$ the elements of smaller degree lie in a union of cardinality at most $\sum_{j=1}^{r-1}q^j<q^r$.
+
+Order the orbits by nonincreasing length. Take successive whole orbits until the total is $3n$ or the next orbit would take the total above $3n$. In the latter case the remaining number $r$ is positive and strictly smaller than the next length. An orbit of length $r$ exists and has not yet been used. Add one such orbit. This gives exactly $3n$ distinct nodes without increasing the degree of \eqref{eq:vand}. The orbits need not all lie in $\FF_{q^s}$.
+
+Frobenius permutes the factors of $F_D$, so every coefficient lies in $K$. For an arbitrary extension $E/K$, adjoin the roots of the selected orbit polynomials to $E$. In the resulting field the product splits as in \eqref{eq:vand} with distinct nodes. A width-$w$ program over $E$ remains one of width $w$ after this extension. Thus the lower bound over the splitting field gives the same lower bound over $E$.
+
+\subsection{Constructing the ordinary branching program}
+
+For an orbit $O$ of length $r$ use a basis of $\FF_{q^r}$ over $K$ starting with $1$. Write $M_b$ for the $r\times r$ matrix of multiplication by $b$. The scalar
+\[
+ e_1^{\mathsf T}
+ \prod_{a\in O}\left(\sum_{j=0}^{2n-1}X_{j+1} M_{a^j}\right)e_1
+\]
+is the product of the orbit factors, since the matrix product represents multiplication by that product and the product has coefficients in $K$. Concatenating these scalar programs for the chosen orbits gives an ordinary branching program of width at most $s$. At a junction the constant endpoint maps can be absorbed into neighboring linear layers.
+
+To make the selection deterministic with a fixed representation of the finite field, enumerate monic irreducible polynomials in descending degree up to $s$, breaking ties lexicographically in a fixed ordering of field elements. Each supplies one Frobenius orbit. The number of monic candidates is $O(q^s)$ and $q^s<3nq<(3n)^2$. Trial division by monic polynomials up to half the candidate degree therefore has polynomial cost. For each selected polynomial, modular arithmetic and successive $q$th powers give the multiplication matrices in its own extension. No common splitting field is required by this algorithm. This proves Theorem~\ref{th:all}.
+
+\Needspace{32\baselineskip}
+\section{Scope of the Lean verification}
+
+The proposition \texttt{Orbits.OrbitLemmas} in \texttt{Statement.lean} has four parts. The theorem \texttt{Orbits.main} in \texttt{Verification.lean} proves their conjunction.
+\begin{itemize}
+\item \texttt{CutBound} proves Lemma~\ref{lem:grid} by factoring the diagonal evaluation matrix through the proposed number of summands and passing to a fraction field.
+\item \texttt{TransportBound} proves Corollary~\ref{cor:autom} for arbitrary separate polynomial algebra automorphisms.
+\item \texttt{Selection} proves the finite counting step of Lemma~\ref{lem:select} for $t=n$.
+\item \texttt{ProjectedSelection} proves the linear-algebra statement of Lemma~\ref{lem:select} for $t=n$ with a common codomain for $P,Q$, as needed for the two coordinate projections.
+\end{itemize}
+The passage from affine forms to the two automorphisms, the ROABP interpretation, the extension to $t<n$, the upper bound, and the Vandermonde and finite-field constructions are mathematical proofs in this paper. The Lean verification covers the four statements above. The result concerns invertible affine changes in the same number of variables. Arbitrary singular projections could send the polynomial to zero.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{ST} C. Saha and B. Thankey.
+Hitting sets for orbits of circuit classes and polynomial families.
+\emph{APPROX/RANDOM 2021}, LIPIcs 207, 50:1--50:26.
+\href{https://doi.org/10.4230/LIPIcs.APPROX/RANDOM.2021.50}{doi:10.4230/LIPIcs.APPROX/RANDOM.2021.50}.
+\bibitem{RS} C. Ramya and P. Shastri.
+On the hardness of order finding and equivalence testing for ROABPs.
+\emph{FSTTCS 2025}, LIPIcs 360, article 49.
+\href{https://doi.org/10.4230/LIPIcs.FSTTCS.2025.49}{doi:10.4230/LIPIcs.FSTTCS.2025.49}.
+\bibitem{FSTW} M. A. Forbes, A. Shpilka, I. Tzameret and A. Wigderson.
+Proof complexity lower bounds from algebraic circuit complexity.
+\emph{Theory of Computing} 17(10), 1--88, 2021.
+\href{https://doi.org/10.4086/toc.2021.v017a010}{doi:10.4086/toc.2021.v017a010}.
+\end{thebibliography}
+\end{document}

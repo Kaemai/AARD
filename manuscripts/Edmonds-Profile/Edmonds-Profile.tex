@@ -1,0 +1,410 @@
+\input{style.tex}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\V}{\mathcal V}
+\newcommand{\U}{\mathcal U}
+\newcommand{\W}{\mathcal W}
+\newcommand{\N}{\mathbb N}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\vect}{\operatorname{vec}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\sect}[1]{\section{#1}}
+\newcommand{\para}[1]{\par\noindent\textbf{#1.}\enspace}
+\newif\ifsolo
+\solofalse
+\begin{document}
+\paper{Commutative rank via balanced bases\\of response spaces}{Balanced bases and commutative rank}
+\begin{abstract}
+We reduce commutative rank to determinant identity tests on auxiliary affine pencils with controlled coefficient ranks. The bound depends on a coordinate basis for the Taylor coefficients of a pivot response. If a balanced basis uses $c_i$ rows of label $i$, the interpolation factor at threshold $d$ is $\prod_{c_i>d}(c_i+1)$. We construct the basis as the space grows, without knowing the final counts. At $d=1$ a self-contained algorithm subsumes logarithmic excess dimension and a fixed number of higher-rank coefficients. For larger fixed $d$ the reduction can use Matoya's bounded-rank algorithms. We give pencils that admit no simultaneous square block-triangular form and whose minimum nonzero coefficient rank grows linearly, yet whose interpolation factor is constant. We also construct matrix-response bases. A complementary criterion uses the dimension missed by one Krylov sequence. In a feedback family, reordering gains reduces the required calibration field from unbounded size to four.
+\end{abstract}
+
+\section{Main result}
+Let $F$ be any field. For an $a\times b$ matrix $M(x)=A_0+\sum_{i=1}^m x_i A_i$ we seek its rank over $F(x_1,\ldots,x_m)$, the indices of a maximum nonzero minor and a point where it survives. Variables commute. The point may require an extension. Discard zero directions and put $d_i=\rk A_i$, $n=\sum_i d_i$. The constant $A_0$ is unrestricted.
+
+A pivot gives problems of the following form, one per remaining column. Partition $F^n$ into blocks of sizes $d_i$, with coordinate projections $E_i$ acting on $F^n$. Given $C\in F^{n\times n}$ and $t\in F^n$, put
+\begin{equation}\label{eq:resp}
+ Y=\sum_i y_i E_i,\quad D=I-YC,\quad f=D^{-1}Yt,\quad
+ \V=\spn_F\{[y^\alpha]f:\alpha\in\N^m\}.
+\end{equation}
+For any subspace $\U\le F^n$ select coordinate rows whose restrictions form a basis of $\U^*$. Call a choice \emph{balanced} if its block counts $c_i$ minimize $\sum_i c_i^2$. For an integer $d\ge1$ define
+\[
+ P_d(\U)=\prod_{c_i>d}(c_i+1),\qquad
+ \delta_d(\U)=\sum_i(c_i-d)_+,\qquad (x)_+=\max(x,0).
+\]
+An empty product is one. The multiset of counts is unique by Section~\ref{sec:balance}.
+
+\begin{theorem}[Response reduction]\label{th:main}
+Let $r=\dim\V$. One can deterministically compute a basis of $\V$ and, for any $s$ with $s\V\ne0$, a regular $u$ with $sf(u)\ne0$. Over a sufficiently large working field the algorithm uses at most
+\begin{equation}\label{eq:calls}
+ (d+2)\binom{n+1}{2}P_d(\V)+r m(d+1)
+\end{equation}
+determinant identity tests on pencils of order at most $\min(n,r+1)$ with at most $m$ variables of coefficient rank at most $d$. Other work is polynomial per test and per trial. No parameter of $\V$ is required as input.
+\end{theorem}
+
+\sect{Consequences for Edmonds' problem}\label{sec:compare}
+Fix the choices of pivots and order of testing. Let $\Pi_d$ be the largest $P_d(\V)$ of any response computed on this run, or one if none is needed. Distinguish the raw ranks $d_i$ from the counts $c_i$ used in a single trial. A block of large rank may contribute just one row or none. We select enough rows to determine the trial solution, then test each omitted equation by adjoining it to that smaller system. Only labels used too often in this test require interpolation.
+
+\begin{theorem}[Constructive rank]\label{th:rank}
+For fixed $d$, given a deterministic polynomial-time identity test for pencils of variable coefficient ranks at most $d$, there is a deterministic rank, minor and witness algorithm in $\Pi_d\,\poly_d(a,b,m,n)$ operations and polynomial space. This holds over every field in the arithmetic model and over $\mathbb Q$ in the bit model if the test has the corresponding guarantee. At $d=1$ the algorithm is unconditional and self-contained.
+\end{theorem}
+For $g=\#\{i:E_i f\ne0\}$ and $h_d=\#\{i:d_i>d\}$ we prove
+\begin{equation}\label{eq:chain}
+ \delta_1(\V)=r-g,\qquad
+ P_d(\V)\le\min\left\{(d+2)^{\delta_d(\V)},\
+ \prod_{i:d_i>d}(d_i+1)\right\}\le(n+1)^{h_d}.
+\end{equation}
+Thus $P_1\le3^{r-g}$. The two sufficient conditions $r-g=O(\log(a+b+m+2))$ on all calls and $h_1=O(1)$ follow from one theorem. The second also follows by interpolating the exceptional variables in the original pencil and using rank-one completion. The response factor in \eqref{eq:chain} can remain polynomial when both conditions fail (Section~\ref{sec:metrics}).
+
+\para{Comparison}Put $N=a+b+m+1$. Constants and operation models differ. The last two rows count determinant queries per response, before the polynomial cost of a query. They are not running-time comparisons with the first three rows.
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.17}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.253\linewidth}>{\raggedright\arraybackslash}p{.269\linewidth}>{\raggedright\arraybackslash}p{.419\linewidth}@{}}
+\toprule
+Method & Restriction or parameter & Bound or guarantee\\
+\midrule
+Rank one \cite{iks,soma} & $d_i\le1$ & $O((\max(a,b)+m)^{2.77})$ in Soma's model.\\
+Matoya \cite{matoya2}, Thm.~1 & $d_i\le2$ & $O(N^{14})$ instructions over $\mathbb Q$ or with the supplied grid, $O(N^{155})$ without it.\\
+Matoya \cite{matoyab}, Thm.~1 & $d_i\le d$, $d$ fixed & $T_d(a+b+m)$ for rank. The exponent may depend on $d$.\\
+Theorem~\ref{th:main}, $d=1$ & $P_1$ of the response & $\le3\binom{n+1}2 P_1+2rm$ rank-one tests.\\
+Theorem~\ref{th:main}, $d=2$ & $P_2$ of the response & $\le4\binom{n+1}2 P_2+3rm$ rank-two tests.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The hidden rank-one and triangularizable cases of Ivanyos et al.~\cite{ikqs} also motivate testing the whole coefficient span in Section~\ref{sec:family}. Matoya's two results are recent preprints. We use their stated theorems only to instantiate the higher thresholds. Rank two already gives constructive output. A rank-only test suffices here. Section~\ref{sec:apps} adds an independent rank criterion and compares applications after reductions. We claim no speedup on common inputs. Unrestricted Edmonds remains open.
+
+\sect{From a pivot to a response}\label{sec:pivot}
+Factor $A_i$ through $d_i$ coordinates. Concatenate the left factors horizontally and the right factors vertically. Start with anchor $c=0$. If $M(c)$ has rank $p$, invertible constant row and column operations give
+\[
+ M(c+y)\ \sim\
+ \begin{pmatrix}I_p&0\\0&0\end{pmatrix}+
+ \begin{pmatrix}U\\S\end{pmatrix}Y(y)
+ \begin{pmatrix}V&T\end{pmatrix}.
+\]
+Here the transformations act on the concatenated factors as well. Take $C=-VU$ and $W=D^{-1}YT$. This is the pivot response representation also used in \cite{matoya2,matoyab}.
+
+\begin{lemma}[Rank transfer]\label{lem:rank}
+Over the rational function field, and at every point where $D$ is invertible, the rank of the pencil is $p+\rk(SW)$.
+\end{lemma}
+\begin{proof}
+For input $(x,z)$ let $v=Y(Vx+Tz)$. Its output is $(x+Uv,Sv)$. In the kernel, $x=-Uv$, so $Dv=YTz$ and $v=Wz$. Conversely $SWz=0$ gives a kernel vector $(-UWz,z)$. Projection to $z$ is an isomorphism of the two kernels. Apply rank-nullity.
+\end{proof}
+Compute \eqref{eq:resp} for each column $t$ of $T$. If every row of $S$ kills every computed space, then $SW=0$ identically. The formal rank is $p$ and the pivot gives the witness. Otherwise Theorem~\ref{th:main} gives a regular displacement raising the rank. Recompute at the new anchor. There are at most $b(1+\min(a,b))$ calls. A final elimination on the original matrix gives minor indices. Empty exterior blocks and a constant input terminate directly.
+
+\para{Why the excess is nonnegative}A constant row kills $\V$ exactly when it kills $f$ identically. Multiplication by a scalar series with nonzero constant preserves the coefficient span, by applying the multiplier and its inverse. In particular $\det(D)f=\adj(D)Yt$ has total degree at most $n$. The first $n$ homogeneous components of $f$ therefore suffice. They are $(YC)^{l-1}Yt$ for $1\le l\le n$.
+
+\begin{lemma}[Active blocks]\label{lem:projection}
+Projection of $\V$ onto any $u$ active blocks has rank at least $u$.
+\end{lemma}
+\begin{proof}
+Let $a(i)$ be the least degree of a nonzero term in block $i$. By the homogeneous recurrence, every monomial in that block at its first degree is $y_i$ times a monomial using only labels of strictly smaller first degree. Indeed, every label in a nonzero term of degree $j-1$ has appeared by that degree, by induction.
+
+For each chosen block pick a coordinate and a monomial detecting its first term. Order the blocks by decreasing $a(i)$. The matrix evaluating these coordinates on the chosen coefficient vectors has nonzero diagonal and zeros above it. In a tied degree, the detecting monomial uses only its own label from that degree. Thus the projection has the required rank.
+\end{proof}
+
+Scalar extension preserves the rank of every coordinate projection. Changing the minimal factorization of a direction amounts to an invertible change within its block. The cut formula below consequently makes $P_d$ independent of these factorizations for fixed pivot data. The choice of pivot, anchor and right-hand side can matter.
+
+\sect{Choosing a balanced coordinate basis}\label{sec:balance}
+For $I\subseteq [m]$, put $H_I=\bigoplus_{i\in I} E_i F^n$ and $u(I)=\dim(\U\cap H_I)$. This measures the directions supported entirely in $I$, which can be fewer than the dimension of the projection onto $I$. The balancing principle is a special case of decreasing minimization on integral base polyhedra \cite{frank}. We include a linear-algebra proof and the update used in the algorithm.
+
+\begin{proposition}[Simultaneous thresholds]\label{prop:cut}
+A balanced basis can be found in polynomial time. Its counts obey, simultaneously for all integers $q\ge0$,
+\begin{equation}\label{eq:cut}
+ \delta_q(\U):=\sum_i (c_i-q)_+
+     =\max_{I\subseteq[m]}\{u(I)-q|I|\}.
+\end{equation}
+If $\U\subseteq\W$, then the balanced counts, sorted in decreasing order, compare component by component. In particular $P_d(\U)\le P_d(\W)$.
+\end{proposition}
+\begin{proof}
+For any choice of coordinate basis, the selected rows in $I$ must separate the vectors of $\U\cap H_I$. Hence $u(I)\le\sum_{i\in I}c_i$, giving the lower bound on excess.
+
+Expand every unused row on $\U$ in the selected rows. Draw an arc $i\to j$ if an unused row of block $j$ has a nonzero coefficient on a selected row of block $i$. Label the arc with such a pair. If $c_i\ge c_j+2$ and $j$ is reachable from $i$, take a shortest path. Simultaneously replace each outgoing selected row along it by the corresponding incoming row. The path is simple. In path order the submatrix of entering rows against removed rows is triangular with nonzero diagonal. An entry in an earlier column than its diagonal would shortcut the path. These replacements therefore form a basis. Only the endpoint counts change, by $-1$ and $+1$, decreasing the square sum. At most $n^2$ such steps are possible.
+
+At a stopping basis fix $q$. Take $I$ to be all blocks reachable from counts $>q$, including the starting blocks. No count in $I$ is below $q$. Rows outside $I$ are spanned by selected rows outside $I$, since no arc exits $I$. Thus $u(I)=\sum_{i\in I}c_i$, attaining \eqref{eq:cut}. This proves the formula for every minimum as well. Conversely, minimizing every excess minimizes the square sum by $c^2=c+2\sum_{q\ge1}(c-q)_+$.
+
+Write $w(I)=\dim(\W\cap H_I)$. The dimension formula for the sum and intersection of $\U\cap H_I$ and $\W\cap H_J$ gives
+\[
+ u(I)+w(J)\le w(I\cup J)+u(I\cap J).
+\]
+Use maximizers $I,J$ at thresholds $q,q+1$ for $\U,\W$ respectively. The penalty $q|I|+(q+1)|J|$ is at least $q|I\cup J|+(q+1)|I\cap J|$. Hence
+\[
+ \delta_q(\U)-\delta_{q+1}(\U)\le \delta_q(\W)-\delta_{q+1}(\W).
+\]
+Each difference counts blocks with more than $q$ rows. All tail counts are therefore intrinsic and monotone, proving the claim.
+\end{proof}
+
+\sect{Updating the basis and bounding the work}\label{sec:increment}
+One can maintain the basis with one path after each successful trial. This is stronger than monotonicity after sorting. The unsorted counts can be made nondecreasing in their original labels, even though individual rows can leave.
+
+\begin{proposition}[One new direction]\label{prop:update}
+Suppose $\U\subset\W$ and $\dim\W=\dim\U+1$. From any balanced coordinate basis on $\U$, a single path exchange produces a balanced basis on $\W$, increasing exactly one block count by one.
+\end{proposition}
+\begin{proof}
+Extend the selected rows to $\W$ by adjoining a temporary row $\star$ spanning the kernel of restriction $\W^*\to\U^*$. Compute the exchange graph with $\star$ as a separate block. The ordinary arcs are unchanged, since restriction discards just the temporary coefficient. Some ordinary block is reachable from $\star$, as all coordinates span $\W^*$. Among reachable blocks pick one of minimum old count $a$. Use a shortest path to it. The triangular argument removes $\star$ and increases only that endpoint count. Its excess at threshold $q$ is $\delta_q(\U)+\one_{q\le a}$.
+
+For $q>a$ this is optimal by inclusion. For $q\le a$ take the reachability closure of $\star$ and all ordinary blocks of count $>q$ in the graph before the exchange. Let $I$ be its ordinary blocks. All have count $\ge q$, by the definition of $a$ and old optimality. All outside rows are spanned by selected outside rows. The extra dimension of $\W$ therefore gives
+\[
+ \dim(\W\cap H_I)=1+\sum_{i\in I}c_i.
+\]
+This attains the claimed excess by \eqref{eq:cut}. All thresholds are optimal.
+\end{proof}
+
+\para{Comparing parameters}Restrict $I$ in \eqref{eq:cut} to active blocks, since including an inactive one cannot help. Lemma~\ref{lem:projection} on the omitted active blocks gives
+$\dim(\V\cap H_I)\le r-g+|I|$. Equality in the maximum for $q=1$ holds at the set of all active blocks. This proves $\delta_1=r-g$.
+
+For $c>d$, $c+1\le(d+2)^{c-d}$ by induction. Also $c_i\le d_i$ in any coordinate basis. Multiplication proves \eqref{eq:chain}. A second upper bound replaces each $d_i$ by $\dim E_i\V$. Both upper bounds can be loose. For instance take primary coordinates $x_i=y_i$ at the vertices of a star. For each edge $ij$ place $y_ix_j$ in block $i$ and $y_jx_i$ in block $j$. This is a system of the form \eqref{eq:resp}. The two copies give just one coefficient direction. Taking every primary and each leaf copy gives $\delta_2=0$ even though the center projection has dimension equal to the number of vertices.
+
+\para{A test with a prescribed budget}For a single response one may stop as soon as $P_d(\U)>B$. Proposition~\ref{prop:cut} certifies $P_d(\V)>B$ in that case. Otherwise the run finishes within the bound using $B$ in place of $P_d(\V)$. This detects excess cost for the chosen response only. It does not optimize over pivot sequences.
+
+\sect{Testing a proposed space}\label{sec:trial}
+Start with $\U=0$ and maintain $\U\subseteq\V$. Let $l=\dim\U$. Stack a balanced basis of coordinate rows in $P$ and let $L$ be the inverse into $\U$. Thus for a basis matrix $G$ of $\U$ one has $L=G(PG)^{-1}$ and $PL=I_l$. The selected equations give a unique symbolic trial solution $Lw$,
+\begin{equation}\label{eq:trial}
+ B w=PYt,\qquad B=I_l-PYCL .
+\end{equation}
+Here $B(0)=I_l$, including the empty system. For each unused coordinate row $b'$ in block $j$, form
+\begin{equation}\label{eq:border}
+ N_{b'}=\det\begin{pmatrix} B & -PYt \\ b'L-y_j b'CL & -y_j b't\end{pmatrix}
+ =\det(B)\big(b'Lw-y_j b'(t+CLw)\big).
+\end{equation}
+All borders vanish identically exactly when $\U=\V$. Indeed, their vanishing completes the equations $D Lw=Yt$, so $Lw=f$. Conversely membership of $f$ in the rational extension of $\U$ forces the trial solution by uniqueness. Membership is equivalent to coefficient containment by testing constant annihilating rows.
+
+\para{Reducing each test}The coefficient of $y_i$ occurs in at most $a_i=c_i+\one_{i=j}$ rows of the border. This bounds both its rank and the individual degree of $N_{b'}$. Interpolate just the labels with $a_i>d$ on $a_i+1$ distinct values each. Test the remaining affine determinant symbolically at each assignment. Successive interpolation over the field of the remaining variables is exact. The number of assignments is at most
+\[
+ \prod_{a_i>d}(a_i+1)\le(d+2)P_d(\U)\le(d+2)P_d(\V).
+\]
+Only $j$ can add a factor, costing at most $d+2$ when it newly crosses the threshold. If a nonzero specialization is found, fix each remaining variable in turn using at most $d+1$ tests to preserve nonvanishing. A nonzero polynomial of degree at most $d$ in that variable cannot vanish on all choices. This gives $u$ with $N_{b'}(u)\ne0$.
+
+\begin{lemma}[Growth, including singular samples]\label{lem:escape}
+If $N_{b'}(u)\ne0$, some vector in the following list belongs to $\V$ and lies outside $\U$ over the working field.
+\begin{equation}\label{eq:line}
+ v_1=Y(u)t,\qquad v_{k+1}=Y(u)C v_k\quad (1\le k<n).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Each vector is $[\tau^k]f(\tau u)$. If all lie in $\U$, their span $Q$ is invariant under $A=Y(u)C$ by Cayley--Hamilton. If $I-A$ has a nonzero kernel on $Q$, choose such a vector $Lw'$ and use $(w',0)$ in the kernel of the sampled border. Otherwise $I-A$ maps $Q$ onto itself. Solve $(I-A)Lw'=v_1$ there and use $(w',1)$. Either contradicts the nonzero determinant.
+\end{proof}
+
+\sect{The algorithm and the rank-one case}\label{sec:one}
+\begin{proof}[Completion of Theorem~\ref{th:main}]
+Append the first independent column of \eqref{eq:line}, save its direction $u$, update the basis by Proposition~\ref{prop:update} and restart. A full pass of zero borders certifies $\U=\V$. The loop adds exactly $r$ columns. The number of borders examined is at most $\sum_{l=0}^{n-1}(n-l)=\binom{n+1}{2}$. Only successful trials incur the extra specialization tests. This proves \eqref{eq:calls} and the stated order bound.
+
+If $s\V\ne0$, some stored column has $sv_k\ne0$. Thus $sf(\tau u)$ is nonzero on its line as a rational function. Its numerator and denominator have degree at most $n$. Try $2n+1$ distinct scalars to find a regular point where the numerator survives. Zero input has $\V=0$ and needs no line search. The grids can be streamed and at most $n$ independent columns are retained.
+\end{proof}
+
+For clarity we give the elementary rank-one argument used at $d=1$. Rank-one completion itself is classical \cite{iks,soma}. This proof makes the specialization in the present reduction independent of the higher-rank preprints.
+
+\begin{lemma}[A shortest path]\label{lem:one}
+When every variable coefficient has rank one, a rank increase or a proof of maximality can be found in polynomial time over the input field.
+\end{lemma}
+\begin{proof}
+Use the normalized pivot of Section~\ref{sec:pivot}. Each block now has one state. Draw edges from exterior column $b'$ to $i$ when $T_{ib'}\ne0$, from $i$ to $j$ when $C_{ji}\ne0$, and from $i$ to exterior row $a'$ when $S_{a'i}\ne0$. With no path, every homogeneous term of $SW$ vanishes by the walk expansion.
+
+Otherwise fix a shortest path with $k$ state vertices and its endpoints. Its vertices are distinct. Every path contributing the same monomial to $(SW)_{a'b'}$ visits exactly this set once. It too is shortest, so each vertex must occur at its distance from the source. This fixes the order. The monomial has nonzero coefficient, the product of path entries, and all lower degrees vanish.
+
+The normalized minor using the pivot and these two endpoints equals
+\[
+ \det(I_p+UYV)\,(SW)_{a'b'}
+\]
+by block elimination over the function field. The first factor is one at zero. Thus the minor has the same leading coefficient on this support. Each variable has degree at most one by column multilinearity and the rank-one hypothesis. Setting path labels to one and all others to zero leaves exactly the path coefficient. This raises the rank even if the old pivot becomes singular at that point.
+\end{proof}
+
+Repeat at most $n$ times for a query of order at most $n$. With dense classical elimination, a rank-one query of order at most $n$ and $m\le n$ costs $O((n+1)^4)$ field and index operations, recomputing factors at every pivot. With a supplied grid, a full response at $d=1$ therefore costs $O(P_1(\V)(n+1)^6)$ by \eqref{eq:calls}. Forming each border and updating the numerical basis within this bound uses at most cubic work per query or update via Proposition~\ref{prop:update}.
+
+For $d=2$, \cite[Theorem 1]{matoya2} gives $O(P_2(\V)(n+1)^{16})$ instructions per response over $\mathbb Q$ or with a supplied grid of $32(m+2)^3$ distinct scalars. This follows by multiplying the $O((n+1)^{14})$ query bound by \eqref{eq:calls}. Direct use of the cited algorithm is preferable when the input itself meets its rank bound.
+
+\sect{Field representation and complexity}\label{sec:field}
+\begin{proof}[Completion of Theorem~\ref{th:rank}]
+The rank transfer and call count in Section~\ref{sec:pivot} combine with Theorem~\ref{th:main}. We explain how to supply scalars and keep the cost polynomial per test, including when an external procedure for rank returns only a decision. Write $G=4(n+1)(d+1)+3$ for a sufficient grid size. Tests use prefixes of the grid. The later matrix-response construction can use the same size.
+
+\para{Rational inputs}Take integers $0,\ldots,G-1$. Only grid coordinates and their line multiples enter the rank anchor. Each update is bounded by $G^2$ per coordinate and there are polynomially many updates. Recompute the pivot data from the original factors and the anchor. Recompute $L$ from original saved columns rather than iterating inverse updates. A pivot minor and its inverse give each elimination by ratios of minors. After clearing denominators, a $k$-minor of integer entries of magnitude at most $B$ is bounded in absolute value by $k!B^k$.
+
+There are a bounded number of successive such matrix constructions from the input to a sampled column. Products in \eqref{eq:line} have at most $n$ factors with a common denominator raised to at most the $n$th power, and at most $n^n$ summands per entry. The same minor bounds apply to trial bases and queried pencils. Thus all interface scalars have polynomial bit length. The rank-one routine uses only additional increments of zero or one and the same recomputation rule. A polynomial-bit procedure for threshold $d$ then gives the claimed bit bound. No internally generated oracle witness becomes the next input.
+
+\para{Arbitrary fields}The oracle may use arbitrary field operations. To avoid assumptions on its intermediate rational-function degrees, first try forming $G$ distinct successive integers. If this fails, the characteristic is a known prime $p<G$. Choose the least $s$ with $p^s\ge G$. Find a monic irreducible $h$ of degree $s$ over $\mathbb F_p$ by enumeration and trial division. This costs polynomial work since $p^s<G^2$. Take distinct residue representatives from $\mathbb F_p[z]/h$. Differences are units even in $F[z]/h$, where $h$ might split.
+
+Simulate arithmetic modulo $h$. At each zero test and inversion, check the gcd with the current modulus. A zero residue is zero in all remaining field components. A unit is nonzero in all. For a proper nonconstant gcd, replace the modulus by that gcd and restart deterministically. Each restart lowers the degree. Every previous unambiguous branch is preserved, so the discarded work consists of prefixes of the final run. There are at most $s$ runs. All computations use polynomially many base operations per simulated instruction.
+
+The completed execution is valid modulo any irreducible factor of the final modulus. Lift the witness coordinates to polynomial representatives in $F[z]$. The chosen minor is nonzero modulo that factor, hence over $F(z)$. For a response basis over $F$, take reduced row echelon form of the transposed sampled basis. Its unique reduced form descends by scalar extension. If necessary reduce componentwise as follows. The reduction is the same over every remaining component, and the modulus is squarefree since it divides the separable $h$. Its residues are therefore constants. This proves the claimed bounds.
+\end{proof}
+
+\sect{A separation with no simultaneous triangular reduction}\label{sec:family}
+Let $m=2s\ge6$, $h=m-1$ and let $J$ be the lower shift on $F^h$. Use
+\[
+ B_i=J^i,\quad B_{s+i}=(J^\top)^i\quad(1\le i\le s),\qquad
+ H(y)=I_h+\sum_{i=1}^m y_i B_i.
+\]
+Choose a word $a_1\cdots a_L$ on $3,\ldots,m$ using every letter and ending in $m$. Let $\ell_i$ be its multiplicities. The pencil of order $h+L+3$ sends $(x,u,v,c_1,\ldots,c_L,z)$, with $x\in F^h$, to
+\begin{equation}\label{eq:word}
+ \begin{pmatrix}
+ H(y)x+e_1(y_1v-y_2u)\\
+ u+y_1z\\ v+y_2z\\ c_1+y_1v\\
+ (c_{j+1}+y_{a_j}c_j)_{1\le j<L}\\
+ y_m c_L+\sum_{i=1}^{m-1}y_i x_i
+ \end{pmatrix}.
+\end{equation}
+
+\begin{theorem}[Separation]\label{th:sep}
+Over every field extension, every nonzero linear combination of $A_0,\ldots,A_m$ in \eqref{eq:word} has rank at least $s$. There is no common nontrivial square block-triangular form under invertible row and column transformations. The displayed origin pivot has corank one. Its only response has balanced counts, up to order,
+\[
+ (2,1,\ell_3,\ldots,\ell_m),\qquad r=L+3,\qquad g=m.
+\]
+The pencil has full formal rank, but any displacement from zero with a zero coordinate misses full rank.
+\end{theorem}
+\begin{proof}
+Omit the last row and take $z=1$. The first equations give $u=-y_1$, $v=-y_2$, $x=0$ by cancellation and $c_1=y_1y_2$. Then $c_{j+1}=-y_{a_j}c_j$. The determinant equals
+\begin{equation}\label{eq:det}
+ (-1)^{L-1}\det H(y)\ y_1y_2\prod_{j=1}^L y_{a_j}
+\end{equation}
+by the Schur complement, since the top pivot determinant is $\det H$ and $H(0)=I_h$.
+
+Call this solved input $q(y)$. Identify each state block with $\operatorname{im} A_i$ by its injective left factor. Then $f$ is the stack of $y_i A_iq$, by the equations of Lemma~\ref{lem:rank}. Blocks one and two contribute independent linear terms and a single shared quadratic direction, from $-y_1y_2(e_1+e_{c_1})$ and $y_1y_2e_1$ in their respective blocks. Every word position contributes a prefix monomial of a new degree in its own successor coordinate, using the final output for position $L$. These directions are independent. The two linear terms require one row each, the shared term one further row in either block. All $\ell_i$ successor directions in each later block are required. This gives the stated counts.
+
+\par\Needspace{6\baselineskip}
+\noindent\textit{Proof of Theorem~\ref{th:sep}, continued.}
+If the constant coefficient of a combination is nonzero, its submatrix on $u,v,c_1,\ldots,c_L$ is triangular of rank $L+2\ge m$. Otherwise its high block is a nonzero sum of distinct shifts. An outermost occupied diagonal on either side gives a triangular minor of size at least $h-s=s-1$. If a letter $i\ge3$ has nonzero coefficient, each of its positions adds one independent successor column, with zero high component. If only labels one and two occur, the high block has rank at least $h-2$ and the $z$ column adds one. This proves the lower bound. When all $\ell_i=1$ or all $\ell_i=2$ the exact minima are $s$ and $s+1$, respectively, attained by $A_m$. Here $h-1\ge s+1$ in the two-label case.
+
+\para{Excluding triangular reduction}Suppose $X$ is a nonzero input subspace and $Y'=\sum_{i=0}^m A_iX$ has $\dim Y'\le\dim X$. It suffices to prove $X$ is the whole input. A proper simultaneous upper block form with square diagonal blocks would give such a proper $X$ by taking its first input block. Write $Z$ for the $z$-axis and call the last output terminal. The map $A_0$ deletes $z$ and has zero terminal component. Hence
+\[
+ \dim(Y'/A_0X)\le\dim(X\cap Z)\le1.
+\]
+
+First suppose every vector of $Y'$ has zero terminal component. Its defining functionals on $X$ force $x=0$ and $c_L=0$. If $Z\not\subseteq X$, then $Y'=A_0X$. The high outputs of $A_1,A_2$ imply $v=u=0$ on $X$. Working backwards, the $c_{j+1}$ output of $A_{a_j}$ forces $c_j=0$ whenever $c_{j+1}=0$ on $X$. This leaves $X\subseteq Z$, a contradiction.
+
+If $Z\subseteq X$, the $u,v$ output axes lie in $Y'$. They cannot both vanish as coordinates on $X$, since that would give two independent classes modulo $A_0X$. Thus some high output is nonzero. As $A_0X$ has zero high component, every vector of $Y'$ with zero high component now lies in $A_0X$. The $u,v$ axes lift to $X$ by subtracting multiples of $z$. The combination $A_1e_v+A_2e_u=e_{c_1}$ then lifts as well, and the successive chain outputs lift up to $c_L$. This contradicts $c_L=0$ on $X$.
+
+Finally suppose $Y'$ has a nonzero terminal component. Then $Z\subseteq X$ and the vectors of $Y'$ with zero terminal component form exactly $A_0X$. Lift $u,v$ as above and obtain the high axis $e_1$ via $-A_2e_u$. Lift the entire chain and obtain the terminal axis from $A_me_{c_L}$. Now $A_1$ shifts each high coordinate to the next, up to a terminal term which can be subtracted. All high axes lift. Thus $X$ is full.
+\end{proof}
+
+Both structural conclusions survive invertible linear recombination of the coefficients over extensions. The small profile was calculated at the displayed pivot. This distinction rules out hidden bounded-rank generators and removal of a common square triangular part. It makes no claim against arbitrary reductions to other pencils.
+
+\para{Sharpness at corank one}Suppose a full-rank square pencil with a corank-one pivot admits no such triangular reduction. Write $q=(-Uf,1)$ in pivot coordinates, let $X$ be its coefficient span and put $w_i=\dim E_i\V=\dim A_i X$. The last equality follows from $E_i f$ identified with $y_i A_i q$. If $r=\sum_i w_i$, then $\V=\bigoplus_i E_i\V$. Consequently $A_0X$ is the pivot projection of $\sum_{i\ge1} A_iX$, by the formula for $q$. This gives $\dim\sum_{i\ge0}A_iX\le \dim A_0X+1=\dim X$. Here $A_0$ denotes the constant at the pivot. Hence $X$ is full. If some $w_i<d_i$, it follows that $r\le\sum_i w_i-1$. The word family attains equality.
+
+\sect{Comparative metrics and limits}\label{sec:metrics}
+In \eqref{eq:word} take the increasing word $3,\ldots,m$ once or twice. For a third choice use $\ell_3=m$ and repeat $t=\lfloor\log_2 m\rfloor$ further distinct letters from $4,\ldots,m-1$ twice, with all remaining multiplicities one ($m\ge8$). The last letter stays $m$. Each pencil has order $\Theta(m)$, every direction has rank at least $m/2$, and all $m$ directions are needed. The factors below exclude the cost of the underlying determinant test.
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Word & Minimum rank in span & $r-g$ & Earlier factor & $P_1$ & $P_2$\\
+\midrule
+Once & $m/2$ & $1$ & $3$ & $3$ & $1$\\
+Twice & $m/2+1$ & $m-1$ & $3^{m-1}$ & $3^{m-1}$ & $1$\\
+Mixed & $m/2$ & $m+t$ & $3^{m+t}$ & $(m+1)3^{t+1}$ & $m+1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the mixed family $P_1=O(m^{1+\log_2 3})$ despite a linear excess and an unbounded number of blocks contributing extra rows. It lies outside both earlier sufficient conditions, independently of Matoya's results. The earlier sparse loop also had a product estimate for its chosen pivots (Appendix~A). Our comparison is with its stated regimes. We give no lower bound on that loop. In the doubled family $P_2=1$ even though $P_1$ is exponential. The bound still allows a factor of four for a target row and polynomially many rank-two tests. Neither table entry is a measured speedup.
+
+\para{A numerical comparison}For the doubled word at $m=8$, the original matrix has order 22. Over $\mathbb F_2$ and $\mathbb F_3$ the input ranks are $(8,7,6,6,8,7,6,5)$, so $\sum_i(d_i-1)=45$. The balanced counts are seven twos and one one. The old factor is $3^7=2{,}187$ and the new $P_2$ is one. Over $\mathbb F_2$ none of 256 points attains rank 22. Over $\mathbb F_3$ exactly 164 of 6,561 do.
+
+\para{Small fields}Only the all-ones point could attain full rank over $\mathbb F_2$. Rows $s-1,s,s+1$ of $H$ are then identical. Over any larger field set $y_s=y_{2s}=\lambda\notin\{0,1\}$ and all other entries to one. Row $s$ of $Hx=0$ gives $\sum_j x_j=0$. For $j=s-1,\ldots,1$ the remaining equations on that side read
+\[
+ (\lambda-1)x_{j+s}=\sum_{k>j+s}x_k.
+\]
+They kill the right coordinates successively. Reflection kills the left coordinates. Then $x_s=0$, so \eqref{eq:det} survives. This is an exact field-size distinction.
+
+\para{Why the general case remains open}For any fixed $d$ take $k$ labels with states $y_i,y_i^2,\ldots,y_i^{d+1}$ in each block. On two more labels $a,b$ use primaries $y_a,y_b$ and the two copies $y_a y_b,y_b y_a$ in their respective blocks. These recurrences have form \eqref{eq:resp}. At the final basis the first $k$ counts are forced to be $d+1$. One dependent row remains from the pair. Its zero border costs at least $(d+2)^k$ assignments in the stated full scan. This is a limitation of the loop. Section~\ref{app:jet} supplies another sufficient condition, with its own limits. No lower bound for Edmonds' problem follows.
+
+\sect{Spanning the full matrix response}\label{sec:full}
+One vector $f$ per right-hand side suffices for rank. Section 11 of Matoya~\cite{matoyab} asks how to construct a common spanning list for the entire response. Separate column bases need not preserve relations between columns. We give a reduction for this stronger output.
+
+\begin{theorem}[Matrix response]\label{th:matrix}
+Let $R(Y)=(I-YC)^{-1}Y$ with block sizes $d_i\le d$. There is a deterministic construction of at most $1+n^2$ regular points whose $(1,\vect R)$ vectors span all regular evaluations over an infinite working extension. It uses polynomially many determinant tests with coefficient ranks at most $2d^2$ and order at most $2nd+1$. Thus for every fixed $d$ the construction is polynomial using \cite[Theorem 1]{matoyab} at threshold $2d^2$.
+\end{theorem}
+\begin{proof}
+Start with the origin, which handles the affine coordinate. For a linear functional $\phi(Y)=\tr(K^\top R(Y))$ zero on the current list, let $Z$ be $Y$ with block $i$ zeroed. The identity
+\begin{equation}\label{eq:diff}
+ R(Y)-R(Z)=(I-YC)^{-1}(Y-Z)(I-CZ)^{-1}
+\end{equation}
+follows by multiplying on both sides. If every difference $\phi(Y)-\phi(Z)$ vanishes identically, successively zeroing coordinates gives $\phi=\phi(0)=0$. Each substitution is valid because the denominators have constant one. This works in positive characteristic.
+
+For each coordinate index $j$ in block $i$ take a copy of
+\[
+ A=\begin{pmatrix}I-YC&0\\-K^\top&I-CZ\end{pmatrix}.
+\]
+Let $B$ be their direct sum. Stack the inputs $\binom{e_j}{0}$ as a column $b$ and concatenate the output rows $(0,e_j^\top)$ as $a$. By \eqref{eq:diff} and cyclicity of trace,
+\[
+ \phi(Y)-\phi(Z)=y_i\, aB^{-1}b,\qquad
+ \det\begin{pmatrix}B&b\\-a&0\end{pmatrix}=\det(B)\,aB^{-1}b .
+\]
+Each label contributes rank at most $2d$ per copy and there are $d_i$ copies. Thus a single bounded-rank determinant tests the difference.
+
+For a nonzero test, specialize coordinates as in Section~\ref{sec:trial} to get $u$ with nonzero border. On the line $\tau u$ avoid zero, the roots of the border and those of both resolvent denominators. Their combined exclusion count is at most $2nd+2n+2$. The resulting pair of regular points has unequal functional values. Append one with nonzero value.
+
+At each step test a basis of the current annihilator, at most $n^2$ functionals, each on at most $m$ differences. Failure to extend proves spanning. At most $n^2$ increases are possible. Recompute annihilators from original evaluations as in Section~\ref{sec:field}. For small fields, lift the entire list to polynomial representatives. Regularity and a nonzero minor of the evaluation matrix survive since they hold modulo a field factor. The dimension cannot increase beyond the formal span.
+\end{proof}
+This constructs a list at a larger fixed threshold. The existence of a short list after enumeration already follows from \cite[Section 11]{matoyab}. It can still use Matoya's score search internally. It supplies no improvement to the exponent in his theorem and no uniform fixed-parameter bound in $d$.
+
+\input{applications}
+
+\sect{Computational checks and formal scope}\label{sec:checks}
+The accompanying code separates exact finite checks from proofs for arbitrary dimensions. The next checks use prime fields. Section~\ref{app:results} includes extension fields. No floating-point rank tolerances are involved.
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Ambient space, blocks & Subspaces & Bases & Covers & Updates\\
+\midrule
+$\mathbb F_2^6$, $(3,2,1)$ & 2,825 & 18,306 & 23,562 & 82,674\\
+$\mathbb F_3^5$, $(3,1,1)$ & 2,664 & 15,392 & 25,652 & 93,956\\
+\midrule
+Total & 5,489 & 33,698 & 49,214 & 176,630\\
+\bottomrule
+\end{tabular}
+\end{center}
+\texttt{check\_profile.py} enumerates reduced bases of all subspaces and all coordinate bases on each. It counts vectors directly to evaluate the right side of \eqref{eq:cut}. It checks the sorted profile along every codimension-one inclusion and a deterministic path update for each optimal lower basis. Of these updates, 24,080 used more than one arc.
+
+\texttt{check\_family.py} reconstructs \eqref{eq:word} for $m=6,8$ in three variants. It enumerates normalized homogeneous combinations over $\mathbb F_2$ and $\mathbb F_3$, including those with constant coefficient one. It computes formal responses by recurrence, checks all block subsets, tests \eqref{eq:det} and adds seeded samples over $\mathbb F_5$.
+
+\texttt{check\_reduction.py} compares the growing space with direct formal expansion in 360 seeded systems over $\mathbb F_5,\mathbb F_7$. At each threshold it stored 1,283 independent columns, including 191 obtained at poles. At $d=1$ it used the path algorithm. At $d=2$ it simulated the determinant oracle by exhaustive interpolation on the small residual inputs. It also checked 3,110 scalar difference identities and 40 full evaluation spans. These are correctness checks only.
+
+\para{Lean 4.19.0}The build rechecks six modules, including \texttt{Calibration} in Section~\ref{app:results}. The original \texttt{Edmonds.main} includes the pivot rank formula, a triangular projection argument, determinant grids, Krylov containment and the older sparse-probe certificate. Three additional modules check the following implications.
+\begin{itemize}[leftmargin=1.35em,itemsep=2pt,topsep=4pt]
+\item \texttt{Profile.counts\_mono} derives the tail inequalities for nested spaces from the threshold equalities and the block-support conditions.
+\item \texttt{Hybrid.grid}, \texttt{escape} and \texttt{closed\_trial} bound the grid cost, extract growth from a nonsingular border and deduce the true solution from singular symbolic borders and the selected equations.
+\item In \texttt{Difference}, the theorem \texttt{left\_difference} proves \eqref{eq:diff} in a ring with the indicated inverses. The theorem \texttt{telescope} checks the zeroing argument for functions on finite tuples.
+\end{itemize}
+The exchange construction, passage from series to the supplied data, oracle reduction, field simulation, complexity analysis and separating family rely on the written proofs. The companion project does not import or rebuild Matoya's formalizations. The two external Lean entry statements are linked in the references.
+
+\par\appendix
+\section{The earlier sparse test and its support limit}
+The original $3^{r-g}$ argument used a different test, retained here to explain the accompanying sparse-probe proof. Suppose first that every label is visible, meaning $E_i t\ne0$. Initialize $\U$ with the $m$ directions $E_it$. In each block take a primary functional $\ell_i$ with $\ell_it=1$, complete by rows killing $t$, and select $e=\dim\U-m$ additional rows to obtain the basis $P$ of \eqref{eq:trial}. Let $p_i$ count these extra rows by block.
+
+For a target row in block $j$, retain $I=\{i:p_i>0\}\cup\{j\}$. Test with only $I$ and with $I$ plus each possible single outside label. Call the solutions $w_0,w_i$, respectively. All solve the same rows of \eqref{eq:trial} indexed by $I$. The remaining primary coordinates $\pi_i$ are zero at $w_0$ and only $\pi_i w_i$ can be nonzero at the corresponding probe. It starts with $y_i$. The common rows together with the outside primary coordinates give an invertible matrix at zero. Consequently
+\[
+ w=w_0+\sum_{i\notin I}\frac{\pi_i w}{\pi_i w_i}(w_i-w_0).
+\]
+The target equation is affine and identical across these restrictions. Thus the tests suffice. The bordered grids use at most $6\prod_{p_i>0}(p_i+2)\le6\cdot3^e$ points per restriction. Lemma~\ref{lem:escape} applies. The balanced-basis reduction starts at the zero space and handles invisible labels directly.
+
+The support count $e+2$ here is sharp at a specified center. Use primaries $x_i=y_i$ for $e+2$ labels and $u_2=y_2x_1$, $u_j=y_j u_{j-1}$ up to $j=e+2$. The subspace omitting only the last $u$ has $e$ extra pivots. Every restriction to at most $e+1$ labels stays inside it.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{iks} G.~Ivanyos, M.~Karpinski and N.~Saxena,
+Deterministic polynomial time algorithms for matrix completion problems,
+\emph{SIAM J. Comput.} \textbf{39} (2010), 3736--3751.
+\href{https://doi.org/10.1137/090781231}{doi:10.1137/090781231}.
+\bibitem{soma} T.~Soma, Fast deterministic algorithms for matrix completion problems,
+\emph{SIAM J. Discrete Math.} \textbf{28} (2014), 490--502.
+\href{https://doi.org/10.1137/130909214}{doi:10.1137/130909214}.
+\bibitem{ikqs} G.~Ivanyos, M.~Karpinski, Y.~Qiao and M.~Santha,
+Generalized Wong sequences and their applications to Edmonds' problems,
+\emph{J. Comput. System Sci.} \textbf{81} (2015), 1373--1386.
+\href{https://doi.org/10.1016/j.jcss.2015.04.006}{doi:10.1016/j.jcss.2015.04.006}.
+\bibitem{matoya2} K.~Matoya, A deterministic algorithm for Edmonds' problem with coefficients of rank at most two, preprint,
+\href{https://hexagonmath.org/pdf/2612.09001v2}{Hexagon 2612.09001v2} (2026), Theorem~1 and Section~13.
+\href{https://github.com/tomabou/edmonds-2r/blob/main/lean/Edmonds.lean}{Lean entry \texttt{SymbolicRank.edmonds\_rank\_two}}.
+\bibitem{matoyab} K.~Matoya, A deterministic polynomial-time algorithm for Edmonds' problem with bounded coefficient rank, preprint,
+\href{https://hexagonmath.org/pdf/2612.09187v2}{Hexagon 2612.09187v2} (2026), Theorem~1 and Sections~10--11.
+\href{https://github.com/tomabou/math/blob/main/edmonds-coefficient-rank/Main.lean}{Lean entry \texttt{BoundedRank.fixed\_coefficient\_rank}}.
+\bibitem{frank} A.~Frank and K.~Murota, Decreasing minimization on M-convex sets. Background and structures, \href{https://arxiv.org/abs/2007.09616}{arXiv:2007.09616v2} (2021), Proposition~6.1 and Theorem~6.2.
+\input{apprefs}
+\end{thebibliography}
+\end{document}
+

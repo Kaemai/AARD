@@ -1,0 +1,28 @@
+All monic companions, all nonzero rational subspaces. Counts of families include the polynomial.
+Binary obstruction means T^2(T+1)^2 divides the polynomial. Forced seeds are nonzero on every repeated eigenline.
+A binary miss is counted per (polynomial,space). For q >= 3 we test the cyclic fraction bound for families of size <= q-2.
+Endpoint families (q>=3): size q-1. Bad polynomial counts mean at least one family lacks a common seed of the indicated class.
+q=2 n=1 monic=2 nonzero_spaces=1 singles=2 obstructed_polys=0 no_seed=0 no_forced_seed=0 no_cyclic_seed=0
+q=2 n=2 monic=4 nonzero_spaces=4 singles=16 obstructed_polys=0 no_seed=0 no_forced_seed=0 no_cyclic_seed=1
+q=2 n=3 monic=8 nonzero_spaces=15 singles=120 obstructed_polys=0 no_seed=0 no_forced_seed=0 no_cyclic_seed=4
+q=2 n=4 monic=16 nonzero_spaces=66 singles=1056 obstructed_polys=1 no_seed=1 no_forced_seed=4 no_cyclic_seed=23
+q=2 n=5 monic=32 nonzero_spaces=373 singles=11936 obstructed_polys=2 no_seed=4 no_forced_seed=28 no_cyclic_seed=76
+q=2 n=6 monic=64 nonzero_spaces=2824 singles=180736 obstructed_polys=4 no_seed=20 no_forced_seed=109 no_cyclic_seed=296
+q=2 n=7 monic=128 nonzero_spaces=29211 singles=3739008 obstructed_polys=8 no_seed=64 no_forced_seed=356 no_cyclic_seed=880
+q=2 n=8 monic=256 nonzero_spaces=417198 singles=106802688 obstructed_polys=16 no_seed=239 no_forced_seed=1108 no_cyclic_seed=2580
+q=3 n=1 monic=3 nonzero_spaces=1 singles=3 endpoint_families=3 bad_polys_any=0 bad_polys_cyclic=0
+q=3 n=2 monic=9 nonzero_spaces=5 singles=45 endpoint_families=135 bad_polys_any=0 bad_polys_cyclic=3
+q=3 n=3 monic=27 nonzero_spaces=27 singles=729 endpoint_families=10206 bad_polys_any=0 bad_polys_cyclic=7
+q=3 n=4 monic=81 nonzero_spaces=211 singles=17091 endpoint_families=1811646 bad_polys_any=3 bad_polys_cyclic=21
+q=3 n=5 monic=243 nonzero_spaces=2663 singles=647109
+q=4 n=1 monic=4 nonzero_spaces=1 singles=4 pairs=4 endpoint_families=4 bad_polys_any=0 bad_polys_cyclic=0
+q=4 n=2 monic=16 nonzero_spaces=6 singles=96 pairs=336 endpoint_families=896 bad_polys_any=0 bad_polys_cyclic=6
+q=4 n=3 monic=64 nonzero_spaces=43 singles=2752 pairs=60544 endpoint_families=908160 bad_polys_any=0 bad_polys_cyclic=16
+q=4 n=4 monic=256 nonzero_spaces=528 singles=135168 pairs=35751936
+q=5 n=1 monic=5 nonzero_spaces=1 singles=5 pairs=5 triples=5 endpoint_families=5 bad_polys_any=0 bad_polys_cyclic=0
+q=5 n=2 monic=25 nonzero_spaces=7 singles=175 pairs=700 triples=2100 endpoint_families=5250 bad_polys_any=0 bad_polys_cyclic=10
+q=5 n=3 monic=125 nonzero_spaces=63 singles=7875 pairs=252000 triples=5460000 endpoint_families=90090000 bad_polys_any=0 bad_polys_cyclic=30
+Binary totals: monic=510 singles=110735562 obstructed_polys=31 eligible_for_forcing=103814598 no_seed=328 no_forced_seed=1605 no_cyclic_seed=3860
+q >= 3 totals: monic=858 singles=811052 pairs=36065525 triples=5462105
+Endpoint totals (q >= 3): monic=359 families=92826305 bad_polys_any=3 bad_polys_cyclic=93
+PASS: binary and simultaneous classifications and all stated lower bounds.

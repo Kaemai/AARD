@@ -1,0 +1,98 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs}
+\usepackage{microtype,booktabs,array,enumitem,etoolbox,graphicx,needspace}
+\usepackage{xcolor,tabularx,tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\colorlet{jade}{black}
+\colorlet{copper}{black!60}
+\colorlet{ink}{black}
+\usepackage[unicode,hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{pdfauthor={Kareem Ibrahem}}
+\pagestyle{plain}
+\raggedbottom
+\setlength{\parskip}{3pt plus .5pt minus .5pt}
+\setlength{\parindent}{15pt}
+\setlength{\emergencystretch}{1.5em}
+\widowpenalty=9000 \clubpenalty=9000 \displaywidowpenalty=9000
+\newcommand{\opening}[3]{%
+  \par\begingroup\centering\setlength{\parskip}{0pt}%
+  {\LARGE\rule{0pt}{26.64pt}#1\par}
+  \vspace{18pt}{\large Kareem Ibrahem\par}
+  \vspace{4pt}{\normalsize AARD project\par}
+  \vspace{13.4pt}{\small #2\quad$\cdot$\quad #3\par}
+  \endgroup}
+\renewenvironment{abstract}{%
+  \par\begingroup\small\setlength{\parskip}{0pt}%
+  \setlength{\leftskip}{25pt}\setlength{\rightskip}{25pt}%
+  \vspace{26pt}\noindent\textbf{Abstract.}\enspace\ignorespaces
+}{\par\endgroup\smallskip}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\hypersetup{pdftitle={AARD | Preservation, recovery and structured determinants},pdfauthor={Kareem Ibrahem},pdfsubject={Finite fields, Krylov maps, affine matrix spaces and Jacobi--Trudi determinants}}
+\setcounter{tocdepth}{1}
+\setlist{leftmargin=1.45em,topsep=3pt,itemsep=2pt,parsep=0pt}
+\setlist[itemize]{label=\textcolor{jade}{\small$\blacktriangleright$}}
+\renewcommand{\arraystretch}{1.16}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newtheorem{thm}{Theorem}[section]\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}\newtheorem{cor}[thm]{Corollary}
+\newtheorem{ex}[thm]{Example}\newtheorem{obs}[thm]{Observation}
+\newtheorem{ct}[thm]{Finite result}
+\newcommand{\F}{\mathbb F_q}\newcommand{\K}{\overline{\mathbb F}_q}
+\newcommand{\E}{\mathbb E}\newcommand{\PP}{\mathbb P}
+\newcommand{\GL}{\mathrm{GL}}\newcommand{\im}{\operatorname{im}}
+\newcommand{\rk}{\operatorname{rank}}\newcommand{\corank}{\operatorname{corank}}
+\newcommand{\spn}{\operatorname{span}}\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\oi}{\mathbf1}\newcommand{\OO}{\mathcal O}
+\newcommand{\gb}[2]{\genfrac{[}{]}{0pt}{}{#1}{#2}_q}
+\newcommand{\tagline}[1]{\par\nobreak\noindent{\footnotesize #1\par}\nobreak}
+\newcommand{\origin}[1]{\par\noindent{\small\textit{Source.} #1\par}}
+\newcommand{\aside}[2]{\par\smallskip\noindent{\small\textbf{#1.}\enspace #2\par}\smallskip}
+\newcommand{\ch}[2]{\section{#1}\markboth{#2}{}}
+\newcommand{\nxt}[1]{\subsection{#1}}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\lref}[1]{\textrm{#1}}
+\newcommand{\fn}[1]{{\small #1}}
+\begin{document}
+\opening{Preservation, recovery and structured determinants\\
+Finite fields, hidden symmetries and the limits of rank data}{Consolidated manuscript}{26 December 2026}
+\begin{abstract}
+A linear family can preserve every subspace generically while failing on a particular subspace at every rational parameter. We study the difference using subspace counts, determinants and symmetry. For a cyclic operator we give a Frobenius-orbit argument that classifies simultaneous preservation of $q-1$ subspaces. An unrestricted seed always exists for each such list exactly when at most one rational eigenvalue has a repeated root in the characteristic polynomial. For a cyclic seed the threshold is at most one rational eigenvalue of any multiplicity. Every list of at most $q-2$ subspaces admits a cyclic seed, with an explicit lower bound on its frequency. Repeating the construction on residual kernels gives optimal stack lengths.
+
+For a second problem, elimination of a random symmetric corner leaves an alternating form on the intersection of two subspaces. We derive a recurrence for the entire nullity distribution and prove strict monotonicity of the success probability in the alternating rank. We apply the calculation to the conditional laws of Jacobi--Trudi matrices and identify the term that persists when the offset depends on the exposed entries.
+
+The manuscript also reconstructs the kernel law, the prescribed Hankel-block count, the shifted-staircase formula, the reduction to prescribed windows and the shift-profile argument. Exact binary computations distinguish universal affine recovery from its coefficient tests. Counterexamples record what is lost under projection, averaging and passage to an algebraic closure.
+
+\end{abstract}
+\aside{Scope of the conclusions}{The results on cyclic operators concern a seed chosen for the specified subspaces. The general Anzis bound, its stronger prescribed-window version and the sign for the alternating self-conjugate family remain open in this manuscript.}
+\noindent{\small\textbf{Author statement.} Kareem Ibrahem used both OpenAI tools and Claude, Anthropic's AI model, extensively throughout AARD and takes responsibility for this work.\par}
+\par\noindent{\small\emph{Arithmetic Abstraction and Relational Discovery. Draft for independent review.}\par}
+\markboth{Guide to the manuscript}{}
+\begingroup
+\setlength{\parskip}{0pt}
+\tableofcontents
+\endgroup
+\clearpage
+\subsection*{How to read the evidence}
+\textbf{Proofs here} are given after the corresponding statements. The two main extensions are the rational-seed classification in \S\ref{sec:orbit} and the alternating-rank recurrence in \S\ref{sec:skew}. Their proofs stand independently of the numerical checks.
+
+\textbf{Recorded results} have specific proof locations in earlier AARD manuscripts. Their inclusion records the reported scope. The longer proofs and all historical certificates have not been independently rechecked here. \textbf{Finite results} specify the field, search space and decision rule. The final register indexes the historical R-labels, whose numbering includes observations, corrections and conditional arguments.
+
+\textbf{Notation.} Unless specified otherwise $q$ is a prime power, $F=\F$, $\bar F=\K$, $x=q^{-1}$, $[d]_q=(q^d-1)/(q-1)$, and $\gb nk$ counts $k$-spaces in $F^n$. Throughout,
+\[
+ B_d=\prod_{j=1}^d(1-q^{-j}),\qquad B_0=1 .
+\]
+A probability $Q$ or $P$ refers to success unless its event is displayed. The historical quantity $P(\lambda)$ for singularity is $1-Q(\lambda)$ here.
+\input{accounting}
+\input{orbits}
+\input{affine}
+\input{windows}
+\input{shifts}
+\input{corners}
+\input{limits}
+\input{register}
+\end{document}

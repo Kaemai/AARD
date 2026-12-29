@@ -1,0 +1,134 @@
+\ch{The geometry of a random symmetric corner}{Symmetric corners}\label{sec:skew}
+\tagline{GEOMETRIC EXTENSION II \quad / \quad ELIMINATION, INTERSECTION AND ALTERNATING RANK}
+Consider a square block matrix
+\[
+ G=\begin{pmatrix}M&B\\ C&D_0+S\end{pmatrix}
+\]
+with $M$ square and $S$ a uniform symmetric $r\times r$ matrix independent of the exposed blocks. All statements below include characteristic two. The alternating part of $T$ means $T-T^\mathsf T$, with zero diagonal. No division by two occurs.
+
+\begin{thm}[Reduction to an alternating form]\label{t:corner}
+Write $t=\corank M$, $\alpha=\dim(\ker M\cap\ker C)$ and $\beta=\dim(\ker M^\mathsf T\cap\ker B^\mathsf T)$. A positive $\alpha$ or $\beta$ forces singularity. Otherwise put
+\[
+ U=\{v:Bv\in\im M\},\quad W=(C\ker M)^\perp,\quad I=U\cap W .
+\]
+Both $U,W$ have dimension $d=r-t$. Choose linear lifts $My_v=-Bv$ on $U$. Set $T(w,v)=w^\mathsf T(D_0v+Cy_v)$ on $W\times U$ and $\Omega=(T-T^\mathsf T)|_{I\times I}$, where the subtraction is taken on $I$. The conditional nullity law depends only on $d$, $i=\dim I$ and $2a=\rk\Omega$.
+\end{thm}
+\begin{proof}
+A trapped right or left vector gives the first claim. Otherwise the projection of $B$ to $\operatorname{coker}M$ is onto and $C$ is injective on $\ker M$. In a solution of the first block equation write $y=y_v+y_0$, $y_0\in\ker M$. The second equation determines a unique $y_0$ exactly when $T(w,v)+w^\mathsf T Sv$ vanishes for every $w\in W$. This also shows independence of the lift.
+
+Choose a common initial basis of $I$, extend separately to bases of $W,U$, and complete their union to a basis of the corner space. The restriction of a symmetric form to $W\times U$ has just one constraint, symmetry on $I\times I$. Conversely every such restriction extends by filling the remaining entries symmetrically. All fibres have the same size. Thus the induced square is uniform subject to its leading $i$-square having alternating part $\Omega$. Simultaneous congruence on $I$ preserves nullity, and alternating forms of a given rank are congruent by successive extraction of hyperbolic pairs.
+\end{proof}
+
+\aside{The information that survives}{A Schur complement alone treats the invertible $M$ branch. The quotient by $C\ker M$ also handles singular $M$. The intersection $I$ records exactly where row and column restrictions still refer to the same coordinates.}
+
+\nxt{A recurrence for the entire nullity law}
+Let $F_{d,i,a}(z)=\E z^\nu$ for the square just described, with $\nu$ its right nullity, and put $P_{d,i,a}=F_{d,i,a}(0)$. Use $F_{0,0,0}=1$.
+\begin{thm}[Strict ordering by alternating rank]\label{t:skew}
+Whenever $2a+2\le i\le d$,
+\[
+ \boxed{\displaystyle
+ F_{d,i,a}(z)-F_{d,i,a+1}(z)
+ =q^{-2(d-i+1+a)}(1-z)(1-z/q)\,
+ F_{d-2,i-2,a}(z/q^2).}
+\]
+In particular $P_{d,i,a}>P_{d,i,a+1}$. The differences vanish at both $z=1$ and $z=q$.
+\end{thm}
+\begin{proof}
+Choose representatives of the alternating parts differing only by adding a hyperbolic pair in positions $i-1,i$. Delete position $i$ in both axes. The same random square $B_*$ of order $d-1$ remains, with alternating part of rank $2a$ on the first $i-1$ positions and $e_{i-1}$ in its radical. Let $k=\dim\ker B_*$. The bordering row and column are tied on the first $i-1$ entries, up to their fixed difference, and are independent elsewhere. The new diagonal is fresh.
+
+Project the row onto the dual of the right kernel and the column onto the dual of the left kernel. Each projection vanishes marginally with probability $q^{-k}$. The $2k$ joint equations have exactly $h$ dependencies, where $h$ is the dimension of the common left and right kernel supported on the first $i-1$ positions. Indeed a dependence must cancel both independent tails, then use opposite coefficients on the tied entries. With zero offset the joint probability is $q^{-2k+h}$. Adding the pair makes it zero precisely when a common vector has nonzero coordinate $i-1$. Otherwise it is unchanged.
+
+If neither projection vanishes, the new nullity is $k-1$. If exactly one vanishes it is $k$. If both vanish it is $k$ or $k+1$ with probabilities $1-q^{-1},q^{-1}$, by the diagonal. Hence the conditional difference is the change in joint probability times
+$z^{k-1}(1-z)(1-z/q)$. When $k=0$ it is zero.
+
+When the coordinate is nonzero on the common space there are $q^{h-1}$ common vectors normalized there to one. Replace $q^h$ times this event indicator by $q$ times their count. A possible normalized vector must lie in the radical, giving $q^{i-2-2a}$ choices. For each, vanishing on both sides costs $i-1+2(d-i)$ independent scalar constraints. By a simultaneous basis change on the first $i-1$ positions put this radical vector last there. Deleting its zero row and column leaves the uniform law of type $(d-2,i-2,a)$, with $k=1+\nu'$. Thus the scalar factor is
+$q\cdot q^{i-2-2a}\cdot q^{-(i-1)-2(d-i)}q^{-2}=q^{-2(d-i+1+a)}$.
+An invertible upper triangular completion exists for any fixed alternating part, proving strictness at zero.
+\end{proof}
+
+\nxt{A test for the direction of the conditional bias}
+Let $A$ now denote half the alternating rank produced by an exposed offset, and $A_0$ half the rank of a uniform alternating $i$-square. Work at fixed $d,i$ and with the symmetric increment independent after conditioning. Uniform alternating parts averaged over the fibres give a uniform $d$-square. Telescoping Theorem~\ref{t:skew} therefore gives
+\[
+ \E P_{d,i,A}-B_d
+ =\sum_{a=0}^{\lfloor i/2\rfloor-1}
+ q^{-2(d-i+1+a)}P_{d-2,i-2,a}
+ \bigl(\Pr(A\le a)-\Pr(A_0\le a)\bigr).
+\]
+Stochastic preference for lower alternating rank suffices for an improvement. This is a test on the exposed distribution. Symmetry of the random increment alone does not imply it.
+
+\textbf{A concrete pair.} For $d=i=2$, write $\delta=\oi_{\{\Omega=0\}}$. The two probabilities differ by $q^{-2}$ and the uniform alternating part is zero with probability $q^{-1}$. Therefore $P=B_2+x^2(\delta-x)$. For $q=2$ the symmetric fibre succeeds with probability $1/2$ and the other with $1/4$. Both have the same expected number of kernel lines.
+
+\begin{prop}[A border with an offset depending on the core]\label{p:border}
+Let $X$ be a uniform $d$-square subject to $X-X^\mathsf T=\Omega$ of rank $2a$. For a fixed function $f$ of $X$, independent uniform vector $y$ and scalar $s$, form
+$Y=\left(\begin{smallmatrix}X&y\\(y+f(X))^\mathsf T&s\end{smallmatrix}\right)$. Then
+\begin{align*}
+ \Pr(Y\text{ invertible})={}&P_{d+1,d,a}\\
+ &+q^{-d-1}\sum_{[v]\in\PP(\rad\Omega)}
+ \E\!\left[\oi_{\{\corank X=1\}}
+   \bigl(\oi_{\{v^\mathsf T f(X)=0\}}-q^{-1}\bigr)\mid Xv=0\right].
+\end{align*}
+\end{prop}
+\begin{proof}
+Compare with two independent borders. For invertible $X$ the diagonal settles success. For corank at least two success is impossible. At corank one the two border pairings must be nonzero. They are independent unless the left and right kernel lines coincide. Such a line lies in $\rad\Omega$, and for $v$ therein, $Xv=0$ also implies $v^\mathsf TX=0$. A fixed line costs $q^{-d}$ since a symmetric matrix sends $v\ne0$ uniformly to $F^d$. On coincidence the change from $(1-x)^2$ is $x(\oi_{\{v^\mathsf T f(X)=0\}}-x)$. Sum over the unique common line.
+\end{proof}
+
+In particular a nondegenerate alternating part removes the entire offset correction. For a degenerate part only a projective incidence statistic on its radical survives. This calculation permits an offset depending on $X$ but still needs an independent $y,s$.
+
+\nxt{Application to the alternating family}
+Put $n=5m$ as in the arm set in \S\ref{sec:shift}. Expose $h_1,\ldots,h_n$. The triangular coordinates
+\[
+ Z_d=\sum_{\ell=0}^d\psi_\ell h_{n+1+d-\ell},\qquad 0\le d\le n,
+\]
+are independent uniform. The contribution of the high symbols to $T_H(a,b)$ is $Z_{a+b-n}$ when $a+b\ge n$ and zero otherwise. Among sums of two elements of $A$, the three values $2n-6,2n-3,2n$ come only from the final two arms and legs $n-3,n$. Leaving their three symbols unexposed gives an independent symmetric corner of order two.
+
+With the notation of Theorem~\ref{t:corner}, $M$ is the preceding member. Put $\delta=\oi_{\{D_0-CM^{-1}B\ {\rm symmetric}\}}$ on $t=0$. Conditional success is
+\[
+ \begin{cases}
+ 0&\alpha+\beta>0,\\
+ B_{2-t}&\alpha=\beta=0,\quad t=1,2,\\
+ B_2+x^2(\delta-x)&t=0 .
+ \end{cases}
+\]
+In particular, with $p_j=\Pr(t=j)$ in this subsection and $U_j=\Pr(t=j,\alpha=\beta=0)$, the exact sign condition is
+\[
+ \boxed{\quad x^2\big(\Pr(t=0,\delta=1)-xp_0\big)+B_1 U_1+U_2
+       \ \ge\ B_k-B_2 p_0 .\quad}
+\]
+This form keeps the contribution of singular preceding squares. It is equivalent to the target, with no independence assumption on $\alpha,\beta,\delta$.
+
+\textbf{Why simply enlarging the corner fails.} Leaving six high symbols free and eliminating an invertible leading $(D-3)$-square produces [SD, \S3.5]
+\[
+ \begin{pmatrix}
+ g&z&y\\ z+a&r&s\\ y+c(g,z)&s+b(g,z)&t'
+ \end{pmatrix}
+\]
+where the six lower-case random entries $g,z,y,r,s,t'$ are fresh and independent, $a$ is fixed and $b,c$ are affine functions of $g,z$. The full alternating offset can depend on the symmetric variables. Proposition~\ref{p:border} applies to the top two-square with $f=(c,b)^\mathsf T$. When $a\ne0$ its radical is zero, so success is exactly $P_{3,2,1}=B_3-x^5(1-x)$. When $a=0$ the missing statistic is the correlation of $v^\mathsf T f(X)=0$ with a corank-one symmetric $X$ annihilating $v$. The assumption of an invertible leading square must also be removed by a separate branch.
+
+\origin{The order-two law recovers [SD, \S3]. The arbitrary-size reduction, rank recurrence and variable-border identity are derived here.}
+\nxt{Joint shift events as an incidence problem}
+The alternating rank in Theorem~\ref{t:corner} describes total nullity. A shortened kernel also has to remember a subspace. Here is a direct extension of the containment calculation to that situation.
+
+Let $P,F_0,\pi$ be fixed linear maps on a common vector space, with $F_0,\pi$ valued in $F^r$. Write $K=\ker P$ and $L_S=K\cap\ker(F_0+S\pi)$ for $S$ uniform symmetric. Let $J$ be any fixed subspace. For $X\le K$ put $u=\dim\pi X$. Denote by $\epsilon(X)$ the indicator of both conditions
+\[
+ F_0(X\cap\ker\pi)=0,\qquad
+ (\pi v)^\mathsf T F_0 w=(\pi w)^\mathsf T F_0 v\quad(v,w\in X).
+\]
+\begin{prop}[A test on the complete flag of observations]\label{p:flag}
+For any prescribed $J$ the joint law of $\dim L_S$ and $\dim(L_S\cap J)$ is obtained by summing, over $Y\le K$ of the required dimension and intersection dimension, the masses
+\[
+ \Pr(L_S=Y)=
+ \sum_{Y\le X\le K}\mu_{\dim X-\dim Y}\,\epsilon(X)\,
+                q^{-ru+\binom u2},\qquad u=\dim\pi X .
+\]
+The same formula works with several $J$'s or a nested flag.
+\end{prop}
+\begin{proof}
+To kill $X$, the prescribed value $S\pi v=-F_0 v$ must descend to $\pi X$, and the resulting bilinear data must be symmetric there. These are exactly the displayed conditions. In coordinates adapted to $\pi X$, with the symmetric matrix transformed by congruence, the first $u$ columns are specified. Their upper $u$-square is symmetric, leaving $ru-\binom u2$ independent conditions. All other entries can be filled symmetrically. Invert the containment probabilities as in Theorem~\ref{t:inv}. Each additional intersection is then read from $Y$.
+\end{proof}
+
+For the order-two application, let $A^-=A\setminus\{n-3,n\}$. Take $P$ to be the earlier hook rows, $\pi$ the projection to the final two coordinates and $F_0$ the last two rows with their three fresh symbols set to zero. The subspace from [SD, \S3.1] is
+\[
+ J=\left\{\sum_{b\in A^-}u_b(e_{b+5}-\psi_{b+5}e_0):
+     \sum_{b\in A^-}\psi_{b+\ell}u_b=0\ (1\le\ell\le4)\right\}.
+\]
+Under hook elimination $\nu_0=\dim L_S$ and $\nu_1=\dim(L_S\cap J)$. The formula therefore recovers both growth events after averaging over the exposed variables. It is exact but may enumerate an entire subspace lattice. Its advantage is identifying the compatibility conditions that a smaller invariant must preserve.

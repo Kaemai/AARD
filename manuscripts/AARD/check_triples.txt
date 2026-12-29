@@ -1,0 +1,1 @@
+Checked all 27 residual triples, degree frequencies {4: 27}

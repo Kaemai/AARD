@@ -1,0 +1,21 @@
+# Generated output
+build/
+.lake/
+__pycache__/
+*.py[cod]
+*.o
+*.olean
+*.ilean
+*.aux
+*.out
+*.toc
+*.log
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+.DS_Store
+Thumbs.db
+.env
+.env.*
+*.swp
+*~

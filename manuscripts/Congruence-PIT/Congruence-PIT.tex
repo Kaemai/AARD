@@ -1,0 +1,191 @@
+\input{style.tex}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\tr}{^{\mathsf T}}
+\newcommand{\itr}{^{-\mathsf T}}
+\newcommand{\rk}{\operatorname{rank}}
+\begin{document}
+\paper{Two-ended congruence tests for polynomial identities\\in affine matrix products}{Congruence tests for polynomial identities}
+\begin{abstract}
+An affine matrix product can represent a polynomial as a quadratic form in fresh endpoint variables. We test the form by consuming factors at either end. The left step solves a linear equation in a truncated polynomial ring. The right step admits singular factors. A coefficient rank bound on a single path suffices for deterministic white-box identity testing, and the algorithm finds such a path whenever one exists. In width two the bound can be two even when the full product has exponential coefficient rank in every linear coordinate system. Conversely, an explicit family of zero instances forces exponential rank on every path, at every center. A Lean proof verifies the algebraic decision rule and its path search over commutative rings.
+\end{abstract}
+
+\section{The testing problem}
+
+Let $A_1,\ldots,A_d$ be $w\times w$ matrices of affine forms in $Y=(Y_1,\ldots,Y_m)$ over a field $\FF$, with $d,w,m\geq1$. Let $C$ be an arbitrary constant square matrix of the same size. For a column $u$ of $w$ fresh variables, the question is whether
+\begin{equation}\label{eq:target}
+ f(u,Y)=u\tr A_1(Y)\cdots A_d(Y)C u
+\end{equation}
+vanishes formally in $\FF[u,Y]$. The matrices are given explicitly. The test makes no commutativity assumption on them.
+
+This presentation includes the usual scalar output of a layered algebraic branching program (ABP). Pad the intermediate dimensions to width $w$, identify a source $s$ and sink $r$, and take $C=e_r e_s\tr$. The coefficient of $u_s^2$ then extracts the $(s,r)$ entry of the product. To isolate this entry from all others, prepend the constant projection $e_s e_s\tr$. The resulting polynomial is precisely $u_s^2$ times the scalar output. The projection can always be consumed from the right.
+
+The algorithm works with a fixed variable order and a center $a\in\FF^m$. Both can be chosen arbitrarily, although they affect its cost. It seeks a path with small coefficient ranks. Known linear algebra for ordered branching programs \cite{RS,GKST} allows those ranks to be tested without expanding the polynomials. The question of which intermediate polynomials to represent is central here. A step on the left can cancel a step on the right before either long partial product is formed.
+
+\subsection{States and cost}
+
+Fix the order $Y_1,\ldots,Y_m$. At a cut $b$, put the coefficients of a polynomial $g$ into a matrix with rows indexed by monomials in the first $b$ variables and columns by monomials in the other variables. Write $\rho(g)$ for the maximum rank over $0\le b\le m$, including the two end cuts. In particular $\rho(0)=0$. A cut has rank at most $h$ exactly when $g$ is a sum of at most $h$ products of a polynomial on each side, by matrix factorization.
+
+Introduce a degree counter $t$ and write
+\[
+ R=\FF[Y,t]/(t^{d+1}),\qquad
+ F_i=A_i(a+tY)=H_i+tD_i(Y),\qquad H_i=A_i(a).
+\]
+Here $D_i$ is the homogeneous linear part of $A_i$. Define $L_i=F_1\cdots F_i$ and $S_j=F_{d-j+1}\cdots F_d$, with empty products equal to $I$. A path from $(0,0)$ increases $i$ or $j$ by one at a time until $i+j=d$. Increasing $i$ is permitted only if $H_{i+1}$ is invertible. Increasing $j$ is always permitted before termination. At a reachable position put
+\begin{equation}\label{eq:state}
+ W_{ij}=S_j C L_i\itr,\qquad
+ b(i,j)=\max_{0\le k\le d,\;1\le r,s\le w}\rho\big([t^k](W_{ij})_{rs}\big).
+\end{equation}
+Write $b_*$ for the minimum, over complete paths, of the maximum $b(i,j)$ along the path. The all-right path guarantees finiteness.
+
+\begin{theorem}\label{th:main}
+Given $a$, the variable order and an integer $B\ge1$, a deterministic algorithm decides whether $b_*\le B$. If so, it returns a path and decides whether \eqref{eq:target} vanishes identically. A bound on the number of field operations, including on failure, is
+\[
+ O\big((d+1)^4 m w^2 K^3\big),\qquad K=(w+w^2m)B.
+\]
+The cost over $\mathbb Q$ is polynomial in $m,w,d,B$ and the bit length of the input, including $a$.
+\end{theorem}
+
+Failure at a cap rules out all paths at that cap. It gives no verdict on the polynomial. Doubling $B$ gives a total cost polynomial in $m,w,d,\max(1,b_*)$. Section~\ref{sec:limits} proves that $b_*$ can grow exponentially on identities.
+
+\section{The algebra of a meeting point}
+
+Call a square matrix $U$ over a commutative ring alternating if $U_{ii}=0$ for every $i$ and $U_{ij}+U_{ji}=0$ for all $i,j$. Comparing coefficients shows that $u\tr Uu=0$ formally if and only if $U$ is alternating. This also holds if one interprets vanishing as equality at every vector over the ring. Indeed the basis vectors and their pairwise sums recover both conditions. The diagonal requirement matters in characteristic two, where the $1\times1$ matrix $(1)$ satisfies the opposite-entry equation.
+
+\begin{lemma}\label{lem:meeting}
+A state depends only on the two numbers of factors consumed. At every permitted meeting point $i+j=d$, equation~\eqref{eq:target} vanishes if and only if $W_{ij}$ is alternating over $R$.
+\end{lemma}
+\begin{proof}
+If $H_i$ is invertible then $F_i=H_i(I+tH_i^{-1}D_i)$ has an inverse given by a finite geometric series in $R$. From $W_{00}=C$ the two updates are
+\begin{equation}\label{eq:update}
+ W_{i+1,j}=W_{ij}F_{i+1}\itr,\qquad
+ W_{i,j+1}=F_{d-j}W_{ij}.
+\end{equation}
+These give \eqref{eq:state} by associativity. When the ends meet,
+\[
+ L_i W_{ij} L_i\tr=L_i S_j C.
+\]
+Congruence by an invertible matrix preserves and reflects the vanishing of a quadratic form, by the invertible change of variable $u\mapsto L_i\tr u$. The right side represents the original form after $Y\mapsto a+tY$. Its $t$-degree before reduction is at most $d$, so reduction loses no terms. If it vanishes, take the unique representative of degree at most $d$, set $t=1$, and undo the translation. The forward implication follows by substitution.
+\end{proof}
+
+\begin{example}
+Take $d=2$, $A_1=I+xE_{12}$, $A_2=E_{11}$ and $C=E_{12}$, where $E_{ij}$ is a matrix unit of size two. A left step is available at the origin, while $A_2$ is singular at every center. At $(1,1)$ one obtains
+$W=E_{12}-tx E_{11}$. The diagonal detects a defect in the shifted form in these coordinates. The original polynomial is $u_1u_2$, which is nonzero in every characteristic. Congruence preserves the verdict even when the individual coefficients change.
+\end{example}
+
+\Needspace{10\baselineskip}
+\section{Computing the path bound}
+
+\subsection{A rank calculation}
+
+An ordered coefficient program of width $h$ gives the coefficient at $(\alpha_1,\ldots,\alpha_m)$ by the matrix product $T_1(\alpha_1)\cdots T_m(\alpha_m)$ with scalar endpoints and all dimensions at most $h$. Each $\alpha_i$ ranges from $0$ to $d$. This is the coefficient description of a read-once oblivious ABP. The following form of the coefficient-space construction \cite{GKST} records the cost used here.
+
+\begin{lemma}\label{lem:compress}
+From a width-$h$ ordered program one can detect zero, compute every cut rank, and represent a nonzero table with precisely these cut dimensions in $O(m(d+1)h^3)$ field operations.
+\end{lemma}
+\begin{proof}
+At each cut retain a basis of actual prefix rows of the matrix product. Extend only a basis by each next exponent and keep independent rows. Linear dependence persists after multiplying by any fixed transition, proving sufficiency by induction. Run the reverse procedure for suffix columns. At a cut the pairing of the two bases has the same rank as the full coefficient table, since all rows and columns arise by linear combination and the basis pairing is a submatrix.
+
+If this rank is zero, the table is zero. Otherwise choose actual lists of prefixes $P_b$ and suffixes $Q_b$ giving an invertible full-rank submatrix $G_b=g[P_b,Q_b]$, where brackets denote coefficient extraction with the indicated row and column lists. The transition for exponent $e$ from cut $b$ to $b+1$ is
+\[
+ g[P_b e,Q_{b+1}]\,G_{b+1}^{-1}.
+\]
+These are the coordinates of the extended prefixes in the next prefix basis, since restriction to the chosen suffixes is injective on its row space. Start with the empty prefix and absorb the final one-by-one $G_m$ into the last transition. This recovers every coefficient. Each cut uses at most $(d+1)h$ candidate vectors of length at most $h$ per direction and $O(d+1)$ matrix operations of order at most $h$. Ordinary elimination and multiplication suffice.
+\end{proof}
+
+\subsection{A capped successor computation}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+For one move, write $W_k$ for the current matrix of $t^k$ coefficients and $V_k$ for its successor, with $W_{-1}=V_{-1}=0$. With $H+tD$ denoting the new factor, \eqref{eq:update} yields
+\begin{align*}
+ \text{left}\qquad V_k&=(W_k-V_{k-1}D\tr)H\itr,\\
+ \text{right}\qquad V_k&=HW_k+DW_{k-1}.
+\end{align*}
+Compute in increasing $k$. All entries are homogeneous of degree $k$ in $Y$ when nonzero. A scalar multiple of a table costs no extra width. Multiplication by $Y_s$ shifts the exponent read at position $s$ by one, setting the new zero-exponent transition to zero. No required coefficient is lost because the old degree is at most $d-1$.
+
+A left entry therefore sums at most $w+w^2m$ scaled or shifted programs. A right entry uses at most $w+wm$. Use a direct sum, apply Lemma~\ref{lem:compress} immediately and abandon this successor at the first rank above $B$. All programs entering each such sum have width at most $B$, including the already constructed entries of $V_{k-1}$. Hence $K$ bounds the temporary width even for a rejected step.
+
+Visit the triangular array in increasing $i+j$. Mark the origin. For each other position having a marked predecessor through a permitted edge, compute the successor from one such predecessor. Mark it and store a parent pointer precisely when the rank checks pass. The uniqueness in Lemma~\ref{lem:meeting} implies that a failed position cannot be rescued by using a different predecessor. Induction identifies the marked positions with those reachable below or at the cap. At any marked meeting point, check each diagonal and each sum of opposite entries coefficientwise by Lemma~\ref{lem:compress}. These final sums have width at most $2B\le K$. Lemma~\ref{lem:meeting} gives the decision, and tracing parent pointers gives the path.
+
+There are $O((d+1)^2)$ positions and at most $(d+1)w^2$ entry computations per position. Lemma~\ref{lem:compress} gives the asserted bound, which also absorbs evaluation and inversion of constant matrices.
+
+For rational data, clear a common denominator of all input coefficients, $H_i$, the available $H_i^{-1}$ and $C$. Its bit length is polynomial by the determinant formula for the inverse. Each actual coefficient in \eqref{eq:state} expands into terms with $O(d+1)$ scalar factors by the truncated geometric series, with a polynomial bound on the logarithm of the number of terms. Thus all actual coefficients have polynomial bit length. The transition matrices of Lemma~\ref{lem:compress} are ratios of minors of order at most $K$ in these coefficients. This choice resets the bit bound after each update. Intermediate prefix and suffix products have length at most $m$, and fraction-free elimination on their polynomial-size pairings has polynomial bit cost.
+\end{proof}
+
+\section{What cancellation changes}\label{sec:limits}
+
+We compare the path bound to the cost of retaining a complete product and then give an obstruction intrinsic to the path rule. The examples use $n\ge1$, $2n$ variables $y_0,\ldots,y_{2n-1}$, and forms
+\[
+ \lambda_i=\sum_{k=0}^{2n-1}\alpha_i^k y_k
+\]
+at distinct nodes $\alpha_i$. Take any field with sufficiently many nodes, for example $\mathbb Q$. The next argument uses the fixed-cut bound for multiples \cite{FSTW}. The companion manuscript \emph{Sharp width bounds for affine orbits of read-once oblivious branching programs} studies the sharp width question for the same products. We include the argument here because a cut may also contain fresh endpoint variables.
+
+\begin{lemma}\label{lem:product}
+In any ordered linear coordinates, every nonzero polynomial divisible by $3n$ distinct members of this list has coefficient rank at least $2^n$ at some cut. Extra variables and affine changes of coordinates are allowed.
+\end{lemma}
+\begin{proof}
+Let $E$ be the $2n$-dimensional space of the linear parts of the original forms in the new coordinates. Cut at the first prefix where the left projection of $E$ has dimension $n$. The right projection has dimension at least $n$. After $k<n$ choices independent on both sides, the inverse images in $E$ of the two projected spans each have dimension at most $n+k$. By Vandermonde independence, each contains at most $n+k$ list members. Both contain all $k$ previous choices, so their union excludes at most $2n+k<3n$ members. This gives $n$ choices.
+
+Separate invertible affine changes within the two sides turn the selected factors into $U_i+V_i$. Such changes preserve cut rank by the separated-product characterization. Over an extension take independent indeterminates $s_{i,0},s_{i,1}$. Index rows and columns by binary strings $a,b$ of length $n$ and evaluate at $U_i=s_{i,a_i}$ and $V_i=-s_{i,b_i}$, using further independent indeterminates for unused coordinates. Agreement in any bit kills an entry. For complementary strings all evaluation coordinates are algebraically independent up to signs, so the entry is nonzero. This matrix has rank $2^n$. Evaluation on opposite sides cannot increase cut rank.
+\end{proof}
+
+\subsection{A width-two separation}
+
+\begin{proposition}\label{prop:easy}
+There are width-two identities with $b_*\le2$ whose all-right path has cost at least $2^n$ in every ordered linear coordinate system, at the specified center.
+\end{proposition}
+\begin{proof}
+Let $d=12n+8$, $A_i=\operatorname{diag}(\lambda_i,\lambda_{d+1-i})$ and
+$C=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$.
+The product is scalar, so the quadratic form vanishes. At $a=(1,0,\ldots,0)$ all constant matrices are $I$. Consume a right factor and then a left factor repeatedly. Since $F_{d+1-i} C=C F_i\tr$, each pair restores $C$. Between pairs the coefficients are constant or linear, hence have cut rank at most two in every order. On the all-right path, an entry at the meeting point has top coefficient $\prod_i\lambda_i$, to which Lemma~\ref{lem:product} applies.
+\end{proof}
+
+One might try to avoid the all-right cost by choosing a binary tree of positions. The following statement concerns a precise version of that strategy. Before commuting the variables, regard \eqref{eq:target} in Proposition~\ref{prop:easy} as a tensor of $d+2$ slots, one per layer and one per endpoint. At a node with leaf set $I$, commute just the slots in $I$. Contract every outside slot by a linear functional on its space of forms. Measure the node by the maximum $\rho$ of the resulting polynomial as these functionals vary. This lower bounds the rank needed if outside words are retained as a separate column index, since contraction combines those columns linearly.
+
+\begin{proposition}
+For the same width-two family, every full binary tree on the $d+2$ slots has a node with the preceding measure at least $2^n$. Each node may choose its own ordered linear coordinates.
+\end{proposition}
+\begin{proof}
+Starting from the root, follow the larger child until reaching a node of size at most $(d+2)/2$. Its size exceeds $(d+2)/4$. It therefore contains at least $3n$ matrix slots and omits some matrix slot $j$. Because $d$ is even, $\lambda_j$ and $\lambda_{d+1-j}$ are distinct and linearly independent. Choose a functional at $j$ taking these forms to $1$ and $0$ respectively. At every other outside matrix slot, take the coefficient of $y_0$. If either endpoint is outside, select $u_1$ at the first endpoint or $u_2$ at the last, as applicable. Only the first diagonal branch survives. Its nonzero polynomial contains one distinct $\lambda_i$ for every retained matrix slot, together with any retained endpoint factors. Lemma~\ref{lem:product} finishes the proof.
+\end{proof}
+
+\subsection{An obstruction at every center}
+
+\begin{proposition}\label{prop:hard}
+For $N=3n$ there is a width-$2(N+1)$ affine product of length $2N$ representing an identity with $b_*\ge2^n$ for every center and every ordered linear coordinate system.
+\end{proposition}
+\begin{proof}
+Put $r=N+1$ and $H_i^{\pm}=I_r\pm\lambda_i E_{i,i+1}$. Form the two blocks
+\[
+ J=H_N^-\cdots H_1^-,\qquad Q=H_1^+\cdots H_N^+.
+\]
+Every $H_i^-$ inverts $H_i^+$ since $E_{i,i+1}^2=0$. Use the factors of $J$ followed by those of $Q$, adjoining a dummy block $I_r$ to each factor, and take
+$C=\left(\begin{smallmatrix}0&I_r\\-I_r&0\end{smallmatrix}\right)$.
+The full product is $I_{2r}$, so the form vanishes.
+
+Along any path one coordinate first reaches $N$ at or before the meeting point. If $i=N$, the lower left block of $S_j C L_i\itr$ is $-Q(a+tY)\tr$. If $j=N$, the upper right block is $Q(a+tY)$. The $(1,r)$ entry of $Q$ is $\prod_{i=1}^N\lambda_i$, since an advance at every factor is required. Its degree-$N$ coefficient after translation is the same product of linear forms, independently of $a$. Apply Lemma~\ref{lem:product}.
+\end{proof}
+
+The second family has a short direct cancellation proof. Its lower bound concerns the rule in \eqref{eq:update}. It supplies no lower bound for general identity testing.
+
+\Needspace{30\baselineskip}
+\section{Verification boundary}
+
+The proposition in \texttt{Statement.lean} is \texttt{TwoEnd.Correctness}. Its proof is the theorem \texttt{TwoEnd.main} in \texttt{Verification.lean}. The matrix statement ranges over commutative rings with decidable equality. The input supplies a two-sided inverse for each factor enabled on the left. A Boolean predicate on state matrices specifies admissibility. With the finite test of diagonal and opposite entries, the search returns no answer exactly when there is no admissible path. Whenever it returns a Boolean, the result is true exactly when the formal quadratic polynomial in \texttt{MvPolynomial} vanishes.
+
+In the code, \texttt{form} sends $W$ to $(x,y)\mapsto y\tr W x$, and \texttt{action} applies the transpose of a layer. The proof of \texttt{transport} identifies the state after arbitrary interleavings. The reference recursion tries paths without sharing. The uniqueness proof permits the triangular array in Theorem~\ref{th:main}. The substitution into $R$, the coefficient-program construction, the complexity bounds and the two families of examples are proved in this manuscript. They lie outside the Lean theorem. The result leaves unrestricted polynomial-time commutative PIT open.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{RS} R. Raz and A. Shpilka.
+Deterministic polynomial identity testing in non-commutative models.
+\emph{19th IEEE Annual Conference on Computational Complexity}, 215--222, 2004.
+\href{https://doi.org/10.1109/CCC.2004.1313845}{doi:10.1109/CCC.2004.1313845}.
+\bibitem{GKST} R. Gurjar, A. Korwar, N. Saxena and T. Thierauf.
+Deterministic identity testing for sum of read-once oblivious arithmetic branching programs.
+\emph{CCC 2015}, LIPIcs 33, 323--346.
+\href{https://doi.org/10.4230/LIPIcs.CCC.2015.323}{doi:10.4230/LIPIcs.CCC.2015.323}.
+\bibitem{FSTW} M. A. Forbes, A. Shpilka, I. Tzameret and A. Wigderson.
+Proof complexity lower bounds from algebraic circuit complexity.
+\emph{Theory of Computing} 17(10), 1--88, 2021.
+\href{https://doi.org/10.4086/toc.2021.v017a010}{doi:10.4086/toc.2021.v017a010}.
+\end{thebibliography}
+\end{document}

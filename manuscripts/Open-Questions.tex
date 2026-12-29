@@ -1,0 +1,59 @@
+\input{Review-Style.tex}
+\begin{document}
+\reviewhead{SCOPE NOTE\quad / \quad 1 OF 2}{Open Questions and Remaining Cases}{Finite-field combinatorics}
+\noindent These targets describe the six project manuscripts in this release. A written proof can settle a mathematical case even when the corresponding Lean project verifies only part of the argument. The labels describe the arguments in this collection and make no claim of priority.
+
+\topic{Anzis conjecture 5.10}{Partially closed}
+\key{Question.} For every prime power $q$ and partition $\lambda=(\lambda_1,\ldots,\lambda_k)$ with $k$ positive parts, take independent uniform $h_i\in\mathbb F_q$ for $i>0$, with $h_0=1$ and $h_i=0$ for $i<0$. Repeated indices use the same symbol. The conjecture asks whether the following bound always holds.
+\[
+ Q(\lambda):=\Pr\!\left[\det(h_{\lambda_i-i+j})_{i,j=1}^k\ne0\right]\ \ge\
+ B_k,\qquad B_j:=\prod_{s=1}^{j}(1-q^{-s}),\quad B_0=1.
+\]
+\key{Covered.} Theorem 1 gives an exact answer for all $\lambda_i=p+(k-i)n$, with $k,p\ge1$ and $n\ge0$, and for the conjugate shape $\lambda'$. With $b=\min(k,n+1)$,
+\[
+ Q(\lambda)=Q(\lambda')=
+ \begin{cases} B_b & \text{if }p\ge b,\\ B_{b-1}&\text{if }p<b.\end{cases}
+\]
+This includes the shifted and block staircase conjectures of Blasiak, Dwivedi and Grinberg (3.3 and 5.3). Both are closed in the manuscript.
+\note{\key{Remaining target.} Prove the bound uniformly, or find a counterexample, when $k\le\lambda_1$ and neither $\lambda$ nor $\lambda'$ has constant consecutive differences. This reduction suffices because conjugation preserves $Q$ and $B_j$ decreases with $j$. It suffices to use the shape with fewer parts.}
+\smallskip
+
+\key{How to read the remaining family.} For example, $(6,3,3,2,1)$ and its conjugate $(5,4,3,1,1,1)$ both have unequal gaps. They illustrate the limit of Theorem 1. Other results cover some individual shapes and families. The target is a uniform statement for all shapes and field sizes.
+
+\citepaper{Anzis manuscript, Theorems 1--2 and \S\S5--6.\quad
+\href{https://arxiv.org/abs/1611.00216}{Anzis et al., Conj.\ 5.10}\quad$\cdot$\quad
+\href{https://arxiv.org/abs/2302.07239}{Blasiak et al., Conjs.\ 3.3 and 5.3}}
+
+\topic{Ram problem 2.8}{Partially closed}
+\key{Covered.} Order the similarity types of partial linear maps on a fixed $n$-dimensional space over $\mathbb F_q$ by restriction. The paper decides comparability, constructs the coordinatewise least chain and counts flags by descents. It gives the ordinary M\"obius function and proves shellability of the order complex of every open interval of length at least two.
+
+\key{Why partial?} Ram asks for a study of the poset. This is an open-ended question without a specified list of properties to establish. No dimension, field size or interval remains exceptional in the stated theorems. The width of the full poset and the classification of maximum antichains are separate questions. They are outside this paper and do not count as gaps in its proofs.
+
+\citepaper{Ram order manuscript, Theorems 2, 3 and 6 and Corollary 4.\quad
+\href{https://arxiv.org/abs/2606.27497}{Ram, Problem 2.8}}
+\newpage
+\reviewhead{SCOPE NOTE\quad / \quad 2 OF 2}{Deterministic polynomial time}{Edmonds and identity testing}
+\topic{Edmonds' problem}{Partially closed}
+\key{Question.} Given an arbitrary affine pencil $M(x)=A_0+\sum_{i=1}^m x_i A_i$ over a field $F$ in commuting variables, compute $\operatorname{rank}_{F(x)} M(x)$ deterministically in polynomial time. For a square pencil the corresponding decision asks if the determinant is the zero polynomial.
+
+\key{Covered.} Theorem 2 returns the formal rank, a largest nonzero minor and a witness, allowing field extensions. On each call let \(c_i\) count the coordinate rows selected from block \(i\) in a basis minimizing \(\sum_i c_i^2\). A polynomial bound on \(\prod_{c_i>d}(1+c_i)\) suffices at fixed threshold \(d\), using a bounded-rank solver. The \(d=1\) argument is self-contained.
+
+\key{A second criterion.} Theorem 11 compares the response dimension \(r\) with the Krylov rank \(k\) at a specified direction. If \(r-k\le s\), Hasse coefficients through order \(s(s+1)/2\) span the response. Proposition 12 certifies the space by polynomial identities. A fixed gap on every necessary call suffices.
+
+\note{\key{Remaining target.} Give a deterministic polynomial bound for all pencils. A failed gap test rules out just that seed and budget. A large interpolation factor gives no lower bound on other algorithms.}
+
+\citepaper{Edmonds manuscript, Theorems 1--2 and 11, Proposition 12 and \S12.13. Lean checks the stated algebraic implications, including certificate soundness. The uniform degree and cost bounds are written proofs.}
+
+\topic{Polynomial identity testing (PIT)}{Partially closed}
+\key{Question.} For explicitly given affine matrix factors $A_i(Y)$, a constant matrix $C$ and fresh variables $u$, decide whether $u^{\mathsf T}A_1(Y)\cdots A_d(Y)Cu$ vanishes identically. The representation includes scalar outputs of layered algebraic branching programs.
+
+\key{Covered.} Fix a center and variable order. Let $b_*$ be the smallest possible peak coefficient cut rank over legal paths consuming factors from either end. Theorem 1 tests whether $b_*\le B$ and, if so, decides the identity. A failed cap proves only $b_*>B$. Doubling the cap gives a decision in time polynomial in the input dimensions and $\max(1,b_*)$.
+
+\key{A proven limitation.} Proposition 8 gives zero instances over fields with enough distinct nodes, including $\mathbb Q$, with $2n$ variables in $Y$, length $6n$ and width $6n+2$. Every center and ordered linear coordinate system has $b_*\ge2^n$. Changing the center or reordering variables cannot guarantee a polynomial cap.
+
+\note{\key{Remaining target.} Obtain a deterministic polynomial-time identity test for arbitrary such products without a small-rank promise. General commutative arithmetic circuit PIT is a further question. The lower bound concerns this path rule alone.}
+
+\citepaper{PIT manuscript, Theorem 1, Proposition 8 and \S5.\quad Lean checks the abstract path search and formal quadratic decision. The complexity and example are written proofs.}
+\vfill
+\signature
+\end{document}

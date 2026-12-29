@@ -1,0 +1,14 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Checking Statement.lean
+Checking ARV.lean
+'Anzis.extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Grid.lean
+Checking Observe.lean
+Checking Match.lean
+Checking Stair.lean
+Checking Verification.lean
+'Anzis.generalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Anzis.conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Anzis.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Anzis.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS. All local sources rebuilt. Axiom reports accepted.

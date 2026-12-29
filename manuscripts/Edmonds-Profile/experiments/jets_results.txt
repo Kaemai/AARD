@@ -1,0 +1,14 @@
+Seed 147281. 500 systems over F2,F3,F5,F7. Independent homogeneous expansion.
+true gaps [(0, 134), (1, 84), (2, 88), (3, 53), (4, 53), (5, 37), (6, 33), (7, 18)]
+s, certified, dimension rejection, inconsistent certificate
+0 134 0 366
+1 218 250 32
+2 306 194 0
+All 4096 F2 systems, labels (1,1,2), two seeds, s=1. Rejected, accepted: [1152, 7040]
+m,b,c=(3, 1, 2) n=9 k=3 r=4 checked over F2,F3,F5
+m,b,c=(4, 3, 3) n=24 k=12 r=13 checked over F2,F3,F5
+m,b,c=(8, 4, 4) n=64 k=32 r=33 checked over F2,F3,F5
+m,b,c=(8, 7, 3) n=80 k=56 r=57 checked over F2,F3,F5
+m,b,c=(12, 8, 4) n=144 k=96 r=97 checked over F2,F3,F5
+64 states over F5. Constant multiplier rejected, affine multiplier verified.
+PASS

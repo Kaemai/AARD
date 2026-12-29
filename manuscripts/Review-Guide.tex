@@ -1,0 +1,57 @@
+\input{Review-Style.tex}
+\newcommand{\finding}[2]{\par\addvspace{7pt}\noindent\textbf{\textcolor{ink}{#1}}\enspace #2\par}
+\newcommand{\ruleheading}[1]{\par\addvspace{8pt}\noindent{\sffamily\bfseries\color{accent}\large #1}\par\vspace{2pt}{\color{ruleink}\hrule height .6pt}\vspace{1pt}}
+\begin{document}
+\reviewhead{AARD\quad / \quad RESEARCH BRIEF}{Main findings and open problems}{Six manuscripts and a project overview}
+\noindent\textbf{The Anzis paper settles two staircase conjectures.} The collection also gives a formula for counting restrictions of partial linear maps and an exponential width lower bound that survives every invertible affine change of variables. The general Anzis inequality, Edmonds' problem and unrestricted identity testing remain open here.
+
+\ruleheading{Closed in the manuscripts}
+\finding{Shifted and block staircases.}{Conjectures 3.3 and 5.3 of Blasiak, Dwivedi and Grinberg concern a staircase and its conjugate. For \(d\ge 2\), a staircase with step \(d-1\), \(k\ge d\) parts and last part \(p\ge d\) has invertibility probability \(\prod_{i=1}^{d}(1-q^{-i})\) over \(\mathbb F_q\). Its conjugate has the same probability. The proof also gives all three probabilities obtained by prescribing an entire first row of independent Hankel blocks.}
+\finding{Ram's Problem 2.7.}{A quotient of two integer determinants counts restrictions of a partial linear map to a prescribed similarity type. The formula permits proper domains for both types and works over every finite field.}
+\finding{Affine width.}{For every field there is an explicit degree-\(3n\) polynomial in \(2n\) variables whose nonzero multiples require width at least \(2^n\) in every variable order after any invertible affine change. The model is a read-once oblivious algebraic branching program (ROABP).}
+
+\ruleheading{Partial results and the remaining questions}
+\finding{Anzis, Conjecture 5.10.}{The general bound holds for arithmetic progressions and their conjugates. The open target is one proof for every partition and every finite field, or a counterexample.}
+\finding{Edmonds' problem.}{The algorithm computes formal rank, a maximum nonzero minor and a witness. Polynomial cost follows from either a polynomial bound on the profile factor or a bounded Krylov gap for a supplied direction on each call. A deterministic polynomial bound for arbitrary pencils remains open.}
+\finding{Polynomial identity testing.}{A two-ended search gives a deterministic polynomial-time test when path rank is polynomially bounded. Some zero products force exponential path rank. The unrestricted polynomial-time test remains open.}
+\finding{Ram's Problem 2.8.}{Comparability, least chains, shellings and flag counts are settled in the stated ranges. The broader request to study the restriction order is open-ended.}
+
+\note{\key{Application result}\enspace In a 64-state system with one input, reordering the gains lowers the smallest calibration field from nine elements to four. Over \(\mathbb F_4\), the attainable dimension rises from 32 to 64. The determinant and terminal transfer stay fixed.}
+\vfill
+{\footnotesize\color{quiet}Status describes the arguments in this collection. It does not establish priority, peer review or complete formal verification. The next page gives the scope of each check.\par}
+\signature
+\clearpage
+\reviewhead{AARD\quad / \quad VERIFICATION GUIDE}{What the evidence covers}{Lean 4.19.0 and Mathlib 4.19.0}
+\noindent Each of the six Lean projects includes \texttt{Statement.lean} and an entry theorem in \texttt{Verification.lean}. The dependencies of the named declarations are recorded in the project's \texttt{Lean-check.txt}. The proofs in the papers extend beyond the Lean statements.
+
+\begingroup\small
+\setlength{\tabcolsep}{4.1pt}
+\renewcommand{\arraystretch}{1.11}
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}L{.245\linewidth}L{.345\linewidth}L{.364\linewidth}@{}}
+\toprule
+\key{Entry point}&\key{Checked in Lean}&\key{Written arguments}\\
+\midrule
+\key{Anzis}\newline\code{Anzis.main}&Exact count and bound when \(1\le d\le k,\ p\ge d\), with extension and conditional counts.&Conjugation, other parameter ranges and the full first-row trichotomy.\\
+\rowgap
+\key{Edmonds}\newline\code{Edmonds.main}&Pivot transfer, selected profile and grid implications, response differences and certificate soundness.&Basis construction, jet and degree bounds, field-size laws, examples and total cost.\\
+\rowgap
+\key{Identity testing}\newline\code{TwoEnd.main}&Two-ended search, absence of an admissible path and the quadratic verdict under the given hypotheses.&Truncation, coefficient representation, running time and the exponential example.\\
+\rowgap
+\key{Ram 2.7}\newline\code{Restrictions.main}&Quotient under factorization and triangularity hypotheses, plus the fibre equivalence.&Verification of hypotheses, exponents, polynomiality and cost.\\
+\rowgap
+\key{Ram 2.8}\newline\code{RestrictionOrder.main}&Local moves, forced prefixes, a shelling criterion and flag inversion.&Realization of the covers and application to intervals.\\
+\rowgap
+\key{Affine ROABPs}\newline\code{Orbits.main}&Selection at \(3n\) factors, the matched-product cut bound and its transport.&Passage to branching programs, sharpness for split products and descent to small fields.\\
+\bottomrule
+\end{tabular*}\par\endgroup
+\ruleheading{The AARD overview}
+\noindent Arithmetic Abstraction and Relational Discovery includes a classification for cyclic operators. A common cyclic seed exists for every prescribed list of \(q-2\) subspaces. For lists of \(q-1\), this holds exactly when the operator has at most one distinct eigenvalue in \(\mathbb F_q\). The seed may depend on the list. This is a written proof. The overview distinguishes new arguments, historical results and finite checks.
+
+\ruleheading{How to reproduce the checks}
+\noindent From the repository root, run \texttt{cd manuscripts}. Use \texttt{bash check-all.sh} to rebuild the 21 Lean source files across six projects and \texttt{bash check-finite.sh} for the numerical checks. For a short independent test, run the following command in the same directory.
+\par\smallskip
+\noindent\texttt{python3 Edmonds-Profile/experiments/audit.py}\par
+\noindent The sample checks 97,920 scalar coefficients and rejects a deliberately altered certificate. The general proof and this finite test serve different purposes. See \textit{Open Questions and Remaining Cases} for the mathematical targets.
+\vfill
+\signature
+\end{document}

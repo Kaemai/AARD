@@ -1,0 +1,21 @@
+Same state equations and gain counts, m=h=8, F4
+Interleaved labels (one-based): 153776227186116438787731332455846728264283645455631584
+All rank pairs are [equal input, u only].
+grouped attainable dimensions [9, 32]
+  equal design: 9 settings, ranks [9, 9], 36 monomials, 524 prefix probes, widths [4, 11, 15, 19, 23, 27, 31, 35]
+  u only design: 32 settings, ranks [9, 32], 252 monomials, 956 prefix probes, widths [3, 10, 27, 36, 45, 54, 63, 72]
+cyclic attainable dimensions [9, 38]
+  equal design: 9 settings, ranks [9, 9], 36 monomials, 524 prefix probes, widths [4, 11, 15, 19, 23, 27, 31, 35]
+  u only design: 38 settings, ranks [9, 38], 171 monomials, 796 prefix probes, widths [3, 10, 21, 29, 37, 45, 53, 61]
+interleaved attainable dimensions [9, 64]
+  equal design: 9 settings, ranks [9, 9], 36 monomials, 524 prefix probes, widths [4, 11, 15, 19, 23, 27, 31, 35]
+  u only design: 64 settings, ranks [9, 64], 253 monomials, 2188 prefix probes, widths [3, 10, 30, 71, 111, 147, 174, 202]
+Same 64 settings over F4, directly solving both drives
+  grouped: 64 regular, ranks [9, 27]
+  cyclic: 64 regular, ranks [9, 31]
+  interleaved: 64 regular, ranks [9, 64]
+Extra permutations: seed 348175, first label 1, three trials per triple
+m in 3,4,5. h in 3,5. q in 2,3,4,5,8,9,16,101.
+144 trials, 288 minimum designs, 2676 settings with both inputs
+54 full-grid comparisons, 5112 field settings
+PASS

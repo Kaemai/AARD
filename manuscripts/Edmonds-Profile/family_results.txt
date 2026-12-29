@@ -1,0 +1,70 @@
+m=6  N=12  single word (3, 4, 5, 6)
+  F_2  exhaustive    direction ranks [6, 5, 4, 5, 4, 3]    sum(d_i-1)=21
+    r=7  g=6  k=1    widths [2, 2, 1, 1, 1, 1]    profile from d=0 [7, 1, 0]
+    direction tests 63, min rank 3    affine tests 64, min rank 9, full rank 0
+  F_3  exhaustive    direction ranks [6, 5, 4, 5, 4, 3]    sum(d_i-1)=21
+    r=7  g=6  k=1    widths [2, 2, 1, 1, 1, 1]    profile from d=0 [7, 1, 0]
+    direction tests 364, min rank 3    affine tests 729, min rank 9, full rank 44
+  F_5  sampled    direction ranks [6, 5, 4, 5, 4, 3]    sum(d_i-1)=21
+    r=7  g=6  k=1    widths [2, 2, 1, 1, 1, 1]    profile from d=0 [7, 1, 0]
+    direction tests 64, min rank 8    affine tests 256, min rank 10, full rank 129
+
+m=6  N=16  double word (3, 4, 5, 6, 3, 4, 5, 6)
+  F_2  exhaustive    direction ranks [6, 5, 5, 6, 5, 4]    sum(d_i-1)=25
+    r=11  g=6  k=5    widths [2, 2, 2, 2, 2, 2]    profile from d=0 [11, 5, 0]
+    direction tests 63, min rank 4    affine tests 64, min rank 13, full rank 0
+  F_3  exhaustive    direction ranks [6, 5, 5, 6, 5, 4]    sum(d_i-1)=25
+    r=11  g=6  k=5    widths [2, 2, 2, 2, 2, 2]    profile from d=0 [11, 5, 0]
+    direction tests 364, min rank 4    affine tests 729, min rank 13, full rank 44
+  F_5  sampled    direction ranks [6, 5, 5, 6, 5, 4]    sum(d_i-1)=25
+    r=11  g=6  k=5    widths [2, 2, 2, 2, 2, 2]    profile from d=0 [11, 5, 0]
+    direction tests 64, min rank 9    affine tests 256, min rank 14, full rank 137
+
+m=6  N=15  mixed word (3, 4, 5, 3, 4, 3, 6)
+  F_2  exhaustive    direction ranks [6, 5, 6, 6, 4, 3]    sum(d_i-1)=24
+    r=10  g=6  k=4    widths [2, 2, 3, 2, 1, 1]    profile from d=0 [10, 4, 1, 0]
+    direction tests 63, min rank 3    affine tests 64, min rank 12, full rank 0
+  F_3  exhaustive    direction ranks [6, 5, 6, 6, 4, 3]    sum(d_i-1)=24
+    r=10  g=6  k=4    widths [2, 2, 3, 2, 1, 1]    profile from d=0 [10, 4, 1, 0]
+    direction tests 364, min rank 3    affine tests 729, min rank 12, full rank 44
+  F_5  sampled    direction ranks [6, 5, 6, 6, 4, 3]    sum(d_i-1)=24
+    r=10  g=6  k=4    widths [2, 2, 3, 2, 1, 1]    profile from d=0 [10, 4, 1, 0]
+    direction tests 64, min rank 8    affine tests 256, min rank 12, full rank 131
+
+m=8  N=16  single word (3, 4, 5, 6, 7, 8)
+  F_2  exhaustive    direction ranks [8, 7, 5, 5, 7, 6, 5, 4]    sum(d_i-1)=39
+    r=9  g=8  k=1    widths [2, 2, 1, 1, 1, 1, 1, 1]    profile from d=0 [9, 1, 0]
+    direction tests 255, min rank 4    affine tests 256, min rank 12, full rank 0
+  F_3  exhaustive    direction ranks [8, 7, 5, 5, 7, 6, 5, 4]    sum(d_i-1)=39
+    r=9  g=8  k=1    widths [2, 2, 1, 1, 1, 1, 1, 1]    profile from d=0 [9, 1, 0]
+    direction tests 3280, min rank 4    affine tests 6561, min rank 12, full rank 164
+  F_5  sampled    direction ranks [8, 7, 5, 5, 7, 6, 5, 4]    sum(d_i-1)=39
+    r=9  g=8  k=1    widths [2, 2, 1, 1, 1, 1, 1, 1]    profile from d=0 [9, 1, 0]
+    direction tests 64, min rank 10    affine tests 256, min rank 14, full rank 108
+
+m=8  N=22  double word (3, 4, 5, 6, 7, 8, 3, 4, 5, 6, 7, 8)
+  F_2  exhaustive    direction ranks [8, 7, 6, 6, 8, 7, 6, 5]    sum(d_i-1)=45
+    r=15  g=8  k=7    widths [2, 2, 2, 2, 2, 2, 2, 2]    profile from d=0 [15, 7, 0]
+    direction tests 255, min rank 5    affine tests 256, min rank 18, full rank 0
+  F_3  exhaustive    direction ranks [8, 7, 6, 6, 8, 7, 6, 5]    sum(d_i-1)=45
+    r=15  g=8  k=7    widths [2, 2, 2, 2, 2, 2, 2, 2]    profile from d=0 [15, 7, 0]
+    direction tests 3280, min rank 5    affine tests 6561, min rank 18, full rank 164
+  F_5  sampled    direction ranks [8, 7, 6, 6, 8, 7, 6, 5]    sum(d_i-1)=45
+    r=15  g=8  k=7    widths [2, 2, 2, 2, 2, 2, 2, 2]    profile from d=0 [15, 7, 0]
+    direction tests 64, min rank 14    affine tests 256, min rank 20, full rank 125
+
+m=8  N=19  mixed word (3, 4, 5, 6, 7, 3, 4, 3, 8)
+  F_2  exhaustive    direction ranks [8, 7, 7, 6, 7, 6, 5, 4]    sum(d_i-1)=42
+    r=12  g=8  k=4    widths [2, 2, 3, 2, 1, 1, 1, 1]    profile from d=0 [12, 4, 1, 0]
+    direction tests 255, min rank 4    affine tests 256, min rank 15, full rank 0
+  F_3  exhaustive    direction ranks [8, 7, 7, 6, 7, 6, 5, 4]    sum(d_i-1)=42
+    r=12  g=8  k=4    widths [2, 2, 3, 2, 1, 1, 1, 1]    profile from d=0 [12, 4, 1, 0]
+    direction tests 3280, min rank 4    affine tests 6561, min rank 15, full rank 164
+  F_5  sampled    direction ranks [8, 7, 7, 6, 7, 6, 5, 4]    sum(d_i-1)=42
+    r=12  g=8  k=4    widths [2, 2, 3, 2, 1, 1, 1, 1]    profile from d=0 [12, 4, 1, 0]
+    direction tests 64, min rank 12    affine tests 256, min rank 17, full rank 117
+
+F_2: 954 direction tests and 960 affine determinant tests
+F_3: 10932 direction tests and 21870 affine determinant tests
+F_5: 384 direction tests and 1536 affine determinant tests
+PASS

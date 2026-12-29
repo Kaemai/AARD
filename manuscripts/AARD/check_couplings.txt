@@ -1,0 +1,12 @@
+Two-copy translates: 268435456, low degree 66850, degree 2 1023, degree 3 65827, distinct nonzero cubics 1023
+pair 3 3 3 3
+pair 3 33 216 6
+pair 3 34 219 5
+pair 33 3 6 216
+pair 33 33 432 432
+pair 33 34 438 360
+pair 34 3 5 219
+pair 34 33 360 438
+pair 34 34 365 365
+Mutually vanishing diagonal offsets with both couplings nonzero: 9
+Nonzero pairs with P X^{-1} R identically zero on invertible X in L: 0

@@ -1,0 +1,133 @@
+\ch{Universal recovery in affine matrix spaces}{Affine translates}
+A linear space $\mathcal L\le M_n(F)$ is \emph{universally recoverable} in the translate problem when
+\[
+ \forall A\in M_n(F)\ \exists X\in\mathcal L\qquad \det(A+X)\ne0.
+\]
+This differs from injectivity after stacking. If $q>n$, a single invertible $X\in\mathcal L$ suffices, since $\det(A+tX)$ has degree $n$ with nonzero leading coefficient. For $q\le n$ an invertible member alone need not suffice. Over $F_2$, take $\mathcal L=\langle I_2\rangle$ and $A=\operatorname{diag}(0,1)$.
+
+\begin{prop}[Three exact operations]
+Let $\mathcal B(\mathcal L)$ be the set of offsets whose translates contain only singular matrices.
+\begin{enumerate}[label=\textbf{\alph*.}]
+\item $\mathcal B(\mathcal L+\langle C\rangle)=\bigcap_{t\in F}(\mathcal B(\mathcal L)-tC)$.
+\item The block-diagonal direct sum of two universally recoverable spaces is universally recoverable, even for arbitrary fixed off-diagonal blocks.
+\item Over $F_2$, if the determinant of $\sum x_iA_i$ has a nonzero square-free monomial of degree $n$ in independent basis coordinates, every translate has reduced degree $n$ and is recoverable.
+\end{enumerate}
+\end{prop}
+\begin{proof}
+For (a) a translate fails if and only if every allowed $t$ fails. For (b) choose an invertible first block $X$. For fixed couplings $P,R$, the Schur complement of $X$ is the second affine block translated by $-RX^{-1}P$. Choose it invertibly. For (c) the top homogeneous part is independent of the offset. Reduction modulo $x_i^2-x_i$ lowers the degree of every monomial with a repeat, so the specified coefficient survives. A nonzero multilinear polynomial defines a nonzero Boolean function, by interpolation.
+\end{proof}
+
+\textbf{Dual sufficient condition.} If $\mathcal L^\perp$ has no rank-one matrix under the entrywise pairing, then $\mathcal L v=F^n$ for each $v\ne0$. Otherwise a nonzero functional annihilating $\mathcal L v$ gives such a rank-one constraint. Thus the expected number of kernel lines in any translate is $[n]_q q^{-n}<1$. Some member has no kernel line.
+
+\textbf{A corank-one obstruction.} Suppose $X$ has rank $n-1$ with right and left null vectors $v,w$. In $\left(\begin{smallmatrix}X&p\\r^\mathsf T&t\end{smallmatrix}\right)$ the determinant is $-\gamma(r^\mathsf T v)(w^\mathsf T p)$ for some $\gamma\ne0$, by the adjugate identity. Varying $t$ cannot compensate for either zero pairing. The corner analysis in \S\ref{sec:skew} retains both directions.
+
+\origin{December project discussions on affine translates. See also [R] R21, R24, R61 and R118 for the related, distinct rank questions.}
+
+\nxt{The binary census and coupled copies}
+For $\mathcal L\le M_3(\mathbb F_2)$ set $\delta=\min_A\deg_{\rm red}\det(A+\sum_i x_iA_i)$, with degree $-\infty$ for the zero function. The degree is invariant under an invertible affine change of Boolean coordinates, by applying the degree bound in both directions.
+
+\begin{ct}[All binary spaces of order three]
+Under invertible row and column changes and transposition, the $8{,}283{,}458$ subspaces give 496 classes. Exactly 393 are universally recoverable. The breakdown by minimum reduced degree is as follows.
+\end{ct}
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}\toprule
+Dimension&Classes&Recoverable&$\delta=3$&$\delta=2$&$\delta=1$\\\midrule
+0--2&18&0&0&0&0\\
+3&68&24&24&0&0\\
+4&162&129&124&4&1\\
+5&162&155&154&1&0\\
+6&68&67&67&0&0\\
+7--9&18&18&18&0&0\\\midrule
+Total&496&393&387&5&1\\\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Certificate method.} Enumerate reduced row-echelon bases in nine coordinates. Traverse each orbit using cyclic row and column permutations, a row and a column addition, and transpose. Conjugating the additions by the cycles and taking commutators generates all elementary additions. For one representative, visit each offset coset, convert its determinant truth table to its multilinear polynomial by subset inversion, and take the minimum degree. The complete output is in \fn{check\_translates.txt}.
+
+The exceptional degree-one representative, in row-major order with the first entry the least significant bit, has basis $(401,194,100,120)$. Equivalently it is the space
+\[
+ L(x)=\begin{pmatrix}
+ x_0&x_1&x_2\\
+ x_3&x_0+x_3&x_2+x_3\\
+ x_1+x_2+x_3&x_0+x_1&x_0
+ \end{pmatrix},\qquad \det_{\rm red}L(x)=x_0.
+\]
+\begin{ct}[Two independently varied copies]
+For $\left(\begin{smallmatrix}L(x)+A&P\\ R&L(y)+B\end{smallmatrix}\right)$, among $32^2\cdot512^2$ translates modulo diagonal copies, exactly $1{,}023$ have degree two and $65{,}827$ have degree three. Degree two occurs precisely when $A,B\in L$ and at least one of $P,R$ is zero. Both couplings can be nonzero at degree three only if both diagonal cosets are nonzero. Each of the $1{,}023$ nonzero cubic parts in the degree-three cases determines the pair of diagonal cosets.
+\end{ct}
+Each block contributes degree at most two after reduction, since its cubic part vanishes. The only degree-four term has bidegree $(2,2)$. Its uncoupled part is a product of the two quadratic parts. Its other part uses exactly one entry of each coupling and is bilinear in $P,R$. The code tabulates the $9^2$ contributions, tests cancellation and expands each survivor.
+\nxt{Fourier symmetry and the boundary of a projection}
+For $M=A+X$ with $X$ uniform on $\mathcal L\le M_n(F)$, use the entrywise pairing and a nontrivial additive character $\xi:F\to\mathbb C^\times$. For a set $J$ of columns, put
+\[
+ \Gamma_J(T)=\sum_{\substack{C\in\mathcal L^\perp\\
+                       \operatorname{supp}_{\rm col} C\subseteq J}}
+        \xi(\langle C,A\rangle)T^{\rk C}
+        =\sum_r\gamma_r(J)T^r .
+\]
+The use of complex roots of unity here is exact finite Fourier analysis. A projective constraint line contributes $q-1$ when its value at $A$ is zero and $-1$ otherwise. This sign is lost when one retains only the dimension of the dual space.
+
+\begin{prop}[Column support and rank, PI \S\S1--2]
+Writing $K=n-\rk M_J$ for left nullity on $J$ gives
+\[
+ \E\gb Ku=q^{-u|J|}\sum_{r=0}^u\gb{n-r}{u-r}\gamma_r(J).
+\]
+For the full column set $[n]$,
+\[
+ \frac{\Pr(M\text{ invertible})}{B_n}
+   =\sum_{r=0}^n \frac{(-1)^r\gamma_r([n])}
+   {\prod_{i=n-r+1}^n(q^i-1)} .
+\]
+\end{prop}
+\begin{proof}
+Test whether a fixed $u$-space lies in the left kernel. Orthogonality of characters expands the indicator as $q^{-u|J|}$ times the character sum on matrices supported on $J$ with columns in this space. Averaging over $X$ retains precisely the dual constraints. A rank-$r$ constraint belongs to $\gb{n-r}{u-r}$ such spaces. Sum over the spaces. For the second formula apply subspace inversion. The coefficient of $\gamma_r$ before division is
+$\sum_{u\ge r}\mu_u q^{-nu}\gb{n-r}{u-r}=\mu_r q^{-nr} B_{n-r}$ by the finite binomial identity.
+\end{proof}
+
+The first formula is triangular in both directions. Thus every marginal distribution on a proper column set can be known while the constraints that require all columns are still invisible. Inclusion--exclusion on the column sets extracts exactly this missing term.
+
+In a free Jacobi--Trudi square the phase is trivial and no rank-one dual element occurs, by uniform evaluation on each nonzero vector. If $N_r$ counts rank-$r$ dual elements, then $q^{n-2}N_2\ge|\mathcal L^\perp|-1$ suffices for the benchmark. Indeed for $n\ge3$ bound all ranks $\ge3$ by the negative of the rank-three weight. At $n=2$ the claim follows immediately. In particular a dual of dimension $\ell\le n-1$ suffices since repeated-symbol pairs give $N_2\ge(q-1)\ell$ [J, Prop.~3.1].
+\nxt{Three copies and the role of directed coupling}
+Use the exceptional space $L$ in \S3.1 with independent variables in each diagonal block. A translate of $m$ copies has diagonal blocks $X_i=A_i+L(x_i)$ and fixed off-diagonal blocks $P_{ij}$. Draw an arrow $i\to j$ exactly when $P_{ij}\ne0$.
+
+\begin{prop}[Acyclic case]
+For an acyclic graph the reduced degree is the sum of the reduced degrees of the diagonal determinants. It is at least $m$, with equality exactly when each $A_i$ belongs to $L$.
+\end{prop}
+\begin{proof}
+A topological order gives a block triangular matrix. The determinant factors and highest-degree terms in disjoint variable sets cannot cancel. The one-block quadratic part vanishes exactly on the zero coset, as verified on all 32 cosets by \fn{check\_couplings.cpp}. On that coset the function is $x_{i,0}$ plus a constant.
+\end{proof}
+
+\begin{ct}[Equality for three copies]\label{ct:three}
+Every translate of three copies has reduced degree at least three. It has degree three exactly when the graph is acyclic and all three diagonal offsets belong to $L$.
+\end{ct}
+\begingroup\small\textbf{Proof by reduction and finite enumeration.}
+Suppose the degree is at most three. A graph with a directed cycle which is not strongly connected has a bidirectional pair and a singleton as its strongly connected components. It factors after a permutation and has degree at least $3+1$ by the two-copy test. In a strongly connected graph with at most one bidirectional pair, relabel the blocks to obtain
+\[
+ \begin{pmatrix}A&P&0\\R&B&Q\\S&0&C\end{pmatrix},
+ \qquad P,Q,S\ne0,
+\]
+where $A,B,C$ vary independently over their cosets. Let $H(P,R)$ be the vector of bidegree $(2,2)$ coefficients in $A,B$ for the two-copy determinant, with their cosets fixed. Write $H(P,R)=H(0,0)+D(P,R)$ where $D$ is bilinear as in \S3.1. The corresponding coefficients for the full determinant are
+\[
+ \det(C)H(P,R)+D(P,Q\operatorname{adj}(C)S).
+\]
+Indeed eliminate a formally invertible $C$ and use linearity in $R$ to clear the denominator. This polynomial identity holds also on singular $C$. All these coefficients must vanish as functions of $C$.
+
+For $P\ne0$ the map $U\mapsto D(P,U)$ is injective. Otherwise the two-copy test with both diagonal cosets zero would admit two nonzero couplings at degree at most three, excluded by the enumeration. Therefore $Q\operatorname{adj}(C)S=T\det C$ for a fixed matrix $T$, obtained by choosing any invertible $C$. Take a nonzero row $v$ of $Q$ and column $u$ of $S$. The entry $v\operatorname{adj}(C)u$ cannot be identically zero. Its quadratic part is that of $\det(C+uv)+\det C$, nonzero since the one-block quadratic map is linear in the offset, has kernel $L$, and $L$ contains no rank-one matrix. Linearity follows by expanding the determinant, and the last two properties are checked on the 32 cosets and 49 rank-one inputs. Nor can it equal $\det C$ identically, since that makes the translate $C+uv$ singular throughout. This excludes the displayed graph.\par\endgroup
+
+\nxt{The remaining directed graphs}
+\tagline{FINITE CERTIFICATE \quad / \quad CONTINUATION OF THE PROOF}
+There are at least two bidirectional pairs left. Label these $1\leftrightarrow2\leftrightarrow3$. If just one arrow joins the endpoints, interchange the endpoints so the arrow is $1\to3$.
+
+Fix any invertible $X_i$ and eliminate it. The two remaining diagonal blocks and the off-diagonal blocks have the form
+\[
+ X'_j=X_j+P_{ji}X_i^{-1}P_{ij},\qquad
+ P'_{jk}=P_{jk}+P_{ji}X_i^{-1}P_{ik}.
+\]
+The resulting two-copy determinant equals the restricted determinant since $\det X_i=1$. Its cubic coefficients are independent of the value chosen for $X_i$. Any dependence would require total degree at least four. By \S3.1 a nonzero cubic part determines the two diagonal cosets. If zero, the two-copy degree is two and both offset cosets vanish. In either case the coset of each correction is constant over the invertible values of the eliminated block.
+
+\textbf{Enumeration procedure.} The following counts are reproduced by \fn{check\_scc.cpp}. Offsets are represented by the least integer in each of the 32 cosets. Translation of the Boolean variables preserves degree and the top homogeneous part.
+\begin{enumerate}
+\item For each ordered pair of offsets and nonzero couplings, retain those for which the correction coset is constant in each elimination direction. There are $7{,}683$ choices. The incoming matrix to the eliminated block multiplies its inverse on the left.
+\item Join two retained pairs at their common middle offset. For the endpoint pair use the empty case, all 511 one-way choices, or all retained bidirectional choices at those offsets. At each vertex require every invertible elimination to give a two-copy tuple of degree at most three. The respective survivor counts are $108$, $1{,}728$ and $4{,}293$.
+\item On each of the $6{,}129$ surviving labelled tuples, evaluate all $2^{12}$ determinants and invert the Boolean truth table. The counts for degrees four, five and six are $27$, $5{,}805$ and $297$. This excludes every remaining graph and proves the assertion.\hfill$\square$
+\end{enumerate}
+
+\aside{Independent check at degree two}{If the total degree were at most two, both effective diagonal offsets would have to vanish modulo $L$ in every elimination. For bidirectional pairs this leaves nine ordered possibilities, one at each ordered pair of offsets from $\{3,33,34\}$. The 27 fully bidirectional triples all have degree four in the separate calculation in \fn{check\_triples.py}. The proof above also addresses degree three.}

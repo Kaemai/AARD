@@ -1,0 +1,5 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Checking Statement.lean
+Checking Verification.lean
+'Restrictions.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS. All local sources rebuilt. Axiom reports accepted.

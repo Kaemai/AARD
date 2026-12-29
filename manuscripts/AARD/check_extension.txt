@@ -1,0 +1,2 @@
+F_2 seeds on F_4 subspaces, n=3, 43 nonzero subspaces, 344 endpoint families across 8 polynomials. Polynomials with a cyclic counterexample: 2. Quantitative singleton tests: 0. PASS
+F_3 seeds on F_9 subspaces, n=3, 183 nonzero subspaces, 454572 endpoint families across 27 polynomials. Polynomials with a cyclic counterexample: 7. Quantitative singleton tests: 4941. PASS

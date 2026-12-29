@@ -1,0 +1,16 @@
+p=4 h1=0 successes=10752 trials=32768 fraction=21/64
+p=4 h1=1 successes=10752 trials=32768 fraction=21/64
+p=2 h1=0 successes=3072 trials=8192 fraction=3/8
+p=2 h1=1 successes=3072 trials=8192 fraction=3/8
+q=2 widths=(3,) rows=8 completions_per_row=4
+q=2 widths=(1, 2) rows=8 completions_per_row=16
+q=2 widths=(2, 1) rows=8 completions_per_row=16
+q=2 widths=(1, 1, 1) rows=8 completions_per_row=64
+q=3 widths=(3,) rows=27 completions_per_row=9
+q=3 widths=(1, 2) rows=27 completions_per_row=81
+q=3 widths=(2, 1) rows=27 completions_per_row=81
+q=3 widths=(1, 1, 1) rows=27 completions_per_row=729
+q=2 widths=(3, 1) rows=16 completions_per_row=64
+q=2 widths=(2, 2) rows=16 completions_per_row=64
+q=2 widths=(2, 1, 1) rows=16 completions_per_row=512
+All comparisons passed.

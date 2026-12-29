@@ -1,0 +1,82 @@
+\ch{Unsuccessful implementations and what they missed}{Unsuccessful implementations}
+A false strengthening, a valid estimate with insufficient precision and an implementation that loses on a benchmark call for different responses. The examples below distinguish them. An exact calculation of a weaker observable can still be a poor test of the desired event.
+
+\subsection{Replacing the order by the Durfee rank}
+\tagline{FALSE STRENGTHENING \quad / \quad A REPEATED HOOK INDEX}
+For $\lambda=(6,3,3,2,1)$ we have $D=3$, $k=5$. The stronger claim $Q\ge B_D$ fails over every finite field [J, Example 3.4]. In increasing order the hook array has the form
+\[
+ \begin{pmatrix}
+ a&w&v\\ b&z&u+L\\ u&r&s
+ \end{pmatrix},\qquad
+ \text{leading indices }\begin{pmatrix}1&3&5\\2&4&6\\6&8&10\end{pmatrix}.
+\]
+The eight named entries other than $L$ are independent uniform by triangular exposure, and $L$ depends only on the first five symbols. If $(a,b)\ne(0,0)$, the first two rows have the uniform law conditional on $a,b$. When independent their span projects onto the first coordinate, so a final row with fixed first entry and two fresh coordinates has the usual chance of completion.
+
+If $a=b=0$, the reciprocal identity gives $L=-w^2$ and the determinant is $u[w(u-w^2)-zv]$. When $z\ne0$ the variable $v$ makes the bracket uniform. When $z=w=0$ both the actual and comparison determinants vanish. The only loss comes at $a=b=z=0,\ w\ne0$, an event of probability $(q-1)/q^4$. There $u$ must avoid the distinct values $0,w^2$. The loss relative to two independent tests is $q^{-2}$. Consequently
+\[
+ Q=B_3-(q-1)q^{-6}>B_4>B_5 .
+\]
+At $q=2$ the direct check gives $320/1024$ against $B_3=336/1024$. This refutes the Durfee comparison while preserving the original target. The calculation in [FP, p.~3] extends the loss to arbitrary $D\ge3$ by adding rows and columns whose new leading indices are all distinct and greater than six. The resulting shortfall is $(q-1)q^{3-3D}B_{D-3}$.
+
+\aside{Repair}{Use the signed correction in \S5 with its permitted deficit $B_D-B_k$. A procedure insisting on nonnegative corrections relative to $B_D$ would reject a valid instance of the original conjecture.}
+
+\nxt{Where a smaller state loses the sign}
+\textbf{Proper column subsets.} The shapes $(6,4,3,1)$ and $(6,5,3,1)$ have equal rank distributions on each of the 14 nonempty proper column subsets [PI, \S\S3--4]. Yet the second full-rank probability exceeds the first by $(q-1)^2/q^6$. Their full constraint polynomials differ by
+\[
+ \Gamma_2(T)-\Gamma_1(T)=q(q-1)^2T^2(1-T)(1-qT).
+\]
+The entire difference has full column support. Direct binary enumeration gives 176 and 184 successes out of 512. Even an exact list of the individual marginals misses this interaction.
+
+\textbf{Whole-kernel growth.} At $d=5$, type $u=0$, retain two independent singleton observations and compare a remaining run of three against a split of one and two. The attainable kernels
+\[
+ K_\lambda=\langle1,Z^2,Z^4+\lambda Z^3+Z\rangle,\quad \lambda=0,1,
+\]
+agree in all consecutive growth dimensions and all end projection dimensions. Both have $K+ZK$ equal to the polynomials of degree at most five. On a plane $U\le K$ the first two shifts span dimension four and the third gives five or six. The number $N$ yielding five is one for $\lambda=0$ and two for $\lambda=1$.
+
+Indeed the degree-at-most-two relations on the displayed basis are generated over $F$ by $(Z^2,-1,0)$ and $(-Z,-Z^2-\lambda Z,1)$. The three coefficient vectors of a combination with coefficients $a,b$ have determinant $\pm b^2(b+\lambda a)$. A nonzero relation cannot have coefficient rank one, and a plane with dimension five has a unique relation up to scalar. Hence the count follows from the distinct projective roots. Proposition~\ref{p:reset} now gives the uncut minus split difference
+\[
+ qN(q^{-5}-q^{-6})-q^3(q^{-7}-q^{-9})
+ =\begin{cases}-(q-1)/q^6&\lambda=0,\\ (q-1)^2/q^6&\lambda=1.\end{cases}
+\]
+The sign is carried by subspaces of the retained kernel [G, pp.~3--4].
+
+\textbf{Shift moments alone.} For the alternating family, put mass
+$(M_{h-1}-(q+1)M_h+qM_{h+1})/(q-1)$ on $(h,0,0,0,0,-h)$ for $1\le h\le m+1$ and the rest at zero. These are nonnegative by $M_h\le q^{-6}M_{h-1}$. Telescoping recovers every depth moment and total nonzero mass $(M_0-qM_1)/(q-1)$. Both growth tails vanish. This is an abstract law invariant under profile reversal, with no assertion it occurs for actual series [SD, \S2]. An extra incidence constraint is essential.
+
+\nxt{Failed sign rules and incomplete estimates}
+\textbf{A dropped character phase.} Early rank-dominance arguments imposed individual nonnegativity for left pivots. In [SC, p.~1], with boundary width two, first pivot, overlaps $(1,2)$ and edge vectors $e_1,e_2$, the constraint space is $\langle e_1-e_w,e_2\rangle$. The only admissible boundary value is $e_1$. Its character weight is $-1$ over $\mathbb F_2$. The corrected argument keeps the phase and aggregates the rank contributions.
+
+\textbf{A negative local correction.} Let $P_1,P_2$ refer to overlap lists $(b,j^{n-1})$ and $(a,b,j^{n-1})$ at a first-column pivot. Here $j^{n-1}$ denotes repetition. At $q=2,w=6,n=4$, put $\Delta=2^{11}(P_2-P_1/2)$. The exact values in [O] include
+\begin{center}\small
+\begin{tabular}{@{}ccccc@{}}\toprule
+$(a,b,j)$&$P_1$&$P_2$&$\Delta$&$P_2-B_5$\\\midrule
+$(3,1,2)$&$9831/16384$&$9825/32768$&$-3/8$&$15/8192$\\
+$(3,2,2)$&$1239/2048$&$2475/8192$&$-3/4$&$135/32768$\\
+$(2,3,2)$&$4915/8192$&$2481/8192$&$47/8$&$159/32768$\\\bottomrule
+\end{tabular}
+\end{center}
+The correction can cost some of the margin earned earlier. In the equal-initial case [TH, p.~1] also gives $\Theta=-5/8$ for $(q,n,w,j,b)=(2,3,5,2,1)$. The multiplier $q^b-q$ is zero. Dividing it out would introduce an unnecessary and false requirement.
+
+\textbf{Resetting every gap separately.} For $q=2,d=8$, type $u=4$, with both exterior gaps included, the pattern $(1,3,8,8,8,8,8,8,3)$ gives the three nonzero changes
+\[
+ \frac{9765}{2^{29}}(61,-1,62).
+\]
+Their sum is positive. The middle loss comes entirely from nullity at least two [WT, p.~24]. This example concerns a fixed type with uncapped exterior gaps. It does not refute the ordinary interior comparison.
+
+\textbf{Uniformizing the quotient.} [J, \S4] needs two conditioning events to recover the exact completed-kernel law. Substituting the simpler reference law without a bound on $|P-\Phi|$ removes both. The same issue occurs in \S6. An independent symmetric increment has a favorable zero-offset fibre, but an affine offset can place all its mass on another alternating rank. Neither sign survives an arbitrary change of measure.
+
+\nxt{Implementation results, checks and remaining questions}
+\textbf{One-sided multipliers.} In the linear solver studied in [K, \S16], the accepted right-hand sides are exactly $\im((AP)^n)$ for the given multiplier $P$. The stable image is where $AP$ becomes invertible. If $AP$ is strictly upper triangular its stable image is zero. A diagonal or upper triangular change on the right preserves this obstruction for strictly upper triangular $A$. Thus extra random entries in that same triangular family do not guarantee an answer on a nonzero right-hand side.
+
+The recorded benchmark checked 29,284 small runs against the stable-image criterion. In its separate sampled binary comparison on the constructed pair $(L,N_\theta)$, the field multiplier's answer probability was $0.362$ versus $0.481$ for a dense invertible multiplier. On the diagonal example it was $0.656$ versus $0.493$. Circulants could succeed on routine trials and fail every time on a matrix designed around their common invariant subspace. These are historical measurements under one solver. The study counted operations and used only single right multipliers. It does not establish a speed ranking of complete algorithms.
+
+\textbf{Insufficient certificates.} The three tensor flattening ranks retain the dimensions of the active parameter, input and output spaces. They cannot certify an invertible member. For example, the three-dimensional space of alternating $3$-squares and the diagonal space have all three ranks equal to three. The first is singular in every characteristic and the second contains the identity. In the translate problem the mixed coefficient misses six classes in \S3.1. A zero coefficient calls for another test.
+
+\tagline{RESEARCH QUESTIONS AFTER THE AUDIT}
+\begin{enumerate}
+\item \textbf{Cyclic operators.} Theorem~\ref{t:main} answers existence for one space and the $q-1$ threshold. What is the exact worst cyclic success fraction for a given dimension list and polynomial? The lower estimate does not count overlapping root sets.
+\item \textbf{Affine translates.} For $m\ge4$ copies of $L$, must the degree be at least $m$, with equality only for acyclic graphs and diagonal offsets in $L$? The three-copy argument uses the uniqueness of the offset pair at a fixed cubic part.
+\item \textbf{Prescribed windows.} Can the rank comparison be closed with the actual distribution of projected constraints? The residual count vectors in \S4.2 isolate one restricted regime.
+\item \textbf{Alternating arms.} Bound the signed symmetry statistic and the successful singular-core contributions together in the boxed inequality of \S6.3. The recurrence of \S6.1 orders the fibres, but gives no distribution of the exposed offsets.
+\end{enumerate}
+\aside{A limit on the geometric audit}{The review tests the actions and compositions used in these arguments. It does not classify the full automorphism group of every structured family. Passing to $\mathbb C$ can change characteristic, and a generic point over $\bar F$ need not descend to $F$. The rational-seed proof makes that descent explicit.}

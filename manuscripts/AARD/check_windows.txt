@@ -1,0 +1,16 @@
+14 marginal laws agree; full ranks 176 and 184 of 512
+(6,3,3,2,1), binary successes 320 / 1024
+m=2, q=2, total 2097152, success 652288, r>=2 236352, r>=3 8288
+nu0 nu1 count
+0 0 652288
+1 0 1190400
+2 0 219584
+2 1 17984
+3 0 7616
+3 1 8000
+3 2 128
+4 1 640
+4 2 448
+5 2 32
+5 3 32
+PASS

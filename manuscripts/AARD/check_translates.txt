@@ -1,0 +1,18 @@
+dim  spaces  orbits  recoverable  degree3  degree2  degree1
+0 1 1 0 0 0 0
+1 511 3 0 0 0 0
+2 43435 14 0 0 0 0
+3 788035 68 24 24 0 0
+low=2 orbit=7056 basis row-major, least bit top left: 241 226 68 24
+low=2 orbit=1176 basis row-major, least bit top left: 17 2 148 104
+low=2 orbit=4704 basis row-major, least bit top left: 17 114 164 104
+low=2 orbit=9408 basis row-major, least bit top left: 401 194 52 104
+low=1 orbit=1176 basis row-major, least bit top left: 401 194 100 120
+4 3309747 162 129 124 4 1
+low=2 orbit=1176 basis row-major, least bit top left: 97 2 132 8 112
+5 3309747 162 155 154 1 0
+6 788035 68 67 67 0 0
+7 43435 14 14 14 0 0
+8 511 3 3 3 0 0
+9 1 1 1 1 0 0
+All 8283458 496 393 387 5 1
