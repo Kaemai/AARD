@@ -1,0 +1,239 @@
+\input{style.tex}
+\newcommand{\ser}{\mathcal{T}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\topic}[1]{\par\medskip\noindent\textbf{#1.}\enspace}
+\newcommand{\nextsection}[1]{\newpage\section{#1}}
+\newcommand{\field}{\mathbb{F}}
+\begin{document}
+\paper{A quadratic bound on cancellation order\\in products of linear matrix polynomials}{A quadratic bound on cancellation order in products of linear matrix polynomials}
+\begin{abstract}
+We compare two ordered products of monic linear matrix polynomials over an arbitrary field. At each cut we take the degree of the greatest common divisor of two univariate determinants, one from the prefix of the first product and one from the suffix of the second. Let $r$ be the maximum of these degrees. We prove that a nonzero discrepancy $VJ-JU$, for a constant rectangular matrix $J$, occurs by order $(r+1)^2$ in a formal perturbation of the chosen specialization. This gives a deterministic polynomial-time algorithm for all such $J$ when $r$ is bounded. The coefficient matrices need not commute, and variables may occur in every layer. Scalar examples require order $2r+1$. We describe the gap between these bounds and the obstruction to using the test for arbitrary algebraic branching programs.
+\end{abstract}
+
+\section{The order of a discrepancy}
+Let $K$ be a field and $z,X_1,\ldots,X_n$ commuting indeterminates. For $1\le i\le d$ put
+\[
+ V_i=z I_p+A_i(X),\qquad U_i=z I_q+B_i(X),\qquad
+ V=V_1\cdots V_d,\qquad U=U_1\cdots U_d,
+\]
+where $p,q,d,n\ge1$ and the entries of $A_i,B_i$ are homogeneous linear forms. We seek all constant $p\times q$ matrices $J$ for which $VJ=JU$. For $p=q$ the prescribed choice $J=I_p$ tests equality of the two products.
+
+For a product $W$, write $W_{\le i}=W_1\cdots W_i$ and $W_{>i}=W_{i+1}\cdots W_d$. Empty products are identities of the appropriate sizes. Fix $a\in K^n$. We call
+\begin{equation}\label{eq:overlap}
+ r_i=\deg_z\gcd\bigl(\det V_{\le i}(z,a),\det U_{>i}(z,a)\bigr),
+ \qquad r=\max_{0\le i\le d}r_i
+\end{equation}
+the overlap at cut $i$ and the maximum overlap, respectively. Both endpoint values are zero. Common roots count with the smaller of their two multiplicities. The computation itself requires no roots.
+
+For a matrix polynomial $F$ define $\ord_a F$ to be the least total degree $|\alpha|$ with $[Y^\alpha]F(z,a+Y)\ne0$ in $K[z]^{p\times q}$, and set $\ord_a 0=\infty$. The variable $z$ remains formal. Evaluating it at a single scalar can conceal a discrepancy.
+
+\begin{theorem}\label{th:main}
+For every $a$ and every constant $J$, if $VJ-JU\ne0$, then
+\[
+                   \ord_a(VJ-JU)\ \le\ \min\{d,(r+1)^2\}.
+\]
+\end{theorem}
+
+For example, at overlap one it suffices to check degrees zero through four, independently of the length and widths. The statement concerns the entire matrix $VJ-JU$. Its entries need not have the same order.
+
+\nextsection{A denominator at each cut}
+For an exact identity the rational matrix $T_i=V_{\le i}^{-1}JU_{\le i}$ also equals $V_{>i}JU_{>i}^{-1}$. The first expression has a denominator from the left, the second one from the right. We need this observation when the products agree to finite order only. A gcd computed after specialization need not divide either determinant before specialization.
+
+\begin{lemma}\label{lem:local}
+Let $R$ be a commutative local ring with residue field $k$. Suppose $A,B\in R[z]$ are monic of degrees $m,n'$, and the gcd of their reductions $\bar A,\bar B$ in $k[z]$ has degree $b$. Then $(A,B)$ contains a monic polynomial of degree $b$.
+\end{lemma}
+\begin{proof}
+If either polynomial has degree zero, take $1$. Otherwise consider
+\[
+    (u,v)\longmapsto uA+vB,\qquad \deg u<n',\quad\deg v<m .
+\]
+Write $g=\gcd(\bar A,\bar B)$. Over $k$ the kernel consists of
+$(h\bar B/g,-h\bar A/g)$ with $\deg h<b$. Its dimension is $b$, so the image is all multiples of $g$ of degree less than $m+n'$. Project this image to the coefficients of degrees $b,\ldots,m+n'-1$. Multiplication by monic $g$ makes that projection onto, by triangularity.
+
+Some full-size minor of the projected map is therefore nonzero over $k$. The corresponding minor is a unit over $R$. We can prescribe coefficient $1$ in degree $b$ and zero in all higher degrees. The lower coefficients are immaterial.
+\end{proof}
+
+\subsection{Agreement over a truncated ring}
+The degree bound $d$ in Theorem~\ref{th:main} is immediate. Suppose henceforth that the discrepancy vanishes through order $H=(r+1)^2$. Put
+\[
+               R=K(Y)[s]/(s^{H+1}),\qquad X=a+sY .
+\]
+Over $R$ the identity $VJ=JU$ holds as a polynomial in $z$. We use formal Laurent series at infinity. Every monic polynomial becomes a unit in $R((z^{-1}))$, since after removal of its leading power of $z$ its constant coefficient in $z^{-1}$ is $1$. In particular all the factors are invertible there, and
+\begin{equation}\label{eq:two}
+                 V_{\le i}^{-1}JU_{\le i}=V_{>i}JU_{>i}^{-1}.
+\end{equation}
+
+By the adjugate formula the two determinants in~\eqref{eq:overlap}, now evaluated at $a+sY$, each clear the denominators of the common matrix in~\eqref{eq:two}. Their reductions modulo $s$ have gcd degree $r_i$, unchanged by extending $K$ to $K(Y)$. Lemma~\ref{lem:local} gives a monic polynomial of degree $r_i$ whose product with this matrix is polynomial in $z$. Multiplying that polynomial by $z^{r-r_i}$ gives a common denominator of degree $r$ at this cut.
+
+This denominator exists only in the truncated calculation so far. The next step extracts coefficient equations that can be tested before specializing $X$.
+
+\nextsection{A degree bound for the coefficient equations}
+Return to unrestricted $X$. For each cut define $T_i$ by the left expression alone. In the Laurent series field $K(X)((z^{-1}))$ we have
+\begin{equation}\label{eq:Ti}
+         T_i=V_{\le i}^{-1}J U_{\le i}
+           =J+\sum_{k\ge1} C_{i,k}(X)z^{-k}.
+\end{equation}
+The entries of $C_{i,k}$ are homogeneous polynomials of degree $k$. Indeed the inverse of $I+z^{-1}A_j(X)$ has geometric expansion in $-z^{-1}A_j(X)$, and the leading powers of $z$ in the prefix products cancel. This also shows that~\eqref{eq:Ti} specializes coefficient by coefficient to the series used in Section 2.
+
+Fix $i$, suppress it on $C_{i,k}$, and let $\alpha$ index one matrix entry. Form the rows
+\begin{equation}\label{eq:row}
+ R_{k,\alpha}=\big((C_k)_\alpha,(C_{k+1})_\alpha,\ldots,(C_{k+r})_\alpha\big),
+                  \qquad 1\le k\le r+1.
+\end{equation}
+At $X=a+sY$ all these rows annihilate the coefficient column of the denominator from Section 2, written in ascending degree. Indeed the equations are precisely the vanishing coefficients of $z^{-k}$ after multiplication. The final coordinate of that column is $1$. Thus the last column of the stacked rows is a combination of the other columns, even over $R$. Every minor of order $r+1$ vanishes modulo $s^{H+1}$.
+
+\begin{lemma}\label{lem:stair}
+If the rows in~\eqref{eq:row} span dimension $r+1$ over $K(X)$, some nonzero minor of order $r+1$ has total degree at most $(r+1)^2$.
+\end{lemma}
+\begin{proof}
+Let $S_j$ be the span of all rows with $k\le j$, with $S_0=0$. Let $L$ shift a row one place to the left and fill the last position with zero. For each $\alpha$ the next row is its predecessor shifted by $L$, plus a multiple of the last unit row $e_{r+1}$.
+
+If $S_{r+1}$ is full, we claim $\dim S_j\ge j$ at every step. At a first failure we would have $S_j=S_{j-1}$ of dimension $j-1$. Consequently $L S_j\subseteq S_j+\langle e_{r+1}\rangle$. For $0\le h\le r+1-j$, induction using the shift gives
+\[
+         S_{j+h}\subseteq S_j+\langle e_{r+2-h},\ldots,e_{r+1}\rangle ,
+\]
+where the added span is zero at $h=0$. In particular the final dimension is at most $r$.
+
+Choose independent rows greedily in order of increasing $k$. The $j$th selected row has index at most $j$. In a determinant term the column offsets $0,\ldots,r$ each occur once. Its degree is at most
+\[
+                        \sum_{j=1}^{r+1}j+\sum_{j=0}^{r}j=(r+1)^2 .
+\]
+This proves the asserted bound on the selected minor.
+\end{proof}
+
+A polynomial $f(X)$ of degree at most $H$ with $f(a+sY)=0\bmod s^{H+1}$ is identically zero. The substitution has $s$-degree at most $H$, so one can set $s=1$ in the resulting polynomial identity. Lemma~\ref{lem:stair} therefore rules out full rank at every cut.
+
+\nextsection{Reconstruction and a deterministic test}
+\begin{proof}[Completion of the proof of Theorem~\ref{th:main}]
+At an interior cut choose a nonzero vector over $K(X)$ annihilated by the rows~\eqref{eq:row}. Interpret it as the coefficients of $q_i(z)$ of degree at most $r$. No prescribed leading coefficient is needed. Let $P_i$ be the polynomial part of $q_iT_i$ at infinity. The $r+1$ vanishing coefficients give
+\begin{equation}\label{eq:error}
+                 q_iT_i-P_i=O(z^{-r-2}),
+\end{equation}
+where $O(z^{-h})$ denotes series with exponents at most $-h$.
+
+Set $q_0=q_d=1$ and $P_0=P_d=J$. At cut zero, $T_0=J$. At cut $d$ the series specializes to $J$ over $R$ by~\eqref{eq:two}. Each $C_{d,k}$ for $1\le k\le r+1$ therefore vanishes modulo $s^{H+1}$ after substitution and has degree $k\le H$ before substitution. The argument following Lemma~\ref{lem:stair} gives $C_{d,k}=0$, proving~\eqref{eq:error} at both endpoints.
+
+The definition~\eqref{eq:Ti} gives $V_i T_i=T_{i-1}U_i$ without any assumption of equality of the full products. Multiply by $q_iq_{i-1}$ and use~\eqref{eq:error} on the two sides. Since each layer has $z$-degree one,
+\[
+           V_iP_iq_{i-1}-q_iP_{i-1}U_i=O(z^{-1}).
+\]
+The left side is polynomial in $z$, so it is zero. Dividing by the nonzero scalar denominators yields $V_i(P_i/q_i)=(P_{i-1}/q_{i-1})U_i$. Substituting successively from $i=d$ down to $1$ gives $VJ=JU$ as claimed.
+\end{proof}
+
+\subsection{Computing all constant solutions}
+Compute $r$ from prefix and suffix products of the univariate determinants of the layers. Set $h=\min\{d,(r+1)^2\}$. On each side multiply in the given order, replacing $X$ by $a+Y$ and discarding terms of total $Y$-degree above $h$ after each multiplication. Write $V_{b,\alpha},U_{b,\alpha}$ for the resulting coefficient matrices of $z^bY^\alpha$. Solve
+\[
+                  V_{b,\alpha}J=JU_{b,\alpha}\qquad
+                  (0\le b\le d,\ |\alpha|\le h).
+\]
+Truncation is reduction modulo an ideal, so these are the true low-degree coefficients. Theorem~\ref{th:main} makes this linear system sufficient as well as necessary.
+
+\begin{corollary}\label{cor:cost}
+A basis of the constant solutions can be computed deterministically in a number of field operations polynomial in $p,q,d,n$ and $\binom{n+h}{h}$. In particular the test has polynomial cost for bounded overlap.
+\end{corollary}
+\begin{proof}
+Each determinant in the overlap computation has degree at most $d\max(p,q)$. Univariate determinants and gcds take polynomially many field operations. At each stage there are at most $(d+1)\binom{n+h}{h}$ coefficient matrices per side. Each multiplies at most $n+2$ matrix terms of the next factor. The final linear system has $pq$ unknowns and at most $(d+1)\binom{n+h}{h}pq$ scalar equations.
+\end{proof}
+
+\nextsection{Normalization and factor relationships}
+\subsection{Affine input}
+Let $F=F_1\cdots F_d$ and $G=G_1\cdots G_d$ be products of affine matrices of widths $p$ and $q$, respectively. Pad a shorter product by identities before homogenization. Suppose a point $\gamma$ is known at which every layer on both sides is invertible. Set $D_i=F_1(\gamma)\cdots F_i(\gamma)$, $D_0=I_p$, and normalize the $i$th layer as
+\[
+                D_{i-1}F_i(\gamma+X)D_i^{-1}=I_p+A_i(X).
+\]
+On the other side use $E_i=G_1(\gamma)\cdots G_i(\gamma)$ and obtain $I_q+B_i(X)$. Then $V(1,X)=F(\gamma+X)D_d^{-1}$ and $U(1,X)=G(\gamma+X)E_d^{-1}$. The original equation $FJ=JG$ is equivalent to the simultaneous conditions
+\[
+                   D_dJ=JE_d,\qquad V(z,X)J=JU(z,X).
+\]
+Indeed the first follows at $\gamma$. Given it, the equation at $z=1$ follows by multiplying on the right by $E_d^{-1}$. Homogeneity of both products of length $d$ recovers the equation with $z$ formal. Reverse the argument for sufficiency.
+
+The regular point $\gamma$ and the direction $a$ play different roles. Any $a$ gives a valid test after normalization. The cost of finding $\gamma$, of searching for lower overlap, and of arithmetic in any extension must be counted. Over a finite extension one can expand coefficient equations in a basis over $K$ to retain solutions over $K$. The estimates here count field operations and do not bound rational bit complexity.
+
+\subsection{What happens when the overlap is zero}
+\begin{proposition}\label{prop:rigid}
+If $r=0$, then $VJ=JU$ holds precisely when $V_iJ=JU_i$ for every $i$.
+\end{proposition}
+\begin{proof}
+The two determinant polynomials at each cut are coprime in $K(X)[z]$. Indeed the Sylvester determinant remains nonzero at $X=a$, since both degrees are unchanged there and the specializations are coprime. Constant endpoint determinants need no argument. For an exact identity both determinants clear the denominators of $T_i$ by~\eqref{eq:two}. A B\'ezout combination shows $T_i$ is polynomial in $z$. By~\eqref{eq:Ti} it is then $J$. The recurrence gives the layer equations, whose converse follows by multiplication.
+\end{proof}
+
+\subsection{Certifying a scalar cancellation}
+Suppose a polynomial row $P$ and a compatible matrix $Q$ satisfy $P^{\mathsf T}=U(1,X)b$ and $Q=V(1,X)B$ at equal widths, for constant $b,B$. Add to the linear system of Section 4 the equations
+\[
+                    Bc=Jb,\qquad J^{\mathsf T}=-J,\qquad J_{ii}=0 .
+\]
+Every solution gives $Qc=JP^{\mathsf T}$, hence $PQc=0$. The diagonal condition is necessary in characteristic two. This constructs certified relations. Some scalar relations may have no such constant alternating $J$.
+
+\nextsection{Positive overlap and the limits of the test}
+\subsection{Exchanging noncommuting factors}
+Consider the pair
+\[
+ \begin{pmatrix}z+\lambda x&ay\\0&z+\mu x\end{pmatrix}
+ \begin{pmatrix}z+\kappa x&by\\0&z+\nu x\end{pmatrix}.
+\]
+Exchange $\lambda$ and $\kappa$ in the first channel only. Use new upper entries $cy,ey$, in that order. Equality holds when $a+b=c+e$ and $\lambda b+\nu a=\kappa e+\nu c$, by comparing the upper entries. For $\kappa\ne\nu$ take
+\[
+                       e=\frac{(\lambda-\nu)b}{\kappa-\nu},
+                        \qquad c=a+b-e .
+\]
+The two original factors can fail to commute. For example, take $(\lambda,\mu,\kappa,\nu)=(1,2,3,4)$ and $(a,b)=(1,2)$ over $\mathbb Q$. The coefficient of $xy$ in the upper entry changes by one on reversing the original pair, while the displayed exchange preserves the product with $(c,e)=(-3,6)$.
+
+Use disjoint adjacent exchanges in a longer product, with distinct diagonal labels across all layers on the line $x=1,y=0$. Outside the exchanged pairs the two products have identical factors, which can mix the channels away from the line. A cut inside an exchanged pair sees one common label. Every other cut sees none. Thus arbitrarily many exchanges are possible with $r=1$, and order four suffices whenever the labels are available in the field.
+
+\subsection{A lower bound on the order}
+Put $m=2r+1$. In a splitting field let $\omega$ run over the roots of $t^m-1$ counted with multiplicity. Compare the scalar products
+\[
+             \prod_\omega(z+x+\omega y)=(z+x)^m+y^m
+                      \quad\text{and}\quad (z+x)^m .
+\]
+At $(x,y)=(1,0)$ the overlap at cut $i$ is $\min(i,m-i)$. For $J=1$ the discrepancy has order $m$. One can append matching factors with distinct fresh labels on the line to make the length larger without changing the overlap or this order, over a sufficiently large extension. Thus no upper bound depending on $r$ alone can be smaller than $2r+1$ in general. Whether the quadratic upper bound can be lowered to linear remains open here.
+
+\subsection{Why overlap can be large}
+If every layer is $zI_w+N_i(X)$ with $N_i^2=0$, its determinant is $z^w$. Comparing such a word to $z^d I_w$ gives $r=w\lfloor d/2\rfloor$ in every direction.
+
+This class includes a test for the output $f$ of any layered algebraic branching program with homogeneous linear labels. Embed each transition in the corresponding successive off-diagonal block of $N_i$, with zero entries elsewhere. Then $W=\prod_i(I+N_i)$ has entry $W_{st}=f$ for source $s$ and sink $t$. Add two unused indices $a,b$ on which $W$ acts as the identity. For fresh variables $u,v$ put $A=I+uE_{as}$ and $C=W(I+vE_{tb})W^{-1}$. Direct multiplication gives
+\[
+                     ACA^{-1}C^{-1}=I+uvfE_{ab}.
+\]
+In the expanded word every factor has square-zero increment, including inverse factors. Homogenize the word with $z$ and use $J=I$. Bounded overlap is therefore a substantive restriction on this test.
+
+\nextsection{Checks and relation to earlier work}
+\subsection{Reproducible checks}
+For 420 seeded examples we compared the solution space with full expansion at $z=1$, which determines the product by homogeneity. All comparisons agreed in exact arithmetic. The rectangular checks use matrix units and a separate dense elimination. The second row counts square cases where the bound saves at least one degree.
+
+\begin{center}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Comparison & $\mathbb Q$ & $\field_2$ & $\field_3$ & $\field_5$ & $\field_{101}$ & Total\\
+\midrule
+Square &60&60&60&60&60&300\\
+Square with $h<d$ &39&0&1&10&37&87\\
+Rectangular &24&24&24&24&24&120\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Over $\field_{1009}$ a length-80 product with 26 exchanges of Section 6 had maximum overlap one. Order four yielded a one-dimensional space of solutions.
+
+For a second test with 81 variables, put $U_i=(z+iX_i)I_2+yE_i$, for $1\le i\le80$, with $E_i$ alternating between $E_{12}$ and $E_{21}$. Set $V_i=J_0U_iJ_0^{-1}$, where $J_0$ is alternating with upper entry one. At $X_i=1,y=0$ the overlap is zero over $\field_{1009}$. At $y=0,z=1$ the scalar multiplier contains $2^{80}$ monomials by counting. The order-one test retained 6,556 nonzero coefficient matrices per side. It found precisely the span of $J_0$. Removing the $y$ term from layer 41 of $V$ reduced the solution space to zero.
+
+\subsection{Relation to earlier work}
+Gohberg, Lancaster and Rodman study spectral divisors of a monic matrix polynomial with disjoint factor spectra~\cite{GLR}. Here the two spectral sets at a cut belong to different products, and their intersection is measured with multiplicity. Equations~\eqref{eq:row} are simultaneous Pad\'e conditions after reversing the denominator in $z^{-1}$, of the type studied in~\cite{RS}. The steps particular to this proof are the finite-order denominator argument, the degree bound for a nonzero minor and the recovery of compatible exact equations at adjacent cuts.
+
+Gurjar, Korwar, Saxena and Thierauf give a polynomial-time white-box identity test for sums of constantly many read-once oblivious branching programs~\cite{GKST}. Here a variable may occur in all layers. The algorithm solves a full matrix equation under a determinant overlap bound. It leaves unrestricted polynomial identity testing and general deterministic Edmonds unresolved. This proof has no Lean formalization.
+
+\begin{thebibliography}{9}
+\bibitem{GLR} I. Gohberg, P. Lancaster and L. Rodman.
+\emph{Matrix Polynomials}. SIAM, 2009, Chapter 4, pp.~116--145.
+\href{https://doi.org/10.1137/1.9780898719024.ch4}{doi:10.1137/1.9780898719024.ch4}.
+\bibitem{RS} J. Rosenkilde and A. Storjohann.
+Algorithms for simultaneous Pad\'e approximations.
+\emph{ISSAC 2016}, pp.~405--412.
+\href{https://doi.org/10.1145/2930889.2930933}{doi:10.1145/2930889.2930933}.
+\bibitem{GKST} R. Gurjar, A. Korwar, N. Saxena and T. Thierauf.
+Deterministic identity testing for sum of read-once oblivious arithmetic branching programs.
+\emph{CCC 2015}, LIPIcs 33, pp.~323--346.
+\href{https://doi.org/10.4230/LIPIcs.CCC.2015.323}{doi:10.4230/LIPIcs.CCC.2015.323}.
+\end{thebibliography}
+\end{document}

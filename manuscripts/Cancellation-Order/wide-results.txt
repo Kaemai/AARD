@@ -1,0 +1,2 @@
+length 80 variables 81 order 1 perturbation False space dimension 1 coefficient matrices (6556, 6556)
+length 80 variables 81 order 1 perturbation True space dimension 0 coefficient matrices (6556, 6556)

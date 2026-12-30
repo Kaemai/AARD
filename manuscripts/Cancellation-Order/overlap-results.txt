@@ -1,0 +1,12 @@
+field 0 60 full-kernel comparisons passed, strictly lower order 39
+field 2 60 full-kernel comparisons passed, strictly lower order 0
+field 3 60 full-kernel comparisons passed, strictly lower order 1
+field 5 60 full-kernel comparisons passed, strictly lower order 10
+field 101 60 full-kernel comparisons passed, strictly lower order 37
+field 0 three swaps d=12, perturbation False solution dimension 1
+field 0 three swaps d=12, perturbation True solution dimension 0
+field 101 three swaps d=12, perturbation False solution dimension 1
+field 101 three swaps d=12, perturbation True solution dimension 0
+five order-three obstructions at overlap one passed
+d=80 with 26 noncommuting swaps, order 4 terms (1644, 1644) dimension 1
+high overlap declined as expected

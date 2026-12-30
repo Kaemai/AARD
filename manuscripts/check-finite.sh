@@ -24,4 +24,6 @@ echo "== AARD =="
 (cd AARD && python3 run_checks.py)
 echo "== Edmonds-Profile =="
 bash Edmonds-Profile/check_all.sh
+echo "== Cancellation-Order =="
+bash Cancellation-Order/check.sh
 echo "All finite checks passed."

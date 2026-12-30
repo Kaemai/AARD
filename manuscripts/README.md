@@ -1,6 +1,6 @@
 # Arithmetic Abstraction and Relational Discovery
 
-**Kareem Ibrahem** · Research manuscripts for independent review · 28 December 2026
+**Kareem Ibrahem** · Research manuscripts for independent review · 28 and 29 December 2026
 
 [Main findings and open problems](Review-Guide.pdf) · [Precise remaining cases](Open-Questions.pdf) · [AARD overview](AARD/AARD-Manuscript.pdf) · [Edmonds applications](Edmonds-Profile/Edmonds-Comparison.pdf)
 
@@ -8,7 +8,7 @@ The Anzis manuscript proves two staircase conjectures over every finite field. O
 
 ## Results and limits
 
-“Closed” describes the proof in the cited manuscript. Each project specifies the part that has been formalized in Lean. These drafts make no claim of independent peer review.
+“Closed” describes the proof in the cited manuscript. The six Lean projects cover selected results from 28 December. The cancellation theorem has a written proof and finite checks. These drafts make no claim of independent peer review.
 
 | Manuscript | Main result | Scope |
 | --- | --- | --- |
@@ -17,6 +17,7 @@ The Anzis manuscript proves two staircase conjectures over every finite field. O
 | [Affine ROABPs](Affine-ROABP/Affine-ROABP.pdf) | Every nonzero multiple of an explicit degree-$3n$ polynomial requires width at least $2^n$ after every invertible affine change and for every variable order. | **Proved** over every field for read-once oblivious algebraic branching programs. |
 | [Ram 2.8](Ram-Order/Ram-Order.pdf) | Comparability, least chains, shellability of intervals and flag counts. | **Proved** in the stated ranges. The broader problem of studying the order is open-ended. |
 | [Edmonds and commutative rank](Edmonds-Profile/Edmonds-Profile.pdf) | Formal rank, a largest nonzero minor and a witness. Polynomial time under a polynomial profile bound or a fixed bound on the Krylov gap for supplied directions at each call. | **Partial.** The general deterministic polynomial bound is open. |
+| [Cancellation order in matrix products](Cancellation-Order/Cancellation-Order.pdf) | For length $d$ and maximum determinant overlap $r$, order $\min\{d,(r+1)^2\}$ detects every nonzero $VJ-JU$ with constant rectangular $J$. | **Proved** over every field. The algorithm has polynomial cost in field operations for bounded overlap. Arbitrary recombination remains open. |
 | [Polynomial identity testing](Congruence-PIT/Congruence-PIT.pdf) | A deterministic two-ended search runs in polynomial time at polynomial path rank. Some zero products require exponential path rank. | **Partial.** The example limits this search rule. Unrestricted testing remains open. |
 
 The [AARD manuscript](AARD/AARD-Manuscript.pdf) also gives a sharp threshold for cyclic operators. For every prescribed list of at most $q-2$ subspaces, a common cyclic seed exists over $\mathbb F_q$. For lists of length $q-1$, that guarantee holds exactly when the operator has at most one distinct eigenvalue in the field. The seed may depend on the list. The overview separates its own proofs, finite computations and results recorded from earlier reports.
@@ -49,12 +50,13 @@ The second command uses only Python 3.10 or later. In a **separate** 64-state ex
 | Command | Prerequisites | Expected result |
 | --- | --- | --- |
 | `bash check-all.sh` | Bash, Python 3, Lean and Mathlib 4.19.0 | Six isolated projects rebuild 21 Lean source files with warnings treated as errors. [Lean transcript](verification/lean.txt) |
-| `bash check-finite.sh` | Bash, diff, Python 3.10+ with assertions enabled, g++ with C++17 support | The Anzis, Ram, AARD and Edmonds checks match their transcripts. [Finite checks](verification/finite.txt) |
-| `bash build-papers.sh` | Bash and TeX Live with pdfLaTeX, Latin Modern, TikZ, LaTeX Extra and the mathematics packages | Ten PDFs are written under `build/`, leaving the distributed copies intact. |
+| `bash Cancellation-Order/check.sh` | Bash, diff, Python 3.10+ with assertions enabled | [420 full-expansion comparisons and additional examples](Cancellation-Order/) match the recorded output. |
+| `bash check-finite.sh` | Bash, diff, Python 3.10+ with assertions enabled, g++ with C++17 support | The Anzis, Ram, AARD, Edmonds and cancellation checks match their transcripts. [Finite checks](verification/finite.txt) |
+| `bash build-papers.sh` | Bash and TeX Live with pdfLaTeX, Latin Modern, TikZ, LaTeX Extra and the mathematics packages | Eleven PDFs are written under `build/`, leaving the distributed copies intact. |
 
 For a first Lean run, install Elan and Git and allow Lake to retrieve the pinned dependencies and Mathlib cache. To use an existing compiled Mathlib 4.19.0 checkout, set `MATHLIB_DIR` to its absolute path. The included run used this second route. The projects share Mathlib but build their local modules in separate temporary directories.
 
-Read each project's `Statement.lean` and `Verification.lean` alongside the paper. The [verification guide](Review-Guide.pdf) on page 2 identifies the statements checked by Lean and the arguments that remain on paper. The two Ram projects share the same finite check. Finite experiments illustrate or test specific statements and cannot settle the open cases.
+For each Lean project, read its `Statement.lean` and `Verification.lean` alongside the paper. The [verification guide](Review-Guide.pdf) on page 2 identifies the statements checked by Lean and the arguments that remain on paper. The two Ram projects share the same finite check. Finite experiments illustrate or test specific statements and cannot settle the open cases.
 
 ## Authorship and citation
 

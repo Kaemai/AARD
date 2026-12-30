@@ -34,4 +34,8 @@ PASS interleave
 PASS separated
 PASS export_example
 PASS audit
+== Cancellation-Order ==
+PASS overlap
+PASS rectangular
+PASS wide
 All finite checks passed.

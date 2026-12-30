@@ -5,6 +5,8 @@ Arithmetic Abstraction and Relational Discovery
 
 [**Main findings and verification guide**](manuscripts/Review-Guide.pdf) · [Open questions](manuscripts/Open-Questions.pdf) · [Sources and checks](manuscripts/)
 
+The [29 December 2026 manuscript](manuscripts/Cancellation-Order/Cancellation-Order.pdf) bounds how far one must expand two matrix products to detect a discrepancy. When the maximum determinant overlap is one, degree four suffices for products of any length.
+
 The 28 December 2026 collection presents proofs for two staircase conjectures, a formula for counting restrictions of partial linear maps, and an exponential width lower bound that survives invertible affine changes of variables. The general Anzis inequality, deterministic polynomial-time commutative rank for arbitrary pencils, and unrestricted polynomial identity testing remain open in these papers.
 
 | Manuscript | Result and scope | Materials |
@@ -14,11 +16,12 @@ The 28 December 2026 collection presents proofs for two staircase conjectures, a
 | [The restriction order, Ram 2.8](manuscripts/Ram-Order/Ram-Order.pdf) | Comparability, least chains, shellings of intervals, and flag counts in the stated ranges. | [Proof files](manuscripts/Ram-Order/) |
 | [Width under affine changes](manuscripts/Affine-ROABP/Affine-ROABP.pdf) | Every nonzero multiple of the explicit polynomial requires exponential width in every variable order for read-once oblivious algebraic branching programs. | [Proof files](manuscripts/Affine-ROABP/) |
 | [Edmonds and commutative rank](manuscripts/Edmonds-Profile/Edmonds-Profile.pdf) | A deterministic algorithm with polynomial cost under bounds on the profile or on the Krylov gap for supplied directions. | [Proof files](manuscripts/Edmonds-Profile/) |
+| [Cancellation order in matrix products](manuscripts/Cancellation-Order/Cancellation-Order.pdf) | The order of a nonzero discrepancy $VJ-JU$ is at most $(r+1)^2$ for maximum overlap $r$. All constant solutions can be found in polynomial time for bounded $r$. | [Proof and checks](manuscripts/Cancellation-Order/) |
 | [Polynomial identity testing](manuscripts/Congruence-PIT/Congruence-PIT.pdf) | A two-ended search runs in polynomial time when path rank is polynomially bounded. An explicit family shows the limit of that approach. | [Proof files](manuscripts/Congruence-PIT/) |
 
 The [project overview](manuscripts/AARD/AARD-Manuscript.pdf) connects the finite-field results. The [Edmonds companion paper](manuscripts/Edmonds-Profile/Edmonds-Comparison.pdf) compares response tests and calibration examples.
 
-These manuscripts are available for independent review. The six Lean projects check selected statements. Page 2 of the [guide](manuscripts/Review-Guide.pdf) identifies the parts proved on paper. To check the files from the repository root, run the following commands.
+These manuscripts are available for independent review. Page 2 of the [28 December guide](manuscripts/Review-Guide.pdf) describes the six Lean projects. The cancellation paper includes a written proof and reproducible checks. To check the files from the repository root, run the following commands.
 
 ```sh
 cd manuscripts
