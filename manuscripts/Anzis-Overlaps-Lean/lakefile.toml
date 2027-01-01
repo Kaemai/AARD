@@ -1,0 +1,65 @@
+name = "reviewoverlaps"
+version = "1.0.0"
+defaultTargets = ["Verification"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "c44e0c8ee63ca166450922a373c7409c5d26b00b"
+
+[[lean_lib]]
+name = "Verification"
+roots = [
+  "Aggregation",
+  "Completion",
+  "JointBase",
+  "JointBounds",
+  "JointCases",
+  "JointCriterion",
+  "JointDistribution",
+  "JointDual",
+  "JointEven",
+  "JointException",
+  "JointFour",
+  "JointInversion",
+  "JointMinor",
+  "JointMoment",
+  "JointOdd",
+  "JointRanks",
+  "JointToeplitz",
+  "JointTrace",
+  "JointWindows",
+  "RelationsCharacters",
+  "RelationsComparison",
+  "RelationsGain",
+  "RelationsGroups",
+  "RelationsLines",
+  "RelationsMatrix",
+  "RelationsModel",
+  "RelationsPair",
+  "RelationsPivot",
+  "RelationsRank",
+  "RelationsSpan",
+  "RelationsTape",
+  "RelationsWindows",
+  "Separated",
+  "WeightedBase",
+  "WeightedCutoff",
+  "WeightedDegrees",
+  "WeightedEndpoint",
+  "WeightedFree",
+  "WeightedIdentity",
+  "WeightedKernel",
+  "WeightedLabels",
+  "WeightedMain",
+  "WeightedPositive",
+  "WeightedRun",
+  "WeightedRunLaw",
+  "WeightedScores",
+  "WeightedSharp",
+  "WeightedShift",
+  "WeightedShiftBound",
+  "WideCore",
+  "Statement",
+  "Verification",
+]

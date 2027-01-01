@@ -26,12 +26,15 @@ The 28 December 2026 collection presents proofs for two staircase conjectures, a
 
 The [project overview](manuscripts/AARD/AARD-Manuscript.pdf) connects the finite-field results. The [Edmonds companion paper](manuscripts/Edmonds-Profile/Edmonds-Comparison.pdf) compares response tests and calibration examples.
 
-These manuscripts are available for independent review. Page 2 of the [28 December guide](manuscripts/Review-Guide.pdf) describes the six Lean projects. The cancellation paper and the three new Anzis papers include written proofs and reproducible checks. To check the files from the repository root, run the following commands.
+The [Lean supplement for overlapping windows](manuscripts/Anzis-Overlaps-Lean/) covers selected results from all three Anzis papers dated 31 December. It proves the weighted endpoint and shifted bounds, the comparison for independent groups of one or two rows, and the exact four-rank formula. The repeated-pair comparison at all widths still depends on [two probability estimates](manuscripts/Anzis-Overlaps-Lean/Joint-Ranks.md#remaining-work) in Lean.
+
+These manuscripts are available for independent review. Page 2 of the [28 December guide](manuscripts/Review-Guide.pdf) describes the original six Lean projects. The cancellation paper includes written proofs and reproducible checks. To check the files from the repository root, run the following commands.
 
 ```sh
 cd manuscripts
 sha256sum -c SHA256SUMS
 bash check-finite.sh
+bash check-all.sh
 ```
 
 The [reproduction instructions](manuscripts/#reproduce-the-evidence) cover the Lean 4.19.0 builds, finite checks, and PDF sources. [Citation metadata](manuscripts/CITATION.cff) is available for this collection.

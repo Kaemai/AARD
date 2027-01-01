@@ -20,6 +20,8 @@ The Anzis bound $Q\ge B_k=\prod_{a=1}^k(1-t^a)$ is equivalent to $J\ge B_k-P+t$.
 
 The companion manuscripts [Polynomial relations](../Anzis-Polynomial-Relations/) and [Joint ranks](../Anzis-Joint-Ranks/) treat other classes of overlapping windows.
 
+[Lean supplement](../Anzis-Overlaps-Lean/) · [Formal statements](../Anzis-Overlaps-Lean/Statement.lean) · [Build report](../Anzis-Overlaps-Lean/Lean-check.txt)
+
 ## Reproduction
 
 From this directory, use Bash, `diff`, and Python 3.10 or later with assertions enabled. All Python imports use the standard library or local source files.
@@ -36,7 +38,7 @@ bash check.sh
 | [tracecheck.py](tracecheck.py) | Six trace-conditioned examples with uniform proper projections | [Transcript](tracecheck.txt) |
 | [check.py](check.py) | Exact values of both endpoint bounds in two examples | [Transcript](examples.txt) |
 
-The paper supplies written proofs. The scripts test finite instances. There is no Lean formalization of these results.
+The scripts test finite instances. The [Lean proofs](../Anzis-Overlaps-Lean/Weighted-Extensions.md) establish Theorems 1 and 6, the consecutive case, and the positive-prescription cases of Theorem 8 and Corollary 9. They also express $Q-B_k$ as a sum over successive insertions. Its sign for general starts remains open.
 
 ## Try the calculator
 

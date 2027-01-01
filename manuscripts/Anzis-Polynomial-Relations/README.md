@@ -23,6 +23,8 @@ Sections 2 and 3 count polynomial relations for [free starts](sparse.tex) and [p
 
 Section 9 gives a dense family outside all four results. The [companion manuscript](../Anzis-Joint-Ranks/) handles the subfamily of repeated pairs by a joint rank calculation. The general Anzis inequality remains open in this work.
 
+[Lean supplement](../Anzis-Overlaps-Lean/) · [Formal statements](../Anzis-Overlaps-Lean/Statement.lean) · [Build report](../Anzis-Overlaps-Lean/Lean-check.txt)
+
 ## Reproduction
 
 Use Bash, `diff` and a C++17 compiler supporting `__int128` and GCC bit-counting builtins. The default compiler is `g++`. Set `CXX` to select another compiler.
@@ -36,7 +38,7 @@ bash check.sh
 | --- | --- | --- |
 | [testboundary.cpp](testboundary.cpp) | 88 exact comparisons of direct binary boundary counts with Fourier sums, with and without projection, and vanishing of the rank-one weight | [Transcript](boundary.txt) |
 
-The finite checks test identities at widths three through five. The four theorems have written proofs. This paper contains no Lean formalization.
+The finite checks test identities at widths three through five. The [Lean proofs](../Anzis-Overlaps-Lean/Polynomial-Relations.md) establish relation counts and the comparison and equality criterion in Theorem 4 for groups of size at most two without a width threshold. The general versions of Theorems 1 through 4 remain outside the formalization.
 
 ## Rebuild the paper
 

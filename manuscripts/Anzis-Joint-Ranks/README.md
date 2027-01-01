@@ -19,6 +19,8 @@ Each case gives $Q_p>B_n$. Section 2 counts the ranks of two row spaces, their s
 
 The [weighted extension identity](../Anzis-Weighted-Extensions/) relates the last row to rank loss in the prefix. The [polynomial relations paper](../Anzis-Polynomial-Relations/) explains why the long repeated pairs lie outside its four sufficient conditions. The general Anzis inequality remains open here.
 
+[Lean supplement](../Anzis-Overlaps-Lean/) · [Formal statements](../Anzis-Overlaps-Lean/Statement.lean) · [Build report](../Anzis-Overlaps-Lean/Lean-check.txt)
+
 ## Reproduction
 
 From this directory, use Bash and Python 3.10 or later with assertions enabled. All Python imports use the standard library or local files.
@@ -39,7 +41,7 @@ bash check.sh
 | [summary.py](summary.py) | Exact rank and intersection counts and the weighted extension identity | [Transcript](summary.txt) |
 | [recheck.py](recheck.py) | First moments, direct elimination and complementary minors | [Transcript](recheck.txt) |
 
-The written proof uses the finite comparisons in Sections 7 through 9. The separate distribution tables illustrate the result. The paper has no Lean formalization.
+The written proof uses the finite comparisons in Sections 7 through 9. The separate distribution tables illustrate the result. The [Lean proofs](../Anzis-Overlaps-Lean/Joint-Ranks.md) cover the joint rank formula, initial widths, complementary minors and the numerical comparisons. The deduction of Theorem 1 in Lean still takes two probability estimates as hypotheses.
 
 ## Reproduce the binary distributions
 
