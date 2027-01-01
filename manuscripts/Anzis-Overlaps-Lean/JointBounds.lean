@@ -137,8 +137,8 @@ theorem two_exact :
     one_mul, pow_one]
   constructor <;> field_simp <;> ring
 
-/-- These are precisely the unverified probability estimates used below.
-Initial sizes r = 1, 2 and u = 1 are proved directly. -/
+/-- These are the original controls used in the reduction below.
+JointRemaining also settles r = 3 and u = 2 directly. -/
 def EvenControl : Prop :=
   ∀ r : ℕ, 3 ≤ r → evenBound (Fintype.card K) r ≤ prob K (2*r) 2 (4*r-1)
 

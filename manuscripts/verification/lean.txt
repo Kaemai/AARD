@@ -60,22 +60,65 @@ Checking Verification.lean
 PASS. All local sources rebuilt. Axiom reports accepted.
 == Anzis-Overlaps-Lean ==
 Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Staged verification. Local modules compiled with -DwarningAsError=true.
+Stage 1. Match sources to the clean per-module builds for this revision.
 Checked Aggregation.lean
 Checked Completion.lean
 Checked JointBase.lean
 Checked JointBounds.lean
 Checked JointCases.lean
+Checked JointCoeff.lean
+Checked JointCoeffEvent.lean
+Checked JointCoeffLaw.lean
+Checked JointCoeffSlope.lean
+Checked JointCoeffStep.lean
+Checked JointCoeffTape.lean
 Checked JointCriterion.lean
 Checked JointDistribution.lean
 Checked JointDual.lean
 Checked JointEven.lean
 Checked JointException.lean
+Checked JointExtreme.lean
+Checked JointExtremeAverage.lean
+Checked JointExtremeControls.lean
+Checked JointExtremeDegrees.lean
+Checked JointExtremeProfile.lean
+Checked JointExtremeTail.lean
+Checked JointExtremeTerminal.lean
+Checked JointFive.lean
+Checked JointFiveBounds.lean
+Checked JointFiveDet.lean
 Checked JointFour.lean
 Checked JointInversion.lean
+Checked JointMargins.lean
 Checked JointMinor.lean
 Checked JointMoment.lean
 Checked JointOdd.lean
+Checked JointOddLast.lean
+Checked JointOddLastAffine.lean
+Checked JointOddLastPayoff.lean
+Checked JointPivot.lean
+Checked JointPivot2121.lean
+Checked JointPivotCounts.lean
+Checked JointPivotTrace.lean
 Checked JointRanks.lean
+Checked JointRemaining.lean
+Checked JointSixBase.lean
+Checked JointSixBounds.lean
+Checked JointSixExact.lean
+Checked JointSixNZ.lean
+Checked JointSixRankOne.lean
+Checked JointSixRegular.lean
+Checked JointSixRegularFiber.lean
+Checked JointSixRoots.lean
+Checked JointSixSingular.lean
+Checked JointSixTape.lean
+Checked JointSixZeroRegular.lean
+Checked JointTerminal.lean
+Checked JointTerminalCounts.lean
+Checked JointTerminalDegrees.lean
+Checked JointTerminalPayoff.lean
+Checked JointTerminalScales.lean
 Checked JointToeplitz.lean
 Checked JointTrace.lean
 Checked JointWindows.lean
@@ -111,32 +154,13 @@ Checked WeightedShift.lean
 Checked WeightedShiftBound.lean
 Checked WideCore.lean
 Checked Statement.lean
+Stage 2. Compile remaining modules and audit all public results.
+Checked JointSharpMargin.lean
 Checked Verification.lean
-'Anzis.Overlaps.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Anzis.Weighted.insertion_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Anzis.Overlaps.cutoffs' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Anzis.Weighted.theorem6' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Anzis.Weighted.positive_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Anzis.Weighted.run_square' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Anzis.Weighted.square_iff_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Anzis.Weighted.combined_sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Anzis.Weighted.prescribed_wide' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Anzis.Weighted.completed_wide' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Anzis.Overlaps.small_groups' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Anzis.Relations.prescribed_by_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Anzis.Relations.independent_groups_two' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Anzis.Relations.matrix_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Anzis.Joint.joint_rank_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Anzis.Joint.prob_rank_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Anzis.Joint.mismatch_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Anzis.Joint.odd_iff_oneFree' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Anzis.Joint.initial_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Anzis.Joint.four_two_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Anzis.Joint.evenBound_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Anzis.Joint.oddBound_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Anzis.Overlaps.paired_of_controls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Anzis.Joint.sharp_through_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Anzis.Overlaps.paired_of_remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Anzis.Overlaps.general_iff_compensation' depends on axioms: [propext, Classical.choice, Quot.sound]
-Audited 270 public theorems and lemmas.
+Audited 426 public theorems and lemmas.
 Allowed dependencies: propext, Classical.choice, Quot.sound.
-PASS. Rebuilt 52 local modules without warnings.
+PASS. Verified 94 local modules without warnings in two stages.
 All seven Lean projects passed.

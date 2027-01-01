@@ -31,7 +31,7 @@ The [weighted extension paper](Anzis-Weighted-Extensions/) expresses the probabi
 
 The [polynomial relations paper](Anzis-Polynomial-Relations/) proves the comparison in four regimes. Section 9 identifies dense configurations beyond these conditions. The [joint rank paper](Anzis-Joint-Ranks/) treats the repeated pairs in that section. At even widths $n\ge6$ with $p=n-2$ it proves $Q>B_6$. Section 11 describes the remaining question for mixtures of runs of length two and three.
 
-The [Lean supplement](Anzis-Overlaps-Lean/) proves the [endpoint and shifted bounds](Anzis-Overlaps-Lean/Weighted-Extensions.md), the [comparison and equality criterion for independent singleton and pair groups](Anzis-Overlaps-Lean/Polynomial-Relations.md), and the [exact four-rank formula](Anzis-Overlaps-Lean/Joint-Ranks.md). Its deduction of the repeated-pair comparison for every width has two explicit hypotheses. The formalization remains partial. The PDFs describe the papers as issued before this supplement.
+The [Lean supplement](Anzis-Overlaps-Lean/) proves the [endpoint and shifted bounds](Anzis-Overlaps-Lean/Weighted-Extensions.md), the [comparison and equality criterion for independent singleton and pair groups](Anzis-Overlaps-Lean/Polynomial-Relations.md), and the [exact four-rank formula](Anzis-Overlaps-Lean/Joint-Ranks.md). It also proves the repeated-pair theorem through width six, with [exact probabilities at five and six rows](Anzis-Overlaps-Lean/Small-Widths.md). The all-width deduction has [four remaining estimates](Anzis-Overlaps-Lean/Joint-Ranks.md#remaining-work). The PDFs describe the papers as issued before this supplement.
 
 ## What the Edmonds comparison measures
 
@@ -60,7 +60,7 @@ The second command uses only Python 3.10 or later. In a **separate** 64-state ex
 
 | Command | Prerequisites | Expected result |
 | --- | --- | --- |
-| `bash check-all.sh` | Bash, Python 3.10+, Lean and Mathlib 4.19.0 | Seven isolated projects rebuild 73 Lean source files with warnings treated as errors. [Lean transcript](verification/lean.txt) |
+| `bash check-all.sh` | Bash, Python 3.10+, Lean and Mathlib 4.19.0 | Seven isolated projects rebuild 115 Lean source files with warnings treated as errors. [Lean transcript](verification/lean.txt) |
 | `bash Cancellation-Order/check.sh` | Bash, diff, Python 3.10+ with assertions enabled | [420 full-expansion comparisons and additional examples](Cancellation-Order/) match the recorded output. |
 | `bash Anzis-Joint-Ranks/check.sh --enumerate` | Bash, Python 3.10+ with assertions enabled, g++ with C++17 and OpenMP | Optional full enumeration reproduces all ten [binary joint distributions](Anzis-Joint-Ranks/Anzis-Binary-Joint-Ranks.csv). |
 | `bash check-finite.sh` | Bash, diff, Python 3.10+ with assertions enabled, g++ with C++17 support | The Anzis, Ram, AARD, Edmonds and cancellation checks match their transcripts. [Finite checks](verification/finite.txt) |
@@ -68,7 +68,7 @@ The second command uses only Python 3.10 or later. In a **separate** 64-state ex
 
 For a first Lean run, install Elan and Git and allow Lake to retrieve the pinned dependencies and Mathlib cache. To use an existing compiled Mathlib 4.19.0 checkout, set `MATHLIB_DIR` to its absolute path. The included run used this second route. The projects share Mathlib but build their local modules in separate temporary directories.
 
-For each Lean project, read its `Statement.lean` and `Verification.lean` alongside the paper. Page 2 of the [verification guide](Review-Guide.pdf) covers the six original projects. See the [supplement](Anzis-Overlaps-Lean/) for the three later papers and the [axiom report](Anzis-Overlaps-Lean/Lean-check.txt) for its 270 public lemmas and theorems. The two Ram projects share the same finite check. Finite experiments illustrate or test specific statements and cannot settle the open cases.
+For each Lean project, read its `Statement.lean` and `Verification.lean` alongside the paper. Page 2 of the [verification guide](Review-Guide.pdf) covers the six original projects. See the [supplement](Anzis-Overlaps-Lean/) for the three later papers and the [axiom report](Anzis-Overlaps-Lean/Lean-check.txt) for its 426 public lemmas and theorems. The two Ram projects share the same finite check. Finite experiments illustrate or test specific statements and cannot settle the open cases.
 
 ## Authorship and citation
 

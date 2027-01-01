@@ -1,10 +1,16 @@
+import JointCoeffEvent
+import JointOddLastPayoff
+import JointPivot2121
+import JointRemaining
+import JointTerminalScales
+import JointSharpMargin
 import Statement
 
 /-!
 # Proofs and explicit dependencies
 
 The weighted comparisons and small-group theorem below are unconditional.
-The repeated-pair theorem has two additional hypotheses. The last theorem
+The all-width result accepts two controls or the four remaining estimates. The last theorem
 is an equivalence, with neither universal statement assumed as an axiom.
 -/
 
@@ -27,6 +33,14 @@ theorem paired_of_controls (he : Joint.EvenControl K) (ho : Joint.OddControl K) 
   obtain ⟨a,b,c⟩ := Joint.paired_reduction K he ho
   exact ⟨a,b,c,(Joint.two_exact K).2⟩
 
+/-- Short comparisons and conditional continuations on retained prefixes
+suffice. Widths five and six need no additional hypotheses. -/
+theorem paired_of_remaining (he : Joint.EvenRemaining K) (ho : Joint.OddRemaining K)
+    (hE : Joint.EvenContinuation K) (hO : Joint.OddContinuation K) :
+    Paired K := by
+  obtain ⟨a,b⟩ := Joint.controls_of_remaining K he ho hE hO
+  exact paired_of_controls K a b
+
 theorem general_iff_compensation : GeneralBound K ↔ Compensation K := by
   constructor
   · intro h S k p y hz hs hm hp
@@ -36,27 +50,7 @@ theorem general_iff_compensation : GeneralBound K ↔ Compensation K := by
 
 end Anzis.Overlaps
 
-#print axioms Anzis.Overlaps.endpoint
-#print axioms Anzis.Weighted.insertion_loss
-#print axioms Anzis.Overlaps.cutoffs
-#print axioms Anzis.Weighted.theorem6
-#print axioms Anzis.Weighted.positive_iff
-#print axioms Anzis.Weighted.run_square
-#print axioms Anzis.Weighted.square_iff_sum
-#print axioms Anzis.Weighted.combined_sufficient
-#print axioms Anzis.Weighted.prescribed_wide
-#print axioms Anzis.Weighted.completed_wide
-#print axioms Anzis.Overlaps.small_groups
-#print axioms Anzis.Relations.prescribed_by_rank
-#print axioms Anzis.Relations.independent_groups_two
-#print axioms Anzis.Relations.matrix_gain
-#print axioms Anzis.Joint.joint_rank_formula
-#print axioms Anzis.Joint.prob_rank_formula
-#print axioms Anzis.Joint.mismatch_bound
-#print axioms Anzis.Joint.odd_iff_oneFree
-#print axioms Anzis.Joint.initial_strict
-#print axioms Anzis.Joint.four_two_bound
-#print axioms Anzis.Joint.evenBound_gt
-#print axioms Anzis.Joint.oddBound_gt
-#print axioms Anzis.Overlaps.paired_of_controls
+-- The build audits every named result together. Print a few separately here.
+#print axioms Anzis.Joint.sharp_through_six
+#print axioms Anzis.Overlaps.paired_of_remaining
 #print axioms Anzis.Overlaps.general_iff_compensation

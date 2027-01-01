@@ -41,7 +41,7 @@ bash check.sh
 | [summary.py](summary.py) | Exact rank and intersection counts and the weighted extension identity | [Transcript](summary.txt) |
 | [recheck.py](recheck.py) | First moments, direct elimination and complementary minors | [Transcript](recheck.txt) |
 
-The written proof uses the finite comparisons in Sections 7 through 9. The separate distribution tables illustrate the result. The [Lean proofs](../Anzis-Overlaps-Lean/Joint-Ranks.md) cover the joint rank formula, initial widths, complementary minors and the numerical comparisons. The deduction of Theorem 1 in Lean still takes two probability estimates as hypotheses.
+The written proof uses the finite comparisons in Sections 7 through 9. The separate distribution tables illustrate the result. The [Lean proofs](../Anzis-Overlaps-Lean/Joint-Ranks.md) establish every comparison in Theorem 1 through width six over every finite field. The [exact five- and six-row probabilities](../Anzis-Overlaps-Lean/Small-Widths.md) include the dependence on the number of roots of $x^2+1$ at width six in odd characteristic. For all eight cases of Theorem 1 through width six, the [sharp lower bound](../Anzis-Overlaps-Lean/Small-Widths.md#a-sharp-margin-over-the-three-factor-benchmark) is $B_3+\frac{11}{9}q^{-4}(1-q^{-1})$. Equality holds only at $(q,n,p)=(3,6,4)$. The supplement also proves the extreme-degree bound, the conditional trace count and the last-row law. The [remaining Lean obligations](../Anzis-Overlaps-Lean/Joint-Ranks.md#remaining-work) concern widths seven and higher.
 
 ## Reproduce the binary distributions
 
