@@ -1,0 +1,4 @@
+All adverse (0, 2, 3, 6, 7) p 2 tapes 1024 Q, J counts 320 176 deletion counts [672, 656, 652, 648, 656]
+All adverse (0, 2, 4, 5, 9) p 4 tapes 1024 Q, J counts 320 160 deletion counts [648, 648, 672, 672, 672]
+Direct plus subspace cases 429 free low-cost extensions 5170
+45 wide cases by exact subspace enumeration with h=6 and n=40,56,72

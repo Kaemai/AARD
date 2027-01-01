@@ -1,0 +1,112 @@
+\section{Boundary columns for long steps}\label{sec:boundary}
+Assume the hypotheses of Theorem~\ref{th:boundary} and write $u_i=s_i$. Only the structure of the shared digits will enter the argument.
+
+\paragraph{Boundary and middle.}
+Put $b=2c$. Call the first and last $c$ columns the boundary and the other $n-b$ columns the middle. Write $L_i,R_i\in\ff^c$ for the left and right boundary entries of row $i$. Let
+\[
+ \lambda_i=\max(0,n-u_{i+1}+u_i).
+\]
+The last $\lambda_i$ entries of $R_i$ equal the first $\lambda_i$ entries of $L_{i+1}$. These are the only shared digits, because two consecutive steps sum to more than $n$. No digit occurs three times. All middle entries outside the prescription are independent of the boundary and one another.
+
+When $p=0$, the probability of full rank is $B_{n-b}$ times the probability of boundary column independence. Indeed, after independent boundary columns the middle projects to independent uniform vectors in the remaining quotient. A boundary of $b$ independent uniform columns in $\ff^N$ has full rank probability $B_N/B_{N-b}$. We compare to this value, using $N=n$ for free digits and $N=n-1$ for a pivot in the middle.
+
+\subsection{Prescriptions ending on the boundary}\label{sub:boundary2}
+Suppose $1\le p\le c$ or $n-c<p<n$. The middle contributes a factor $B_{n-b}$ conditional on boundary column independence. For $p\le c$ this follows as in the free case. For $p>n-c$ the middle columns are independent uniform vectors in the hyperplane with first entry zero. The boundary contains a vector with first entry one and therefore this hyperplane still surjects onto the quotient.
+
+Let $m$ be the number of boundary entries of row one covered by the prescription. Its first $m-1$ boundary entries are zero and the next is one. Put $a=\max(0,p-u_2)$. If $a>0$, row two has a corresponding prescription of length $a$ within its first $c$ entries and $a<m$. No further row meets the prescription.
+
+\paragraph{Counting line relations.}
+Index the boundary columns from zero to $b-1$ in tape order. There are $q^k$ lines of coefficient vectors whose largest active index is $k$. Expose their equations in increasing row order. At any unprescribed largest active position the digit is fresh, so the equation costs a factor $q^{-1}$. At a prescribed largest position the equation is automatic on a zero and impossible on a one.
+
+Write $[j]_q=(q^j-1)/(q-1)$. For $a=0$ the expected number of relation lines, multiplied by $q^n$, is
+\[
+ [b]_q-[m]_q+q[m-1]_q=[b]_q-1 .
+\]
+For $a>0$ the same count gives
+\[
+ [b]_q-[m]_q+q([m-1]_q-[a]_q)+q^2[a-1]_q=[b]_q-1-q.
+\]
+Consequently boundary success is at least $1-([b]_q-1)q^{-n}$. The independent probability $B_n/B_{n-b}$ is at most $1-[b]_q q^{-n}+[b]_q^2q^{-2n}$ by two-term inclusion-exclusion. Since $n\ge 2b+1$ the resulting margin in $Q$ is at least $\frac18 q^{-n}$, using $B_j>1/4$ for all $j$. This last bound follows by taking the first two factors at $q=2$ and bounding the remaining product below by $1-\sum_{a\ge3}2^{-a}$.
+
+\subsection{Projection and Fourier weights}\label{sub:boundary3}
+When $c<p\le n-c$, the prescribed one lies in a middle column $(1,Z)$ with $Z$ uniform in $\ff^{n-1}$ and independent of the boundary. Subtract multiples of this column from the others to clear the first row and remove that row and column. The $N=n-1$ remaining rows have boundary
+\[
+ (L_i,R_i-Z_iR_1),\qquad 2\le i\le n ,
+\]
+since $L_1=0$. The remaining middle columns project to independent uniform vectors in $\ff^N$, independent of the new boundary. This holds even conditional on their original first entries and on the pivot. Thus the completion factor after boundary success is $B_{N-b}$. In the free case retain $N=n$ and the original boundary. Write $s=n-N+1$ for the first retained row.
+
+\paragraph{Frequencies on the transposed boundary.}
+For a $b\times N$ frequency matrix $M$ let its columns be $(a_i,d_i)$ in $\ff^c\oplus\ff^c$, for $s\le i\le n$. At depth $\lambda$, let $D_\lambda$ move a vector supported on the last $\lambda$ positions to the first $\lambda$, in order, filling the rest by zeros. Averaging a nontrivial additive character over the independent digits forces
+\[
+ d_n=0,\qquad d_i\text{ supported on the last }\lambda_i
+ \text{ positions},\qquad a_{i+1}=-D_{\lambda_i}d_i
+\]
+for every retained edge $s\le i<n$. In the free case one also needs $a_s=0$, and the surviving weight is one.
+
+In the projected case $a_2$ must be supported on the first $\lambda_1$ entries. Move it to the last $\lambda_1$ entries to get $v=D_{\lambda_1}^{-1}a_2$. Conditional on $R_1$, averaging over $Z$ forces $R_1$ orthogonal to $D=\langle d_i\rangle$. The remaining character evaluates $v$ on the uniform $R_1$. Thus its average with this constraint is $q^{-\dim D}$ if $v\in D$, and zero otherwise. In either case all Fourier weights are nonnegative and at most one.
+
+\subsection{An exact sum with a positive rank-two term}\label{sub:boundary4}
+Let $A_r$ denote the sum of these weights on frequency matrices of rank $r$. For the normalized Fourier transform of the full row rank indicator on $b\times N$ matrices the coefficient at rank $r$ is
+\[
+ \sum_{a=r}^b\genfrac{[}{]}{0pt}{}{b-r}{a-r}_q
+ (-1)^a q^{\binom a2-aN}
+ =(-1)^r q^{\binom r2-rN}\frac{B_{N-r}}{B_{N-b}} .
+\]
+Indeed expand the indicator as a sum of $(-1)^a q^{\binom a2}$ over $a$-spaces of the left kernel. By character orthogonality only spaces containing the frequency's column span contribute, each with mass $q^{-aN}$. Both this expansion and the evaluation follow from the finite product identity
+\[
+ \sum_{a=0}^m \genfrac{[}{]}{0pt}{}{m}{a}_q(-x)^a q^{\binom a2}
+ =\prod_{j=0}^{m-1}(1-xq^j),
+\]
+obtained by counting subspaces according to containment in a fixed hyperplane and inducting on $m$. The brackets count the indicated subspaces. Fourier inversion and completion by the middle columns give
+\[
+ Q=B_N+\sum_{r=1}^b(-1)^r q^{\binom r2-rN} B_{N-r} A_r .
+\]
+
+\paragraph{A lower bound.}
+A nonzero surviving matrix must have some $d_i\ne0$. At the last such $i$ the next column is pure left and nonzero, so rank one is impossible. Set
+\[
+ K=\max_{1\le h\le c}\#\{s\le i<n:\lambda_i=h\}.
+\]
+If $K=0$ the sum vanishes. Otherwise take $a_s=0$ and allow $d_i$ to be any multiple of the final coordinate vector at the $K$ edges of one maximizing depth, zero elsewhere. Every nonzero choice has rank two since the left vectors are multiples of one fixed coordinate vector. Its weight is at least $q^{-1}$, hence $A_2\ge(q^K-1)/q$.
+
+\subsection{Rank three branches at only two depths}\label{sub:boundary5}
+Fix the column span $T\subseteq\ff^c\oplus\ff^c$ of dimension $r$. Let $U,D$ be its left and right projections of dimensions $v,u$. Then $u+v\ge r$. We bound the number of possible matrices with this span by counting sequences of columns in $T$ subject to the shift conditions.
+
+\paragraph{Two directions.}
+Forward, there are at most $q^v$ initial values for $a_s$. Given $a_i$, the right vector $d_i$ lies in a fiber of dimension $r-v$, and the next $a_{i+1}$ is determined. Backward, $d_n=0$ and each $a_i$ lies in a fiber of dimension $r-u$, with the preceding right vector determined by the inverse shift when $i>s$. This includes depth zero where the relevant support space is zero. Taking the direction with larger projection dimension gives a count at most
+\[
+ q^{r+N\lfloor r/2\rfloor}.
+\]
+
+\paragraph{Additional restriction for rank three.}
+Suppose $r=3$. If either projection has dimension three the corresponding fibers have dimension zero and the count is at most $q^3$. Otherwise at least one projection has dimension two.
+
+If $v=2$, use the forward direction. Two possible right vectors in one fiber must differ by a multiple of a fixed nonzero $w$ spanning the right vectors with $(0,w)\in T$. Branching at depth $\lambda_i$ therefore requires $w$ supported on its last $\lambda_i$ positions and $D_{\lambda_i}w\in U$. Distinct admissible depths give linearly independent shifted vectors because their first nonzero positions are distinct. Thus at most two distinct positive depths can admit branching.
+
+If $u=2$ use the backward direction. The same argument with a left fiber vector and inverse shifts permits at most two depths, with one unrestricted terminal choice at $a_s$. In either direction the number of possible matrices per span is at most
+\[
+ q^{3+\min(N,2K)}.
+\]
+
+\subsection{Summation and the weighted bound}\label{sub:boundary6}
+Suppose $K>0$ and put $X=q^{-2N+K}$. The rank-two term is at least $X/8$ by $A_2\ge(q^K-1)/q$ and $B_{N-2}>1/4$. For each $r$ the number of possible spans is at most
+\[
+ \genfrac{[}{]}{0pt}{}{2c}{r}_q
+ \le q^{r(2c-r)}/B_r\le4q^{r(2c-r)},
+\]
+by counting ordered independent lists and dividing by the number of bases per space.
+
+The absolute rank three term divided by $X$ is at most
+\[
+ 4q^{6c-3-N-K+\min(N,2K)}
+ \le4q^{6c-3-N/2}.
+\]
+If rank three occurs then $c\ge2$ and $N\ge16c-1$. The first exponent is integral and at most $-7$, so this costs at most $1/32$. For odd $r\ge5$ the corresponding ratio is at most
+\[
+ 4q^{2cr-\binom r2-(r-3)N/2-K}.
+\]
+At $r=5$ the exponent is at most $-6c-10$ and it decreases by at least one per increment of $r$. The entire higher odd sum therefore costs at most $1/32$. Every remaining even term is nonnegative, proving
+\[
+ Q\ge B_N+\tfrac1{16}q^{-2N+K}\qquad(K>0).
+\]
+For $K=0$ we have $Q=B_N$. In particular $B_{n-1}>B_n$ makes the middle prescription strict even in this case. Together with the boundary prescriptions this proves Theorem~\ref{th:boundary}.\hfill\(\square\)

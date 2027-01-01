@@ -1,0 +1,664 @@
+\input{style.tex}
+\newcommand{\ff}{\mathbb F_q}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\gb}[2]{\genfrac{[}{]}{0pt}{}{#1}{#2}_q}
+\newcommand{\topic}[1]{\par\medskip\noindent\textbf{#1.}\enspace}
+\begin{document}
+\paper{Joint ranks of repeated pairs\\in Jacobi--Trudi matrices over finite fields}{Joint ranks of repeated pairs in Jacobi--Trudi matrices over finite fields}
+\begin{abstract}
+We prove the inequality of Anzis et al.\ for a family of overlapping windows with successive start differences $1,3,1,3,\ldots$. A prescribed prefix leaves two free entries in the first row. In even width $n\ge6$ the probability of invertibility is strictly greater than $\prod_{j=1}^6(1-q^{-j})$ over every finite field. In odd width $n\ge5$ the product can be stopped at five. Complementary minors give a second prescription at even width. The proof follows two coefficient lists in a polynomial module of rank four. A constraint on successive matrix traces and a bound on the extreme basis degrees reduce the comparison to finite calculations with integer polynomials. We give the certificate programs and an exact distribution formula for the two ranks, their joint rank and the rank before the final row.
+\end{abstract}
+
+\section{The probability and the main result}\label{sec:first}
+Let $X_0=1$, let $X_j=0$ for $j<0$, and take the positive coefficients of $X(z)=\sum_{j\ge0}X_j z^j$ independently and uniformly in $\ff$. For a partition $\lambda$ with $n$ positive parts, Anzis, Chen, Gao, Kim, Li and Patrias \cite[Conjecture 5.10]{Anzis} proposed that
+\[
+ \PP\bigl(\det(X_{\lambda_i-i+j})_{1\le i,j\le n}\ne0\bigr)
+ \ge B_n,\qquad B_k=\prod_{j=1}^k(1-q^{-j}).
+\]
+The right side is the probability of invertibility of a uniform square matrix. Arithmetic progressions in the parts give constant differences in the row starts \cite{Stair}. We consider alternating differences.
+
+Let $a_1,\ldots,a_n$ be the first $n$ terms of $0,1,4,5,8,9,\ldots$, and let $p$ be an integer with $0\le p<n$. A row starting at $a$ is $(x_a,\ldots,x_{a+n-1})$, where the first $p$ digits are $p-1$ zeros followed by one if $p>0$. The remaining digits are independent uniform. At $p=0$ all digits are free. Write $Q_p$ for the full-rank probability. Reversing the Jacobi--Trudi row order gives this experiment with
+\[
+ \lambda_{n+1-i}=n-p+a_i-i+1,\qquad x_j=X_{1-p+j}.
+\]
+
+\begin{theorem}[Paired starts]\label{th:main}
+Over every finite field the following strict inequalities hold.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item At even width $n=2r\ge2$, $Q_{n-2}>B_{\min(n,6)}$.
+\item At odd width $n=2u+1\ge3$, $Q_{n-2}>B_{\min(n,5)}$.
+\item At even width $n\ge4$, $Q_{n-1}>B_{\min(n-1,5)}$. At $n=2$, $Q_1=B_1$.
+\end{enumerate}
+Consequently each of these shapes satisfies the strict Anzis inequality.
+\end{theorem}
+
+For $p=n-2$ reverse the columns and number them from zero. The entries are $X_{a+2-j}$. At even width the rows test the following two coefficient lists on a polynomial $v$ of degree less than $2r$.
+\[
+ [z^{4i+2}]Xv,\qquad [z^{4i+3}]Xv,\qquad 0\le i<r .
+\]
+At odd width there is a single additional row. We first study the joint rank and then use a polynomial basis to follow the tests in order. The shift by four preserves the homogeneous constraints before imposing the degree cutoff. This gives a module over $\ff[z^4]$. The restriction on consecutive traces in Lemma~\ref{lem:trace} allows us to average the last three steps. The computations in Sections~\ref{sec:cert}--\ref{sec:odd} are part of the proof.
+
+\section{Two row spaces and their intersection}\label{sec:dist}
+Let $U,V$ denote the row spaces of the two lists in the original coordinates. Put $a=r-\dim U$, $b=r-\dim V$ and $i=\dim(U\cap V)$. The full corank is
+\[
+ \nu=a+b+i .
+\]
+The exact binary histogram for $r=10$ illustrates why marginal estimates can be misleading.
+\[
+\begin{array}{lr}
+\toprule
+\text{Event}&\text{Count out of }2^{30}\\ \midrule
+\dim U=10&1,072,848,896\\
+\dim V=10&1,072,848,896\\
+\dim U=\dim V=10&1,072,431,260\\
+\dim U=\dim V=10,\ i=0&352,939,136\\
+\dim U=\dim V=10,\ i=1&577,346,385\\
+\dim U=\dim V=10,\ i=2&128,580,360\\
+\dim U=\dim V=10,\ i\ge3&13,565,379\\
+\bottomrule
+\end{array}
+\]
+Among singular outcomes, $99.818\%$ have \emph{both} lists of full row rank. In those outcomes their intersection causes the deficiency.
+
+\topic{The marginal failures are uniformly rare}
+Put $f=\lfloor r/2\rfloor$. For a left relation in either list normalize its final nonzero coefficient to one. If its last row has index $4j+2$ or $4j+3$ below $n$, the column at that index makes the relation impossible. Otherwise expose the $n$ coefficients ending at that index in ascending order. Each successive equation determines a fresh digit. Summing over the $q^j$ choices at index $j$ gives
+\[
+ \EE\frac{q^a-1}{q-1}=\EE\frac{q^b-1}{q-1}
+ =\frac{q^r-q^f}{(q-1)q^{2r}}.
+\]
+Doing the same with the interleaved rows gives $\EE q^\nu=2-q^{2f-2r}$. In particular $\PP(\nu\ne i)\le2(q^r-q^f)/((q-1)q^{2r})$. Thus the intersection determines the whole corank distribution up to an exponentially small error in total variation.
+
+\subsection{An exact distribution for four ranks}
+We give a finite formula for the joint distribution of the four ranks. Write $M_2,M_3$ for the two original $r$-row matrices, $M$ for their interleaving and $C$ for $M$ without its last row. Use $A=(M_2,M_3,M,C)$ and $D_j=\dim\ker A_j$ on the right. Each component is measured in the same $n$-dimensional input space.
+
+\topic{Joint subspace moments}
+For $0\le h_j\le n$, sum over four subspaces $W_j\le\ff^n$ of dimensions $h_j$. Form a matrix $E$ with $4r$ columns indexed from zero. For each vector $v$ of a basis of $W_j$ and each test index $k$ of $A_j$, append the row whose entry at $l$ is $v_{k-l}$, extending $v$ by zeros. Let $E_+$ omit column zero. Define
+\[
+ H_{\boldsymbol h}=\sum_{(W_j)}
+  \one_{\rank E_+=\rank E}\ q^{-\rank E_+}.
+\]
+This is $\EE\prod_j\gb{D_j}{h_j}$, since $X_0=1$ gives the stated affine consistency test and each independent equation costs $1/q$. Inverting in the four coordinates gives
+\[
+ \PP(D_j=d_j\ \forall j)=
+ \sum_{\boldsymbol h\ge\boldsymbol d} H_{\boldsymbol h}
+ \prod_j(-1)^{h_j-d_j}q^{\binom{h_j-d_j}{2}}\gb{h_j}{d_j}.
+\]
+Here $\gb{D}{h}$ counts $h$-spaces. To verify inversion first choose a $d$-space in a $D$-space, then sum the signed weights over its superspaces. The resulting factor is $\prod_{i=0}^{D-d-1}(1-q^i)$ by the Gaussian binomial identity, hence vanishes unless $D=d$.
+
+\topic{Why the proof uses another representation}
+This exact formula grows quickly. For the inequality it suffices to control the stack and its prefixes. The following reduction retains those ranks and gives a comparison with bounded computational cost independent of $r$. The binary histogram instead uses direct rank updates on the normalized series, preserving the separate list ranks as well.
+
+\section{A polynomial representation of the two lists}\label{sec:graph}
+Fix a prime power $q$ and an integer $r\ge1$. Take $X(z)$ with $X_0=1$ and independent uniform positive coefficients. The two tests on $v\in\ff[z]_{<2r}$ read the coefficients of $Xv$ at $4i+2,4i+3$ for $0\le i<r$. Write $w=z^4$. Dividing $X$ by its series of terms in degrees divisible by four gives
+\[
+ X=1+za+z^2 b+z^3 c,\qquad a,b,c\in\ff[[w]].
+\]
+Each output list undergoes invertible lower triangular operations. The three series remain independent uniform, since conditional on the divisor this is an invertible linear change on each truncated series.
+
+\topic{Two equations per coefficient}
+Write $v=x_1+zx_2+z^2f_1+z^3 f_2$ in pairs $x,f$ of polynomials in $w$. Set
+\[
+ G=\begin{pmatrix}1&wc\\a&1\end{pmatrix},\qquad
+ T=G^{-1}\begin{pmatrix}b&a\\c&b\end{pmatrix}
+ =\begin{pmatrix}R&L\\N&M\end{pmatrix}.
+\]
+The two outputs are $G(f+Tx)$. With subscripts denoting coefficients in $w$, define
+\[
+ A=\begin{pmatrix}1&0\\-2L_0&-1\end{pmatrix},
+ \qquad y=Af,\qquad U=AT.
+\]
+The equations become $y+Ux=0\bmod w^r$. These transformations preserve the rank of each prefix of interleaved tests, including an odd prefix, because $AG_0^{-1}$ is lower triangular and invertible. They can mix the lists, so this assertion alone gives no rank law for either list in isolation.
+
+Use the original degree $\delta(x,y)=\deg_z v$, computed with $f=A^{-1}y$. The input restriction for the square is $\delta(x,y)<2r$. We take $\delta(0,0)=-\infty$. The initial columns corresponding to $1,z,z^2,z^3$ have degrees $0,1,2,3$, respectively. Multiplication by $w$ adds four to a degree.
+
+\subsection{The conditional distribution of a coefficient}
+Write $\Delta=R-M$, $D=\det T$ and $\operatorname{tr}$ for matrix trace. Direct multiplication gives
+\begin{equation}\label{eq:relation}
+(1-wac)\,T =
+ \begin{pmatrix} b-wc^2&a-wbc\\ c-ab&b-a^2\end{pmatrix},
+ \qquad
+ \Delta(1-wD)=L^2-wN^2.
+\end{equation}
+The second identity follows by substitution, using $D=(b^2-ac)/(1-wac)$. In particular $L_0=a_0$, $R_0=b_0$, $N_0=c_0-a_0b_0$. At every index $s$, the triple $(L_s,R_s,N_s)$ is uniform conditional on earlier triples. Indeed $GT$ has columns $(b,c)^{\mathsf T},(a,b)^{\mathsf T}$, so given earlier coefficients its equations recover $a_s,b_s,c_s$ from the triple, in that order.
+
+\topic{One prescribed trace}
+For $s\ge1$ the coefficient of \eqref{eq:relation} gives
+\begin{equation}\label{eq:trace}
+\operatorname{tr} U_s
+ =\Delta_s-2L_0 L_s
+ =\sum_{i=1}^{s-1}L_i L_{s-i}
+ -(N^2)_{s-1}+(\Delta D)_{s-1}.
+\end{equation}
+This is known before the $s$th triple. Thus $U_s$ is uniform on the three-dimensional affine space of matrices with this trace.
+
+There is more information one step ahead. For $s\ge2$,
+\begin{equation}\label{eq:slope}
+\operatorname{tr} U_{s+1}=\text{constant}+\operatorname{tr}(K U_s),
+\end{equation}
+with the constant measurable before step $s$ and a single matrix $K$ working at all those steps. Define it for arbitrary $W$ by
+\[
+ \begin{split}
+ \operatorname{tr}(K A W)={}&2L_1 W_{12}-2N_0W_{21}\\
+ &+\Delta_0\operatorname{tr}((\operatorname{adj}T_0)W)
+      +D_0(W_{11}-W_{22}).
+ \end{split}
+\]
+This follows by collecting terms involving $T_s$ in \eqref{eq:trace} at $s+1$. The trace pairing is nondegenerate and $A$ invertible. At $s=1$ use \eqref{eq:trace} directly because $L_1^2$ replaces $2L_1 L_s$.
+
+\section{Reduced bases and successive traces}\label{sec:state}
+Let $\mathcal L_s$ be the $\ff[w]$-module of all polynomial pairs $(x,y)$ with $y+Ux=0\bmod w^s$. Begin at $s=0$ with the four initial columns. Use a basis $b_i$ whose degrees $d_i=\delta(b_i)$ are distinct modulo four. Then
+\[
+ \delta\left(\sum_i f_i b_i\right)=\max_i(4\deg_w f_i+d_i)
+\]
+for polynomial $f_i$, since the top coefficient cannot cancel.
+
+At step $s$ the discrepancy of a column is $[w^s](y+Ux)$. Order the four columns by increasing degree. Choose as pivots those whose discrepancies are independent of all previous discrepancies. There are two pivots, since $(0,w^s e)$ can give any discrepancy $e\in\ff^2$. Subtract from each nonpivot the combination of earlier pivots clearing its discrepancy, then multiply each original pivot by $w$.
+
+These columns form a basis of $\mathcal L_{s+1}$. In the cleared basis, a combination lies there precisely when both pivot coefficients are divisible by $w$. Clearing by earlier columns leaves every nonpivot degree unchanged. The two pivot degrees increase by four, so the residues stay distinct. Consequently
+\[
+ \dim\ker(\text{first }2s\text{ tests on }\deg_z v<n)
+ =\sum_i\max\left(0,\left\lceil\frac{n-d_i}{4}\right\rceil\right).
+\]
+Write $u_i=d_i-2s$. The four centered degrees sum to six and have distinct residues. At $s=r$ full square rank means the centered degrees are $0,1,2,3$. At $s=r-1$ the first test of the final pair removes one dimension exactly when some column of degree less than $2r$ has discrepancy with nonzero first component, since only constant multipliers affect this coefficient.
+
+\topic{Two types of columns}
+Call the cleared nonpivots active and the multiplied pivots passive. At step zero take $1,z$ active and $z^2,z^3$ passive. The passive columns have $x(0)=0$ and independent discrepancies. The active columns have independent $x(0)$ because the kernel of the discrepancy map on constant combinations of all four columns projects bijectively to $x(0)$ at each update.
+
+\subsection{Normalizing the two pairs}
+Use constant invertible changes within each type of columns to obtain the following frame. These changes describe the basis while keeping track of its original degrees and directions. They need not preserve degrees column by column.
+\begin{equation}\label{eq:frame}
+\begin{array}{c|cc}
+   &\text{active}&\text{passive}\\\hline
+ x&P=I+pw+\cdots&H=hw+\cdots\\
+ y&Q&B\\
+ (y+Ux)/w^s&Z(w)=Z+Z_1 w+\cdots&J(w)=I+jw+\cdots
+ \end{array}
+\end{equation}
+Here $P,H,Q,B$ each have two columns. Store the $x(0)$ direction of each actual active basis column and the discrepancy direction of each actual passive column. Thus an active direction $u$ has discrepancy $Zu$ and a passive direction $v$ has discrepancy $v$. For $s\ge1$ the basis polynomials are determined by coefficients earlier than $s$, since the passive discrepancies do not involve $U_s$.
+
+For the two pivots, there is a unique linear map $h'$ taking their independent discrepancies to their respective $x(0)$ vectors. Relative to the old frame, the normalized next active and passive frames have coefficient matrices
+\[
+ \begin{pmatrix}I\\-Z\end{pmatrix},\qquad
+ w\begin{pmatrix}h'\\I-Zh'\end{pmatrix}.
+\]
+Indeed the first matrix solves the discrepancy equations with arbitrary $x(0)$ and the second takes a prescribed output to its pivot representative before multiplying by $w$. The new passive directions are the old pivot discrepancies. For a nonpivot with low vector $u$ and discrepancy $v$, the new active direction is $u-h'v$.
+
+Reading coefficients gives the exact update
+\begin{equation}\label{eq:update}
+p'=p-hZ,\qquad Z'=Z_1-jZ,\qquad j'=j+Z'h'.
+\end{equation}
+For example the new passive output is $Z(w)h'+J(w)(I-Zh')$. Its linear term is $j+(Z_1-jZ)h'$. Also $j_*=j-Zh$ is determined before the current random triple. The contributions of $U_s$ to $j$ and $Z$ are $U_s h$ and $U_s$, respectively.
+
+\subsection{The next trace}
+For $s\ge2$ put $k=p-j_*+K$ and $d=\operatorname{tr} Z$. Both are determined before revealing $U_s$. The current $Z$ is uniform on matrices of trace $d$, since $Z-U_s$ depends only on earlier coefficients.
+
+\begin{lemma}[Successive traces]\label{lem:trace}
+For each history there exists a scalar $\eta$ fixed before the draw of $Z$ such that the next state satisfies
+\begin{equation}\label{eq:successive}
+\begin{split}
+ k'&=k-hZ-Zh,\\
+ d'&=\eta+\operatorname{tr}(kZ-hZ^2).
+ \end{split}
+\end{equation}
+The same $\eta$ must be used for every choice of $Z$ at this step.\end{lemma}
+
+\begin{proof}
+From \eqref{eq:update}, $j_*'=j$ and $k'=p-hZ-j+K$. This gives the first identity. In \eqref{eq:frame} one has
+\[
+ Z_1=U_{s+1}+U_s p+\text{a matrix fixed before step }s .
+\]
+Take traces in $Z'=Z_1-jZ$. By \eqref{eq:slope}, replacing $U_s$ with $Z$ in the resulting linear terms changes only the constant. Substitution of $j=j_*+Zh$ proves the second identity.
+\end{proof}
+
+\topic{Variation of the next trace}
+Cayley--Hamilton rewrites the variable part as
+\[
+ \operatorname{tr}((k-dh)Z)+(\operatorname{tr} h)\det Z.
+\]
+If $\operatorname{tr} h=0$, the next trace is uniform unless $k-dh$ is scalar, because the annihilator of the traceless matrices consists of scalars. If $\operatorname{tr} h\ne0$, write $Z=\left(\begin{smallmatrix}a&b\\c&d-a\end{smallmatrix}\right)$. Conditional on $a,b$ the expression is affine in $c$, with coefficient vanishing for exactly one $b$. Hence every value has probability at least $(q-1)/q^2$. These are marginal statements. The pivot choices and the next trace can remain dependent.
+
+Adding a scalar to $k$ shifts the unknown constant by a multiple of $d$ and changes $k'$ only by a scalar. Thus one may store $k$ modulo scalars when minimizing over $\eta$. This minimization yields a lower bound on any terminal payoff by backward induction. An exact law requires the actual $\eta$ or its conditional distribution.
+
+\subsection{The binary state}
+Over $\mathbb F_2$ store the matrix class $C=k+dh\bmod\langle I\rangle$ and the bit $t=\operatorname{tr}h$. The trace $d$ belongs to the current state. Here $t$ is local to this discussion. For any representative $C$ of its class, \eqref{eq:successive} takes the form
+\begin{equation}\label{eq:bits}
+\begin{aligned}
+ d'&=\eta+\operatorname{tr}(CZ)+t\det Z,\\
+ t'&=\operatorname{tr}h',\\
+ C'&=C+tZ+d'h'\pmod{\langle I\rangle}.
+ \end{aligned}
+\end{equation}
+Indeed $hZ+Zh=dh+tZ$ modulo scalars by polarization of Cayley--Hamilton. A different representative changes only $\eta$.
+
+The trace of $k$ is constant by \eqref{eq:successive}. At the initial step $p=h=j=0$, so $p'=0$ and $j_*'=0$. Propagating these variables through step one therefore gives $\operatorname{tr} k=\operatorname{tr} K$ at step two. Moreover $A=I$ and $K=\Delta_0\operatorname{adj}T_0+D_0 I$ in the binary field. Thus
+\[
+ \operatorname{tr}C+dt=L_0 .
+\]
+This identity is optional in a lower bound that allows extra states.
+
+\topic{Coordinates of the two lines}
+Only the first line of each type in degree order need be retained. Adding the first column of one type to the second column of that same type preserves degrees and both normalized frames. One may also change the low and discrepancy coordinates simultaneously. This conjugates $Z,h',C$ and preserves \eqref{eq:bits}, trace and determinant. Thus one may take the active directions to be $e_1,e_2$. The passive directions can be $e_1,e_2$ if their first line equals the first active line and $e_2,e_1$ otherwise.
+
+After a step the new first active direction is that of the lower-degree nonpivot after clearing. The first passive direction is the discrepancy of the lower-degree pivot. They are compared in the same coordinates before any new normalization. A proof that retains only whether $C$ is scalar may minimize over all representatives compatible with this information before drawing $Z$.
+
+\subsection{A bound on the extreme degrees}
+\begin{lemma}[Extreme degrees]\label{lem:tail}
+For every prime power, every step $s\ge0$ and every integer $b\ge0$, the four centered degrees $u_i=d_i-2s$ obey
+\begin{equation}\label{eq:tail}
+\Pr\{\min_i u_i<-b\ \text{or}\ \max_i u_i>3+b\}
+ \ \le\ \frac{2 q^{-b}}{q-1}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+This estimate concerns the original random experiment. Return to the series $X$ before the initial division, since all these kernel dimensions are invariant under that division.
+
+\textit{Lower tail.}
+Put $n=2s-b$. The event on the left below $-b$ is that some nonzero polynomial $v$ of degree $<n$ passes all $2s$ homogeneous tests. It is empty for $n\le0$. For positive $n$ the least exponent of $v$ must be $4i+j$ with $j=0,1$, since otherwise the leading nonzero coefficient of $Xv$ would be tested. Each such valuation gives $q^{n-4i-j-1}$ lines when $4i+j<n$. Each line costs $q^{-2s+2i}$, since all later coefficients of $Xv$ are successively uniform. The union bound is at most
+\[
+ q^{-b}(q^{-1}+q^{-2})\sum_{i\ge0}q^{-2i}=q^{-b}/(q-1).
+\]
+
+\textit{Upper tail.}
+Set $n'=2s+b$. The sum of the four ceilings $\lceil(n'-d_i)/4\rceil$ without taking positive parts equals $n'-2s$, by the distinct residues and $\sum d_i=8s+6$. Thus some $d_i>n'+3$ exactly when the $2s$ rows on $n'$ columns are dependent.
+
+Reverse the coefficients of a nonzero such row relation about degree $4s-1$, obtaining $a$ supported on residues zero and one below $4s$. Its equations say that $v=Xa\bmod z^{4s}$ has zero coefficients from $4s-n'$ to $4s-1$. Thus $v$ is nonzero, has degree $<2s-b$, and $X^{-1}v$ passes the same tests. This is impossible if $n'\ge4s$. Otherwise inversion preserves the uniform law by triangularity. The lower-tail estimate applies, proving \eqref{eq:tail}.
+\end{proof}
+
+\subsection{Grouping four consecutive degrees}
+For the all-field estimates use a coarser order that permits ties. Put $m=\lceil r/2\rceil$, $\epsilon=r\bmod2$, and
+\[
+ \delta(x,y)=\max(\deg_w x,\deg_w y+\epsilon).
+\]
+The input restriction is $\delta<m$. The initial two $x$ columns have degree zero and the two $y$ columns degree $\epsilon$. The normalized graph can use the coordinate columns of $y$, since $A$ is invertible. A basis is reduced in this order when its four leading vectors are independent. The leading vector at degree $D$ collects $[w^D]x$ and $[w^{D-\epsilon}]y$.
+
+Choose pivots by increasing $\delta$ with passive columns first at a tie. The basis proof is unchanged. Clearing by an earlier column of the same degree is a triangular operation on leading vectors. Multiplying a pivot by $w$ raises its degree by one. The leading vectors therefore remain independent and \eqref{eq:frame}--\eqref{eq:successive} still apply.
+
+\topic{Transferring the tail estimate}
+If the four degrees are $\delta_i$, define deficits $m-\delta_i$. Their multiset is
+\[
+ \left\{\left\lceil\frac{2r-d_i}{4}\right\rceil:1\le i\le4\right\},
+\]
+where the $d_i$ use the original scalar degree. Indeed for every integer $l$ the dimension at input cutoff $2r+4l$ is both the sum of the positive parts of $m-\delta_i+l$ and the corresponding sum for the displayed multiset. This follows by counting polynomial multipliers in either reduced basis. Consecutive differences recover all level counts. We only transfer the multiset. The active and passive labels need not agree between the two orders.
+
+With $j=r-s$ steps to go use $u_i=d_i-2s$ in the displayed formula, replacing $2r-d_i$ by $2j-u_i$. In particular when $j=11$ and $-10\le u_i\le13$, all four deficits are in $[3,8]$. This is where the uniform degree estimate \eqref{eq:tail} enters the all-field comparison.
+
+\section{Pivot probabilities and the last three steps}\label{sec:pivot}
+Use the integer deficit $m-\delta_i$ of each basis column. With $j$ steps left the sum of the four deficits is $2j$. A pivot loses one unit of deficit. Full rank requires all deficits to vanish at the end, so a deficit outside $[0,j]$ precludes success. Write the two active deficits in decreasing order, followed by the two passive deficits in decreasing order. Thus $2121$ denotes $(2,1,2,1)$. For this analysis take passive columns first at ties. Process larger deficits before smaller ones.
+
+Put $t=1/q$ and $G=1-t-t^2$. At every step $s\ge1$ the current $Z$ is uniform of fixed trace $d$. Set
+\[
+ p=G+t^2\one_{d=0},\qquad z=t^3\one_{d=0}.
+\]
+These are the probabilities of rank two and rank zero. Indeed each fixed input line is killed with probability $t^2$ since evaluation at a nonzero vector is uniform. Summing over lines gives $1-p-z+(q+1)z=(q+1)t^2$.
+
+\topic{Pivot probabilities}
+Write $A_1,A_2$ and $P_1,P_2$ for the active and passive columns. Let $u$ be the input line of $A_1$ and $v$ the discrepancy line of $P_1$. Put
+\[
+ e=\begin{cases}t^3\one_{d\ne0}&u\ne v,\\(t^2-t^3)\one_{d=0}&u=v,\end{cases}
+ \qquad f=t^2-e-z.
+\]
+The probability of rank one with kernel $u$ and image $v$ is $e$. The corresponding maps are the nonzero elements of a line of matrices. Trace vanishes on that line exactly when $u=v$. The probability of rank one with kernel $u$ and image different from $v$ is $f$, as is that of rank one with image $v$ and kernel different from $u$. The latter count uses the same evaluation argument on the transpose.
+
+In this table $12$ means the pivot pair $A_1,P_2$, and similarly for the other mixed pairs. The rows follow by taking the first two independent discrepancies using the counts just obtained. For instance $Zu$ falls outside $v$ with probability $1-t$.
+\[
+\begin{array}{c|cccccc}
+ &AA&11&12&21&22&PP\\\midrule
+ AAPP&p&1-p-t^2-f&f&f&e&z\\
+ APAP&t-t^2-f&1-t&f&f&0&e+z\\
+ APPA&0&1-t&t-t^2&0&0&t^2\\
+ PAAP&0&1-t&0&t-t^2&0&t^2\\
+ PAPA&0&1-t&0&0&0&t\\
+ PPAA&0&0&0&0&0&1
+\end{array}
+\]
+
+\subsection{One and two steps remaining}
+With one step left, both columns of deficit one must pivot. The success probability is $1$ for two passive columns, $1-t$ for a mixed pair and $p$ for two active columns. All probabilities below are conditional on the current history. By gain we mean the success probability minus $G$.
+
+\topic{The state $2110$}
+To permit success, $A_1$ must pivot and the first three columns $A_1,P_1,A_2$ must supply both pivots. These requirements say $Zu\ne0$ and $\operatorname{im}Z\not\subseteq v$. Each failure has probability $t^2$ and the intersection has probability $e+z$. On success at this stage the final pair of deficit one is mixed. Therefore the two-step success probability is
+\[
+ (1-t)(1-2t^2+e+z).
+\]
+Its gain is
+\begin{equation}\label{eq:mixed}
+\begin{array}{ll}
+ -t^2+3t^3-t^4 & (u\ne v),\\
+ t^3 & (u=v,\ d=0),\\
+ -t^2+2t^3 & (u=v,\ d\ne0).
+ \end{array}
+\end{equation}
+At $2200$ the two active columns must pivot and the next two required pivots are passive. The success probability there is $p$.
+
+\topic{The state $1111$}
+Both passive columns pivot first. This leaves the two active columns to pivot at the final step. Denote the current trace by $d$ and the next by $d'$. The gain is exactly $t^2\PP(d'=0)$. For $s\ge2$, equation \eqref{eq:successive} and the trace calculation following it give the lower bounds
+\begin{equation}\label{eq:equal}
+\begin{array}{ll}
+ t^3-t^4 & \operatorname{tr}h\ne0,\\
+ t^3 & \operatorname{tr}h=0,\quad k-dh\text{ nonscalar},\\
+ 0 & \text{otherwise}.
+ \end{array}
+\end{equation}
+The next two estimates combine these gains with \eqref{eq:mixed}. They apply when the three-step calculation begins at $s\ge2$, equivalently $r\ge5$.
+
+\begin{lemma}[State 2121]\label{lem:2121}
+The conditional success probability in state $2121$ is at least $G+t^4$ for every history at $s\ge 2$.\end{lemma}
+
+\begin{proof}
+The first pivot is $P_1$. Choose coordinates in the common input and discrepancy plane so $v=\langle e_1\rangle$, using simultaneous conjugation to preserve traces and \eqref{eq:successive}. Represent $u$ by $e_2$ if the lines differ and by $e_1$ otherwise. Let $y=e_2^{\mathsf T}Zu$ for this representative. It is uniform in $\ff$.
+
+If $y\ne0$ the second pivot is $A_1$. The new state is $1111$ and $h'=u e_2^{\mathsf T}/y$ since it sends $e_1$ to zero and $Zu$ to $u$. If $y=0$, $P_2$ is the second pivot and the next state is $2110$ with the same lines $u,v$. Indeed clearing $A_1$ by $P_1$ preserves its input, and multiplying $P_1$ by $w$ preserves its discrepancy at the next step.
+
+\topic{Different lines}
+Here $\operatorname{tr}h'=1/y$ on the first branch. By \eqref{eq:mixed} and \eqref{eq:equal} the total gain is at least
+\[
+ (1-t)(t^3-t^4)+t(-t^2+3t^3-t^4)=t^4 .
+\]
+
+\topic{Coincident lines}
+Now $y=Z_{21}$. Fix all other entries of $Z$, retaining the uniform choice of $y$. By \eqref{eq:successive} the function $d'(y)$ is affine, with slope
+\[
+ k_{12}-d h_{12}-(\operatorname{tr}h)Z_{12}=k'_{12}.
+\]
+Indeed $Z^2=dZ-(\det Z)I$ and $(hZ+Zh)_{12}=d h_{12}+(\operatorname{tr}h)Z_{12}$.
+
+If $d'(0)=0$ the branch $y=0$ alone supplies $t\cdot t^3$, and all other branches have nonnegative gain. Otherwise at $y\ne0$, $\operatorname{tr}h'=0$ and
+\[
+ (k'-d'h')_{12}=k'_{12}-d'(y)/y=-d'(0)/y\ne0.
+\]
+Thus \eqref{eq:equal} gives $t^3$ on this branch. Together the gains are at least $(1-t)t^3+t(-t^2+2t^3)=t^4$.
+\end{proof}
+
+\begin{lemma}[State 2211]\label{lem:2211}
+For $s\ge2$, the gain in state $2211$ is at least $2t^5$ if $d\ne0$ and at least $t^4-t^6$ if $d=0$. In particular it is at least $2t^5$ for every $q\ge3$.\end{lemma}
+
+\begin{proof}
+The state can only follow $2222$. Indeed the nonpivots must both have had deficit two and each pivot must have dropped from two to one. Both prior pivots were passive by the tie rule, so $h=0$. Consequently
+\[
+ k'=k,\qquad d'=\eta+\operatorname{tr}(kZ).
+\]
+There are three possible transitions.
+\begin{itemize}\setlength{\itemsep}{3pt}
+\item For invertible $Z$, both active columns pivot. The new state is $1111$ with $h'=Z^{-1}$.
+\item At rank one, one active column and one passive column pivot. The new state is $2110$. The new active line of deficit two is $\ker Z$, since the second active direction after clearing is a nonzero combination annihilated by $Z$. The passive line of deficit one is $\operatorname{im}Z$, coming from the active pivot. These lines coincide exactly when $d=0$.
+\item At rank zero the state becomes $2200$ with trace $d'=\eta$.
+\end{itemize}
+
+\topic{Nonzero trace}
+The first two alternatives have probabilities $G$ and $t+t^2$. For the first one, $\operatorname{tr}h'=d/\det Z\ne0$, and for the second one the two lines differ. The total gain by \eqref{eq:mixed} and \eqref{eq:equal} is therefore at least
+\[
+ G(t^3-t^4)+(t+t^2)(-t^2+3t^3-t^4)=2t^5.
+\]
+Here $\eta$ may be arbitrary. Controlling the zero trace case requires that the same $\eta$ apply to all possible current matrices.
+
+\topic{The zero trace case}
+Assume $d=0$ at $2211$. Ranks two, one and zero now have probabilities $1-t$, $t-t^3$ and $t^3$, respectively.
+
+If $k$ is scalar and $\eta=0$, then $d'=0$ always. Rank one gives gain $t^3$ by agreement of the two lines. Rank zero gives gain $t^2$ at $2200$, and rank two gives at least zero. The total is at least
+\[
+ (t-t^3)t^3+t^3t^2=t^4+t^5-t^6 .
+\]
+
+\topic{Exceptional invertible matrices}
+In all other cases we claim that at most $q-1$ invertible traceless matrices $Z$ satisfy
+\begin{equation}\label{eq:special}
+k-d'Z^{-1}=\lambda I\quad\text{for some }\lambda\in\ff.
+\end{equation}
+For scalar $k$ we now have $d'=\eta\ne0$. This forces $Z$ itself to be scalar, giving at most $q-1$ choices.
+
+For nonscalar $k$ equation \eqref{eq:special} requires $d'\ne0$ and $k=\lambda I+d'Z^{-1}$. Multiplying by $Z$ and taking traces yields $\operatorname{tr}(kZ)=2d'$, so $d'=\eta+2d'$ or $d'=-\eta$. Thus $Z$ is uniquely determined by $\lambda$ whenever $k-\lambda I$ is invertible. Since $\operatorname{tr}Z^{-1}=0$, we need $2\lambda=\operatorname{tr} k$. In odd characteristic this leaves at most one choice. In characteristic two we need $\operatorname{tr}k=0$, and $\det(k-\lambda I)=\det k+\lambda^2$ has exactly one root over the finite field. This proves the claim.
+
+On the other invertible matrices \eqref{eq:equal} gives gain $t^3$. The exceptional matrices have probability at most $(q-1)/q^3=t^2-t^3$. Even using the worst value in \eqref{eq:mixed} on every rank one matrix, the total gain is at least
+\[
+ (1-t-t^2+t^3)t^3+(t-t^3)(-t^2+2t^3)=t^4-t^6 .
+\]
+Finally $t^4-t^6\ge2t^5$ for $t\le1/3$.
+\end{proof}
+
+\section{The first four lengths}\label{sec:short}
+Here $t=1/q$, $G=1-t-t^2$ and a gain is the success probability minus $G$. The initial discrepancy on the active pair is $U_0$. Its determinant vanishes exactly when $b_0^2=a_0c_0$, an event of probability $t$ by counting separately $a_0=0$ and $a_0\ne0$. Also $\operatorname{tr}U_0=-a_0^2$.
+
+For $r=1$ we get $Q=1-t>B_2$. For $r=2$ the first pivots are passive, so the active discrepancy at step one is $Z=U_1$. Its trace is zero at least when $a_0=N_0=0$, an event of probability $t^2$, by \eqref{eq:trace}. Thus $Q\ge G+t^4>B_4$, using $B_4-G=2t^5-t^8-t^9+t^{10}$.
+
+\topic{Three pairs}
+The initial state is $2211$. On the invertible branch the next state is $1111$. In particular if $a_0\ne0$ and $U_0$ is invertible, which occurs with probability $(1-t)^2$, then $h=U_0^{-1}$ has nonzero trace. At step one the extra term $L_1^2$ in $\operatorname{tr}U_2$ replaces a linear term. This does not affect the coefficient of $Z_{21}$ since $L_1$ is $Z_{12}$ plus a known constant. In the next discrepancy trace the coefficient of $Z_{21}$ is still affine in $Z_{12}$ with nonzero slope $-\operatorname{tr}h$. Therefore the gain is at least $t^3-t^4$ as in the $1111$ argument. The other invertible branch gives nonnegative gain.
+
+At rank one, the two lines at $2110$ differ if $a_0\ne0$ and coincide otherwise. The two probabilities are $t-t^2$ and $t^2-t^3$. Rank zero has probability $t^3$ and gives state $2200$ with trace zero. The total gain is at least
+\[
+\begin{split}
+ &(1-t)^2(t^3-t^4)+(t-t^2)(-t^2+3t^3-t^4)\\
+ &\qquad +(t^2-t^3)(-t^2+2t^3)+t^5=3t^5-2t^6 .
+\end{split}
+\]
+This exceeds $B_6-G$ because $3-2t\ge2$ and $B_6\le B_4$.
+
+\subsection{Four pairs and the first trace}
+At length four the first two pivots are passive. At step one this leaves state $2211$ with $P=I$, $Q=-U_0$, $H=0$ and $J=I$ in the notation of the normalized frame. Thus $Z=U_1$, $h=0$ and the next trace is $d'=\operatorname{tr}U_2$. For $d=\operatorname{tr}Z\ne0$ the ordinary $2211$ computation gives gain at least $2t^5$. That calculation uses the successive trace law only from step two onward.
+
+Assume $d=0$. Write $y=Z_{12}=L_1$ and let $K_0$ be the matrix given by \eqref{eq:slope} with the term $2L_1 W_{12}$ omitted. At step two, $p'=j_*'=0$ by \eqref{eq:update}. Hence
+\[
+ k'=K=K_0+2y E_{21},\qquad
+ d'=\operatorname{tr}(K_0 Z)+y^2
+\]
+by \eqref{eq:trace}, where $E_{21}$ has its only nonzero entry, one, in position $(2,1)$.
+
+\topic{The exceptional invertible matrices}
+The $1111$ gain is at least $t^3$ unless $K-d' Z^{-1}$ is scalar. Let $\rho=(K_0)_{12}$. Since $Z^{-1}=-Z/\det Z$, an exception satisfies $K-\lambda I=\alpha Z$ for some scalars $\lambda,\alpha$.
+
+If $\rho\ne0$, then $y\ne0$ and $\alpha=\rho/y$. Thus $y$ and $\lambda$ determine $Z$, giving at most $q(q-1)$ choices. If $\rho=0$ and $y\ne0$, then $\alpha=d'=0$ and $K$ is scalar. This gives $d'=-2y^2+y^2\ne0$, a contradiction. Thus for $\rho=0$ we only need count invertible traceless matrices with $y=0$, again $q(q-1)$ choices.
+
+Using the worst rank-one gain and nonnegative rank-zero gain yields
+\[
+ (1-2t+t^2)t^3+(t-t^3)(-t^2+2t^3)=2t^5-2t^6 .
+\]
+For $q\ge3$ this exceeds $B_6-G$, since $B_6-G<t^5+2t^7$ by expansion, and $2-2t>1+2t^2$. For $q=2$ the direct binary count gives $45/128>B_6$.
+
+\section{A polynomial certificate for even width}\label{sec:cert}
+The displayed finite checks are part of the proof. The file \texttt{polynomial.py} uses integer arithmetic on coefficient lists in $X=q-3$. There is no sampling of fields.
+
+\topic{The lower numerator}
+For $j$ steps remaining and deficit state $x$ let $F_j(x)$ be a polynomial lower numerator with denominator $q^{3j}$. Use zero outside $[0,j]^4$ and one at the terminal zero state. For a pivot pair $\pi$ let $T_\pi x$ have the two nonpivot deficits first, followed by the two pivot deficits decreased by one. Sort within each pair in decreasing order.
+
+For each choice $a$ of zero or nonzero trace and equal or unequal first lines, multiply a row of the pivot table by $q^3$ to obtain weights $W_{a,\pi}$. At an ordinary step compute
+\[
+ F_j(x)=\mathop{\mathrm{cmin}}_{a}\
+ \sum_{\pi} W_{a,\pi} F_{j-1}(T_\pi x).
+\]
+Here $\mathrm{cmin}$ takes the minimum separately at each coefficient of $X$, padding with zeros. Its value at $X\ge0$ is at most every polynomial in the list. Each weighted sum bounds the corresponding conditional probability from below after division by $q^{3j}$. This proves the recursion by induction even if the minimizing choices could never occur together.
+
+\topic{The joint correction}
+With $j=3$ and $s\ge2$ replace the ordinary step in precisely two states by
+\[
+ F_3(2211)=q^9 G+2q^4,\qquad
+ F_3(2121)=q^9 G+q^5.
+\]
+These are the estimates of Lemmas~\ref{lem:2211} and~\ref{lem:2121} for $q\ge3$. The first relies on a passive-first predecessor. Every use below starts with at least four steps, so this predecessor is present in the calculation. At $s=0$ the trace law is unavailable and the following initialization is used instead.
+
+\subsection{Initialization and the uniform cutoff}
+When $5\le r\le11$, write $i=\lfloor r/2\rfloor$. At even $r$ all deficits initially equal $i$. The first step pivots both passive columns deterministically, and $N_r=F_r(i,i,i,i)$ is valid. When $r$ is odd the initial active pair goes first. The ranks two, one and zero of $U_0$ have counts $q^3-q^2,q^2-1,1$, respectively. Thus use
+\[
+ \begin{split}
+ N_r={}&(q^3-q^2)F_{r-1}(i,i,i,i)\\
+ &+(q^2-1)F_{r-1}(i+1,i,i,i-1)\\
+ &+F_{r-1}(i+1,i+1,i-1,i-1).
+ \end{split}
+\]
+The success probability is at least $N_r/q^{3r}$.
+
+\topic{Eleven remaining steps}
+For every $r\ge12$, take $s=r-11\ge1$. Equation \eqref{eq:tail} with $b=10$ puts each deficit between three and eight except with probability at most $2/(q^{10}(q-1))$. There are exactly 47 quadruples with entries in this interval, sum 22 and both pairs weakly decreasing. Put $V=\mathrm{cmin}_x F_{11}(x)$ over these quadruples. Then
+\[
+ Q\ge \frac{V}{q^{33}}\left(1-\frac{2}{q^{10}(q-1)}\right).
+\]
+The finite check below also implies positivity of $V$, as needed to multiply by the probability lower bound.
+
+\topic{The comparison polynomials}
+Put $P_6=\prod_{j=1}^6(q^j-1)$, so $B_6=P_6/q^{21}$. Each of the eight polynomials below has nonnegative coefficients in $X=q-3$ and a positive constant coefficient.
+\[
+ \begin{split}
+ &N_r q^{21}-q^{3r}P_6,\qquad 5\le r\le11,\\
+ &V\big(q^{10}(q-1)-2\big)q^{21}-q^{43}(q-1)P_6 .
+ \end{split}
+\]
+
+\subsection{The coefficient counts}
+The counts below include trailing zero coefficients through the larger nominal degree of the two products being subtracted. All uncounted coefficients are zero. The comparison is strict at $q=3$ as well as at every larger value.
+
+\[
+\begin{array}{crrr}
+\toprule
+ r&\text{Entries}&\text{Positive}&\text{Constant coefficient}\\
+ \midrule
+ 5&37&31&130698784325061\\
+ 6&40&34&3528867176776647\\
+ 7&43&37&82788685092560763\\
+ 8&46&40&2235294497499140601\\
+ 9&49&43&59496856105227245685\\
+ 10&52&46&1606415114841135633495\\
+ 11&55&49&43336084694247204321771\\
+ \ge12&66&60&4208952852824580910079330256\\
+ \bottomrule
+\end{array}
+\]
+
+\topic{Reproducing the comparison}
+In the code, index the active columns by $0,1$ and the passive columns by $2,3$. For the table let $d$ be the indicator of nonzero trace. The integer weights for $p,z,e+z,f$ are respectively
+\[
+ q^3-q^2-qd,\qquad 1-d,\qquad
+ Y,\qquad q-Y ,
+\]
+where $Y=1$ on distinct lines and $Y=q(1-d)$ on coincident lines. The weight for $e$ is $Y-(1-d)$. In particular a traceless rank-one matrix cannot have distinct kernel and image lines. This distinction assigns the correct probabilities to the mixed pivot pairs.
+
+Generate the six possible orders with the passive-first tie convention. For each of the four choices of trace and line relation, combine weights leading to the same successor. Multiply by the already computed successor polynomials, add, and retain coordinatewise minima. Only sums, differences, products and comparisons of integers enter the sign check. This completes the comparison for $q\ge3$.
+
+\section{The binary comparison at even width}\label{sec:binary}
+For $q=2$ use the original centered degrees of \eqref{eq:tail} and their active or passive labels. In addition keep four bits. They record equality of the two first lines, the trace $d$, $\operatorname{tr}h$, and whether $C$ in \eqref{eq:bits} is nonscalar. Here is the exact recursion used by \texttt{simple.py}.
+
+\begin{enumerate}\setlength{\itemsep}{4pt}
+\item Normalize the two active directions to the coordinate basis. List every ordered basis of passive directions consistent with the equality bit. For each such basis list every class $C$ modulo scalars consistent with the last bit, and both values of $\eta$.
+\item For each fixed choice, sum over all eight $Z$ of trace $d$. Take the greedy pivots and their map $h'$ from \eqref{eq:frame}--\eqref{eq:update}. Update the three matrix bits by \eqref{eq:bits} and compare the first new active direction with the first pivot discrepancy. Add two to the centered degrees of pivots and subtract two from the others.
+\item With $j$ steps left take zero if a degree is outside $[-2j,3+2j]$. At $j=0$ pay one for degrees $0,1,2,3$ and zero otherwise. At each earlier state take the minimum over choices in step one of the eight-branch average in step two.
+\end{enumerate}
+Every genuine history is included among the choices made before the average. Backward induction therefore gives a lower bound. All averages have denominators dividing $8^j$.
+
+\[
+\begin{array}{ccrrr}
+\toprule
+r& (b,j)&\text{States}&\text{Minimum}&\text{Bound for } Q\\
+\midrule
+8&(4,6)&1824&19/64&19/64\\
+9&(6,7)&4224&19/64&19/64\\
+\ge10&(8,8)&8160&19/64&2413/8192\\
+\bottomrule
+\end{array}
+\]
+At $s=2$ all degrees are automatically in $[-4,7]$. For $r\ge10$ the retention in \eqref{eq:tail} is at least $127/128$. Finally $2413/8192-B_6=2533/2097152>0$. The exact probabilities for $r=1,\ldots,7$ are in \texttt{simple.txt} and satisfy the theorem. This proves Theorem~\ref{th:main}(i).
+
+\section{One final row at odd width}\label{sec:odd}
+For $u\ge1$ use $n=2u+1$, $p=n-2$ and starts
+\[
+ S=\{4i,4i+1:0\le i<u\}\ \cup\ \{4u\}.
+\]
+These are $u$ complete pairs followed by the test at $4u+2$. We prove $Q>B_{\min(n,5)}$ at every such width. First take $q=2$.
+
+\topic{A marked line}
+Let $E$ be the kernel of the first output coordinate in the normalized discrepancy space. The first coordinate is the correct final test because $AG_0^{-1}$ is lower triangular. Record the pattern of equalities among the first active direction, the first passive direction and $E$. There are five possibilities. Any coordinate change of both frames carries $E$ along with those lines.
+
+At step $u$ the kernel on degree $<2u+1$ must have dimension one before the last row. The degree formula gives exactly the following possible sorted centered degrees.
+\[
+ (0,1,2,3),\quad(-1,1,2,4),\quad(-2,1,3,4),\quad(-3,2,3,4).
+\]
+Indeed the shortest degree must lie in $[-3,0]$ and the others must be positive. The distinct residues and sum six then give the list. The surviving vector is the shortest column. If active, its discrepancy is uniform on the plane even with trace fixed. For any nonzero input the map from traceless matrices to its two output coordinates is surjective, as seen in a basis starting with the input. Thus the final success probability is $1/2$. If passive, success is the indicator that its line differs from $E$.
+
+\topic{The finite bound}
+The script \texttt{terminal.py} uses these terminal values and the same pivot update. It allows either trace at each step before averaging the eight matrices, even without the successive trace restriction. It minimizes over all compatible line choices. With seven pairs remaining and all centered degrees in $[-7,10]$, the minimum over $1,800$ states is $39/128$. For $u\ge8$ equation \eqref{eq:tail} therefore gives $Q\ge2457/8192>B_5$. For $5\le u\le7$ start after one pair, with centered degrees in $[-2,5]$. The minimum is at least $77/256>B_5$ for these three lengths. For $u=1,2,3,4$ direct enumeration gives $3/8,3/8,45/128,173/512$ respectively.
+
+\subsection{Transition counts over arbitrary fields}
+We prove the same odd-width result for every $q\ge3$. Keep the ordinary centered degrees, the marked line $E$, and the order by increasing degree. The final success probability on an eligible shortest active column is now $1-1/q$. For a passive column it remains the indicator that its discrepancy line differs from $E$.
+
+Denote the first and second active columns by $A_1,A_2$ and the passive columns by $P_1,P_2$. Write $U,V$ for the low line of $A_1$ and discrepancy line of $P_1$. The equality pattern of $U,V,E$ has five possibilities. Fix a trace value for $Z$, and put $d=0$ if the trace is zero and $d=1$ otherwise. We count matrices out of the $q^3$ possible draws, retaining the actual pivot indices and the new first lines. Every nonzero vector has uniform image under $Z$, and the same holds for covectors acting on $Z$.
+
+\topic{Four orders using at most one evaluation}
+\begin{itemize}\setlength{\itemsep}{4pt}
+\item $PPAA$. Both passive columns pivot and the first lines remain $U,V$.
+\item $PAPA$. The pivot pair is $P_1,A_1$ unless $ZU$ is contained in $V$, in which case both passives pivot. The exceptional count is $q^2$. In either case the first lines remain $U,V$. In particular clearing $P_2$ by the two pivots in the mixed case gives low line $U$.
+\item $APPA$. For the $q$ matrices annihilating $U$ both passives pivot with first lines unchanged. Otherwise denote the line $ZU$ by $Y$. Its count for each $Y$ is $q(q-1)$. The pivots are $A_1$ and the first passive with discrepancy outside $Y$. The first lines become $U,Y$.
+\item $PAAP$. Use the map $Z$ followed by reduction modulo $V$. For the $q$ zero maps both passives pivot with unchanged first lines. Each possible kernel line $X$ of the nonzero map has count $q(q-1)$. The pivots are $P_1$ and the first active with low line outside $X$. The first lines become $X,V$.
+\end{itemize}
+
+\subsection{The two remaining orders}
+For $AAPP$ and $APAP$ a zero matrix contributes once if $d=0$, with passive pivots and unchanged first lines.
+
+\topic{Rank one}
+Put $X=\ker Z$, $Y=\operatorname{im} Z$. For each such pair of lines the count is $(q-1)(1-d)$ when $X=Y$ and $d$ otherwise, by scaling a nonzero map. Let $A_i$ be the first active whose low line differs from $X$, and $P_j$ the first passive whose discrepancy line differs from $Y$.
+\begin{itemize}\setlength{\itemsep}{3pt}
+\item For $AAPP$ the pivots are $A_i,P_j$ and the first lines become $X,Y$.
+\item For $APAP$ with $X=U$ and $Y=V$ the two passives pivot. Otherwise $A_i,P_j$ pivot. If $X\ne U$ and $Y\ne V$ the first lines become $X,Y$. In all other cases they remain $U,V$.
+\end{itemize}
+These cases follow by clearing the first nonpivot. For instance if $X\ne U$ and $Y=V$ in $APAP$, the column $P_1$ clears by $A_1$, leaving low line $U$.
+
+\topic{Rank two}
+Put $X=Z^{-1}V$, $Y=ZU$. If $X=U$ then $Y=V$. Both actives pivot in either order and the first lines remain $U,V$. In a basis starting at $U$, the count of invertible matrices mapping $U$ to $V$ is $q(q-1-d)$ if $U=V$ and $(q-1)^2$ otherwise. For the latter count take the second basis line to be $V$.
+
+Otherwise $X\ne U$, $Y\ne V$. The first lines become $X,Y$. Both actives pivot for $AAPP$, while $A_1,P_1$ pivot for $APAP$. Choose nonzero representatives of each line. Relative to input basis $(U,X)$ and output basis $(Y,V)$ the matrix is diagonal with two nonzero entries. In the trace equation on these entries the first coefficient vanishes exactly at $Y=X$, the second at $V=U$, by the dual input basis. For zero, one or two vanishing coefficients the counts are respectively $q-1-d$, $(q-1)d$ and $(q-1)^2(1-d)$.
+
+\subsection{Uniformity of the odd-width comparison}
+The script \texttt{odd.py} combines these counts by pivot pair and equality pattern of the new first lines with $E$. If $n_0$ distinct lines have already been named, a new line has $q+1-n_0$ choices, and a second new line distinct from the first has $q-n_0$ choices. Thus no enumeration depending on the field is necessary. The aggregated counts have nonnegative coefficients in powers of $q-3$ and sum to $q^3$, both checked exactly.
+
+At $h$ complete pairs remaining, use denominator $q^{3h+1}$. For $h=0$ use numerator $0$ on ineligible degrees, $q-1$ for an eligible active and $q\mathbf 1_{V\ne E}$ for an eligible passive. For $h>0$ sum the products of each transition count and each resulting numerator, separately for $d=0,1$. Take the coefficientwise minimum of the two sums. This is a lower bound for every $q\ge3$, since $q-3\ge0$. Centered degrees move by $+2$ on pivots and $-2$ otherwise. If a centered degree falls outside $[-3-2h,4+2h]$, no eligible final degrees can occur.
+
+\topic{Beginning the recursion}
+For $1\le u\le4$ the first step is special. In order $A_1,A_2,P_1,P_2$, the discrepancies are the columns of
+\[
+ \begin{pmatrix} b&a&1&0\\-2ab-n&-a^2-b&-2a&-1\end{pmatrix},
+ \qquad (a,b,n)=(L_0,R_0,N_0).
+\]
+The pivot pairs $12,13,14,23,34$ have counts $q^3-q^2,(q-1)^2,q-1,q-1,1$. Indeed the first two columns have full rank in $q^3-q^2$ cases. Pair $14$ needs $a\ne0,n=0,b=a^2$ and pair $23$ needs $a\ne0,b=n=0$. Pair $34$ requires the zero triple. After this step minimize over all five possible line patterns. The four resulting polynomials exceed $B_{\min(2u+1,5)}$ after division by their denominators.
+
+For $5\le u\le7$ start after one step with centered degrees in $[-2,5]$ and $h=u-1$. For $u\ge8$ use $h=7$ and degrees in $[-9,12]$, retaining probability at least $1-2q^{-9}/(q-1)$. In both ranges the script verifies the resulting bound exceeds $B_5$ by clearing denominators and checking nonnegative coefficients and a positive constant. This proves Theorem~\ref{th:main}(ii).
+
+\section{Complementary minors and dependent extensions}\label{sec:transpose}
+\topic{One free digit in the first row}
+Let $n=2r$, take the same paired starts and now set $p=n-1$. Then the test indices are $4i+1,4i+2$ for $0\le i<r$. Write $D=4r-1$, and take the unit triangular matrix
+\[
+ L_{ij}=X_{i-j},\qquad 0\le i,j<D.
+\]
+Our square minor takes those test rows and the first $2r$ columns. It is invertible exactly when the complementary minor of $L^{-1}$ on the complementary columns and rows, in that order, is invertible. Indeed a vector supported on the original columns sent into the complementary rows is exactly an obstruction for both minors.
+
+Transpose this complementary minor and reverse both index sets about $D-1$. The result uses the first $2r-1$ columns, with rows
+\[
+ \{4i+2,4i+3:0\le i<r-1\}\ \cup\ \{4r-2\}
+\]
+of the triangular matrix for $X^{-1}$. The positive coefficients of $X^{-1}$ are again independent uniform by triangularity. Thus when $r\ge2$, the terminal singleton result gives $Q>B_{\min(n-1,5)}$. For $r=1$ the complement is one uniform digit, giving $Q=B_1>B_2$. This proves Theorem~\ref{th:main}(iii).
+
+\topic{Dependent extensions}
+Write $P$ for full rank before the last row, $\mu$ for that prefix's row deficiency, and $J$ for the expectation of $q^\mu$ on the event of a dependent final row with $\mu>0$, zero otherwise. For every coefficient vector on the old rows the probability that its combination equals the final row is $q^{-n}$, by exposing successive digits starting at the largest start. Thus the expected number of representations is $q^{-1}$. On full-rank prefixes this contributes $P-Q$, and on deficient ones it contributes $J$. Hence
+\[
+ J-(B_n-P+q^{-1})=Q-B_n.
+\]
+Each strict margin proved here is exactly a margin for the required aggregation inequality in the corresponding family.
+
+\section{Scope and verification}\label{sec:scope}
+A shift by four preserves the two selected residues. This makes the unrestricted polynomial solution space a module over $\ff[w]$. The proof of the next trace equation also uses the fixed pair of selected residues.
+
+\topic{An explicit remaining test}
+For $r\ge10$ choose $c_1,\ldots,c_{r-1}$ from $\{2,3\}$ with at least one three, and put $c_r=2$. Take runs of these lengths and $c_{r-i}$ missing starts between runs $i$ and $i+1$, with $p=\sum_i c_i-2$. If all lengths are two instead, Theorem~\ref{th:main}(i) applies. Varying the lengths leaves $2^{r-1}-1$ further words at each length for which these arguments supply no uniform comparison. The identity for $J$ alone does not close them.
+
+A natural test is the family with exactly one length three and its reflected gap. The selected residues change at two positions. One would need a comparison that preserves enough of the old kernel at both changes, or a different representation that treats those two changes jointly.
+
+\topic{Verification}
+The program \texttt{polynomial.py} verifies the coefficient comparisons for even width over fields of order at least three. The program \texttt{simple.py} computes the binary lower bound with four bits in addition to the degrees and column types. The programs \texttt{terminal.py} and \texttt{odd.py} handle one last row. These certificates use integer arithmetic. The accompanying checks also compare the transition tables with direct counts in four fields. The full distributions for one through ten binary pairs were computed separately by row elimination after dividing the input series by its residue-zero series. Each of the $2^{3r}$ normalized representatives accounts for $2^{r-1}$ original inputs.
+
+The proof uses the finite comparisons together with the uniform estimate in Lemma~\ref{lem:tail}. The direct distributions illustrate the comparison and permit independent checks at small sizes. This paper contains no Lean formalization. The unrestricted inequality of Anzis et al.\ remains open in this work.
+
+\begin{thebibliography}{9}
+\bibitem{Anzis} B. Anzis, S. Chen, Y. Gao, J. Kim, Z. Li and R. Patrias,
+Jacobi--Trudi determinants over finite fields, \emph{Ann. Comb.} \textbf{22}
+(2018), 447--489. \href{https://arxiv.org/abs/1611.00216}{arXiv:1611.00216}.
+\bibitem{Stair} K. Ibrahem, The Anzis bound for arithmetic progressions and a conditional law for Hankel blocks, AARD project, 28 December 2026.
+\href{https://github.com/Kaemai/AARD/tree/main/manuscripts/Anzis-Staircases}{Manuscript and verification files}.
+\end{thebibliography}
+\end{document}

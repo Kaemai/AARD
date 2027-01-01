@@ -1,0 +1,2 @@
+Checked 824 binary endpoint configurations and 630044 ordinary tapes.
+Checked shorter-distance constants through v=9.

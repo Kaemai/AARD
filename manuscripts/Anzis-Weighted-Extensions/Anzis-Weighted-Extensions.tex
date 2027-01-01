@@ -1,0 +1,527 @@
+\input{style.tex}
+\newcommand{\ff}{\mathbb F_q}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\gb}[2]{\genfrac{[}{]}{0pt}{}{#1}{#2}_q}
+\begin{document}
+\paper{Weighted dependent extensions\\of Jacobi--Trudi windows}{Weighted dependent extensions of Jacobi--Trudi windows}
+
+\begin{abstract}
+A final row of a Jacobi--Trudi matrix over a finite field may be dependent in several ways when the preceding rows are already deficient. Counting all its representations gives an exact identity for the change in full-rank probability. We give two lower bounds on the contribution from deficient prefixes. The first uses the degrees of kernel polynomials and the second counts pairs of shifted relations. We deduce the bound of Anzis et al.\ for an arbitrary prefix followed by sufficiently spaced singleton runs. We also prove the comparison for wide arrays completed by separate one-row and two-row groups, and for starts on a sufficiently coarse common lattice. The number of overlapping windows at a symbol can be unbounded in the lattice theorem.
+\end{abstract}
+
+\section{The comparison with independent rows}\label{sec:local}
+Fix a prime power $q$, put $t=q^{-1}$ and $V=1-t$, and let
+\[
+ B_i=\prod_{a=1}^i(1-t^a),\qquad B_0=1 .
+\]
+Take the digits $x_0,x_1,\ldots$ independent and uniform over $\ff$. A prescription of length $1\le p<k$ replaces the first $p$ digits by $0,\ldots,0,1$. For $p=0$ all digits remain free. The row at start $u$ in width $k$ is $(x_u,\ldots,x_{u+k-1})$. For $k$ increasing starts $0=u_1<\cdots<u_k$ write $Q$ for the probability of full rank. The comparison probability for a uniform square is $B_k$, by exposing independent rows in succession.
+
+For the partition $\lambda_{k+1-i}=k-p+u_i-i+1$ reverse the rows of the Jacobi--Trudi matrix $(h_{\lambda_i-i+j})_{1\le i,j\le k}$. This gives the matrix above with $x_j=h_{1-p+j}$, where $h_0=1$ and $h_a=0$ for $a<0$. Conversely, take $p=\max(0,k-\lambda_k)$, translating the free tape if $\lambda_k>k$. Thus the upper bound on the probability of singularity in \cite[Conjecture~5.10]{Anzis} is $Q\ge B_k$.
+
+\begin{theorem}\label{thm:main}
+For $k\ge2$ delete the last row $Y$, let $C$ be the remaining matrix, and put
+\[
+ \mu=k-1-\rank C,\qquad P=\Pr(\mu=0),\qquad
+ J=\EE\bigl[q^\mu\one_{\{\mu>0,\ Y\in\operatorname{rowspan}C\}}\bigr].
+\]
+If $\delta=u_k-u_{k-1}$, then
+\[
+ Q=P-t+J,\qquad
+ J\ge\max\{0,t(1-P)-t^{1+\min(k-p,\delta)}\}.
+\]
+In particular the desired inequality is equivalent to $J\ge B_k-P+t$.
+\end{theorem}
+
+Section~\ref{sec:degree} proves Theorem~\ref{thm:main} for a rectangular insertion as well. Section~\ref{sec:shift} gives a second bound, positive whenever the old rows can be deficient and sharp on consecutive starts. We prove $Q\ge B_k$ for three families in Sections~\ref{sec:runs}, \ref{sec:wide} and~\ref{sec:lattice}. Companion papers treat sparse starts \cite{Polynomial} and repeated pairs with prescribed digits \cite{Joint}. The unrestricted conjecture remains open here.
+
+\begin{example}\label{ex:deletion}
+Replacing a chosen row by an independent uniform row gives full-rank probability $VP_i$, where $P_i$ is the probability of independence after deleting that row. Over $\mathbb F_2$ take starts $(0,2,3,6,7)$ and $p=2$. There are $1,024$ equally likely tapes, and all five replacements increase the probability.
+\[
+\begin{array}{c|rrrrr}
+u_i&0&2&3&6&7\\\hline
+1024 P_i&672&656&652&648&656\\
+1024(VP_i-Q)&16&8&6&4&8
+\end{array}
+\qquad Q=\frac{320}{1024}>\frac{9765}{32768}=B_5.
+\]
+One can count by deletion at full rank and, at rank four, by the nonzero coordinates of the unique nonzero relation. Lower ranks contribute nothing. For the original endpoint, $P=41/64$, $J=11/64$ and $D=t(1-P)-J=1/128$. The allowed loss $VP-B_5$ is $731/32768$, leaving $Q-B_5=475/32768$. Thus a proof demanding a favorable deletion in each square would fail here.
+\end{example}
+
+\section{A bound from the degrees of kernel vectors}\label{sec:degree}
+Let $C$ have $1\le m<k$ starts $S$ in width $k$, with largest start $M$. Append the row $Y$ at $y=M+\delta\ge p$, where $\delta\ge1$. Write $e=k-m$, $F=\{\rank C=m\}$, $P=\Pr(F)$ and $P_+$ for full rank after insertion. Put $\mu=m-\rank C$, $I=\one_{\{Y\in\operatorname{rowspan}C\}}$ and
+\[
+ J_e=\EE[q^\mu I\one_{\mu>0}],\qquad
+ D_e=(1-t^e)P-P_+=t^e(1-P)-J_e.
+\]
+For a fixed $\alpha\in\ff^m$ the equations $Y=\alpha^{\mathsf T}C$ successively determine $x_y,\ldots,x_{y+k-1}$ in terms of earlier digits. Thus each of the $q^m$ representations costs $t^k$. There are $q^\mu$ representations on dependence and none otherwise. Consequently $\EE[q^\mu I]=t^e$. Splitting this expectation according to $F$ gives $P-P_++J_e=t^e$, proving the second expression for $D_e$.
+
+\subsection{A sequential law}
+Draw the tape before $y$ as usual and choose an independent uniform $\alpha\in\ff^m$. With $C_j$ the old column of index $j$, set $x_{y+j}=\alpha^{\mathsf T}C_j$ for $0\le j<k$. Each $C_j$ uses digits strictly before $y+j$. Write $\Pr_*$ for this law. Conditioning separately on each representation gives
+\[
+ \boxed{J_e=t^e\Pr_*(F^c).}
+\]
+Given all digits through $y+j-1$, the vector $\alpha$ is uniform on the affine space defined by the earlier equations. The next digit is uniform when $C_j$ increases column rank. If the column belongs to the previous span, call that step a miss. Its digit is forced by the same linear combination of previous outputs. It first enters $C$ at column $j+\delta$. At the $(e+1)$st miss failure is certain, so at most $e$ forced digits affect the decision. In particular $e=1$ requires at most one forced digit.
+
+\subsection{A direct lower bound}
+Let $H$ be the event that at least $e+1$ misses occur and the first $e+1$ occur within a span strictly smaller than $\delta$ (last index minus first). Its probability agrees under both laws, by coupling free outputs until the first forced digit enters $C$. Thus $J_e\ge t^e\Pr(H)$. If $\delta\ge e+1$ and $p\le m-1$, let $A$ be the first $m-1$ rows in the first $m-1$ columns, counting the empty matrix as invertible. Then
+\[
+ J_e\ge t^{2e+1}\Pr(A\text{ invertible}).
+\]
+Reveal the tape through $M+m-2$. On invertibility the last old row has a unique representation on those columns. Each of the $e+1$ remaining tests costs $t$ by a new digit. Success gives exactly the last $e+1$ columns as misses.
+
+\subsection{A uniform bound by degree}
+Take $s=k-p$, $u=\max(0,k-\delta)$. For monic $f$ of degree $h<k$ write
+\[
+ Z_i=\sum_{j=0}^h f_j x_{i+j},\qquad E_f=\{Z_i=0\ (i\in S)\}.
+\]
+Set $a=p-1-h$, $L_h=\#\{i\in S:i<a\}$. A degree is feasible if $a\notin S$. For a feasible degree $\Pr(E_f)=t^{m-L_h}$. Indeed for $a\ge0$ the first nonzero output is $Z_a=1$. The outputs with nonnegative indices $i>a$ are independent uniform by successive leading digits, including $Z_y$.
+
+\begin{proposition}\label{prop:degree}
+The insertion loss satisfies
+\[
+ D_e\le\sum_{\substack{0\le h<u\\ h\ \mathrm{feasible}}}
+ t^{k-h-L_h}\min\{V,(u-h)t\}\le t^{1+\min(s,\delta)} .
+\]
+\end{proposition}
+\begin{proof}
+On $F$ the right kernel has dimension $e$. Summing $q\one_{Z_y=0}-1$ over its projective lines gives $q^e I-1$, since $Y$ annihilates either all lines or the lines of one hyperplane. Normalize each line by a monic representative. Multiply by $t^e\one_F$ and take expectations to get
+\[
+ D_e=\sum_{\substack{0\le h<u\\h\ \mathrm{feasible}}}t^{k-h-L_h}
+ \underset{\deg f=h}{\operatorname{avg}}\!
+ \left[\Pr(F\mid E_f,Z_y=0)-\Pr(F\mid E_f)\right].
+\]
+Here $q^h$ is the number of monic choices. Terms with $h\ge u$ vanish because $x_{y+h}$ lies past the old tape.
+
+The bracket is at most $V$, since the tested value occurs with probability $t$. It is also at most $(u-h)t$. Hold all other free outputs and the initial digits before the first free leading digit fixed. Entries of $C$ depend affinely on $Z_y$, only in the last $u-h$ columns. If successful at zero, one nonzero maximal minor there has degree at most $u-h$ in the test variable. Its roots cover all failed values.
+
+The exponents for $a<0$ are distinct integers $\delta+1\le k-h\le s$ when $h<u$. For $a\ge0$ they equal $s+1+a-L_h$, counting holes strictly before the hole $a$ in addition to $s+1$. They increase strictly among feasible holes and are at most $k$. The two ranges are disjoint.
+
+Summing $V$ times distinct powers of $t$ yields
+\[
+ \boxed{J_e\ge t^e(1-P)-t^{1+\min(s,\delta)}.}
+\]
+\end{proof}
+The square case has $m=k-1$, $y\ge k-1\ge p$ and $e=1$. This completes the proof of Theorem~\ref{thm:main}.
+
+A run is a maximal interval of consecutive starts. If $p$ is at most the length of the run beginning at zero, every $a\ge0$ is excluded. In this case $D_e=0$ for $\delta\ge s$ and otherwise
+\[
+ D_e\le\sum_{i=1}^{s-\delta}t^{\delta+i}\min(V,it)
+ \le t^{\delta+2}(1-t^{q-1})/V^2,
+\]
+by summing the increments of $\min(i,q-1)$. The simpler bound $D_e\le t^{1+\delta}$ also holds in this case. For an insertion at $y<p$, the prescribed pivot makes every row independent, so $D_e=-t^e$ by its definition from $P,P_+$.
+
+\section{A prefix followed by singleton runs}\label{sec:runs}
+\begin{theorem}\label{thm:tail}
+With $s=k-p$, take an arbitrary prefix of $R\ge1$ runs followed by $v\ge R+1$ singleton runs. Let $r=R+v<k$. Put $b=r+3+\lceil\log_q v\rceil$.
+If each of the $v$ singleton starts is at distance at least $b$ from its predecessor and either $s\ge b$ or $p$ is at most the initial run length, then $Q\ge B_r-Vt^{r+2}>B_k$.
+\end{theorem}
+
+\begin{proof}
+The prefix failure probability is at most $\sum_{i=1}^R t^{v+i}$. To see this, remove the last start of every run and add one column. The left nullities $n,h$ before and after satisfy $h<n$ if $n>0$. Inclusion and the forward shift both embed the shortened kernel into the original one. Equality would make a nilpotent shift injective on a nonzero invariant space. Thus $\one_{n>0}\le N_n-qN_h$, where $N_j=(q^j-1)/(q-1)$. Counting lines by the highest start gives expectation at most $t^k(N_{k-v}-N_{k-v-R})$ since removed starts below $p$ only decrease it. More explicitly, if $c$ starts are below $p$ before deletion and $c'$ after deletion, the expectation equals $t^k(N_{k-v}-N_c-N_{k-v-R}+N_{c'})$, with $c'\le c$.
+
+Each insertion costs at most $t^{b+1}$. The product $\prod_{i=1}^R(1-t^{v+i})$ exceeds its linear approximation by at most the sum of pair products, bounded by $t^{2v+3}/B_2$. Hence
+\[
+ B_r-Q\le B_v t^{2v+3}/B_2+v t^{b+1}\le2t^{r+4}\le Vt^{r+2}.
+\]
+Finally $B_r-B_k\ge B_r t^{r+1}$ and $B_r\ge B_3(1-t^4/V)>Vt$.
+\end{proof}
+
+\begin{theorem}\label{thm:shorter}
+Keep the prefix and singleton arrangement, $r=R+v<k$, $v\ge1$. Suppose every singleton distance is at least $b$, and either $s\ge b$ or $p$ is at most the initial run length. Let $L=\lceil\log_q v\rceil$.
+The inequality $Q\ge B_k$ follows under either condition below.
+\[
+ \begin{array}{c|c|c}
+ &\text{Lengths}&b\\\hline
+ A&v\ge R&r+1+L\\
+ B&v=R-1,\quad k\ge r+2&r+2+L
+ \end{array}
+\]
+\end{theorem}
+\begin{proof}
+Write $d=b-r-L$, $G_R=\sum_{1\le i<j\le R}t^{i+j-3}\le1/B_2$. Retaining pair and insertion weights in the proof of Theorem~\ref{thm:tail} gives
+\[
+ \frac{B_r-Q}{t^{r+1}}\le
+ U+W,\qquad U=B_v t^{v-R+2}G_R,\quad
+ W=\one_{k>b}\,\frac{t^d}{v}\sum_{i=0}^{v-1}B_i .
+\]
+Indeed no old digit reaches the inserted row when $k\le b$. For $q\ge3$ this costs at most $t+t^2\le4/9<B_r$ in both cases, using $G_2=1$ if $v=1$ and $B_r\ge1-t/V$.
+
+For $q=2$ the following are upper bounds. They use $G_1=0$, $G_2=1$, $G_3=7/4$, $G_4=35/16$, and $1/B_2$ thereafter. For $v\ge4$ use $B_v\le B_4$ and $\sum_{i<v}B_i\le 3v/8+3/4$.
+\[
+\begin{array}{c|cc|cc}
+v & U_A & W_A & U_B & W_B\\\hline
+1 &0 &1/2&1/4&1/4\\
+2 &3/32&3/8&21/64&3/16\\
+3 &147/1024&5/16&735/2048&5/32\\
+\ge4&105/512&9/32&105/256&9/64
+\end{array}
+\]
+Compare with $(B_r-B_k)/t^{r+1}\ge B_r(2-2^{1+r-k}-2^{-r})$ by the first two Bonferroni terms. For $k\le b$, use instead $B_r$ in A and $B_r(3/2-2^{-r-2})$ in B. These exceed $U$ since $B_r\ge147/512$.
+
+For $k>b$ use $k-r\ge d+L+1$. In A with $v=1$ use $B_2(3/2-1/16)>1/2$. Else substitute the least possible $r$ in each row into $2-2^{-d-L}-2^{-r}$, using $B_r$ exactly for $r\le4$ and $147/512$ thereafter. This exceeds $U+W$ after multiplication by the stated bound for $B_r$. In the row $v\ge4$ the least $r$ is $5$ in A and $9$ in B, and one may use $L\ge2$ in both.
+\end{proof}
+
+\section{A positive bound from shifted relations}\label{sec:shift}
+Keep the endpoint notation and put $[j]_q=(q^j-1)/(q-1)$. Put $S^+=S\cup\{y\}$ and $S_*=\{i\in S:i\ge p\}$. If $S_*$ is empty then $J_e=0$. For $i\in S_*$ put $\delta_i=y-i$, and count the following earlier starts.
+\[
+ \begin{aligned}
+ T_i&=\{a\in S:a<i,\ a+\delta_i\in S^+\},\\
+ a_i&=|T_i|,\qquad b_i=|T_i\cap S_*|,\qquad
+ c_i=|\{a\in S_*:a<i\}|,\\
+ w_i&=q^{a_i}t^{k+\min(k,\delta_i)}
+        +(q^{c_i}-q^{b_i})t^{2k}.
+ \end{aligned}
+\]
+\begin{theorem}\label{thm:shift}
+For a nonempty $S_*$ one has
+\[
+ J_e\ge\max_{u\in S_*}
+    \left(qw_u+(q-1)\sum_{\substack{i\in S_*\\ i>u}} w_i\right).
+ \tag{1}
+\]
+In particular $J_e>0$ exactly when at least one old start is at or above $p$. \end{theorem}
+
+\begin{proof}
+Identify a row relation with its coefficient polynomial $f$. For each top start $i$, take the $q^{a_i}$ monic polynomials supported on $T_i\cup\{i\}$. Require both $f$ and $z^{\delta_i}f$ to be relations. The former witnesses old deficiency. The latter gives a representation of the new row. The tape equations are the outputs of $f$ on the two intervals of length $k$ starting at $0,\delta_i$. Every distinct output has its own leading free digit since $i\ge p$. The joint probability is exactly $t^{k+\min(k,\delta_i)}$.
+
+Also take the monic polynomials with top $i$ supported entirely on $S_*$ that were omitted above. There are $q^{c_i}-q^{b_i}$ of them. Require $f$ to be an old relation and $Y$ to be zero. This uses at most $2k$ homogeneous equations on free digits. Hence the expected number of marked old lines with top $i$ is at least $w_i$.
+
+Fix a tape with old deficiency $\mu>0$ and a dependent extension. Let $m_i$ count the marked monic lines with top $i$. In the old relation space filter by successively allowing the coordinates at starts in increasing order. Each step increases dimension by at most one. At a step increasing dimension from $d$ to $d+1$, there are exactly $q^d$ monic lines with that top. There are none at other steps.
+
+Fix the cutoff $u$ in (1). If no step occurs at $u$, then $(q-1)\sum_{i>u}m_i\le q^\mu-1$. If one occurs at $u$ with previous dimension $d$, then
+\[
+ qm_u+(q-1)\sum_{i>u}m_i
+ \le q^{d+1}+(q-1)\sum_{a=d+1}^{\mu-1}q^a=q^\mu .
+\]
+On all other tapes the marked counts are zero. Taking expectations and maximizing over deterministic cutoffs proves (1).
+\end{proof}
+
+\subsection{Sharpness on consecutive starts}
+For a square with starts $0,\ldots,k-1$ and $p\le k-2$, take $u=k-2$. Every earlier coordinate can shift by one, so (1) gives $J\ge q^{k-1}t^{k+1}=t^2$.
+
+In fact $J=t^2$. To verify this, for one run of $m\le k$ starts beginning at zero with $m-1\ge p$, let $d$ be the left nullity. Remove the terminal row and add a column, obtaining nullity $h$. When $d>0$, the inclusion and shift argument gives $h\le d-1$. If all relations have terminal coefficient zero, the extra column costs at most one dimension, giving equality.
+
+Otherwise take a monic relation $f$ of degree $m-1$. A terminal-zero relation $b$ has outputs $Z_b(0),\ldots,Z_b(k-1)$ zero. The identity
+\[
+ 0=\sum_i b_i Z_f(k-m+1+i)=\sum_j f_j Z_b(k-m+1+j)
+\]
+uses only known zero outputs of $f$, since $i\le m-2$. Thus $Z_b(k)=0$. Again $h=d-1$. Consequently $[d]_q-q[h]_q$ is the failure indicator. Counting lines gives failure $t^{k-m+1}$ because the removed terminal is at least $p$. Taking $m=k-1,k$ proves $P=1-t^2$, $Q=1-t$ and $J=t^2$.
+
+\section{Subspace counts and short polynomial multipliers}\label{sec:counts}
+Change notation to width $n$ and $h$ rows after insertion, $2\le h\le n$. Write $e=n-h+1$. Append at a start at least $p$. If $K$ is the left kernel after insertion, let
+\[
+ M_j=\EE\,\gb{\dim K}{j},\qquad
+ \Delta M_j=M_j-M_j^-,
+\]
+where the minus sign denotes the value before insertion. The Gaussian binomial counts $j$-dimensional subspaces. We will use the elementary expansion for $d>0$
+\[
+ \sum_{i=0}^a(-1)^i q^{\binom i2}\gb{d}{i}
+ =(-1)^a q^{\binom{a+1}2}\gb{d-1}{a}.
+\]
+Indeed substitute $\gb{d}{i}=\gb{d-1}{i-1}+q^i\gb{d-1}{i}$ and cancel adjacent terms. For $d=0$ the sum is one. Thus odd truncations give lower bounds for the indicator of zero dimension and even ones give upper bounds.
+
+\subsection{Count only new subspaces}
+On dependence, $K$ has dimension $\mu+1$ and its old hyperplane has dimension $\mu$. The number of new $(a+1)$-spaces is $q^{\mu-a}\gb{\mu}{a}$ when $\mu\ge a$, zero otherwise. Indeed, choose their $a$-dimensional intersection with the old hyperplane, then one vector with final coordinate one modulo the intersection. On independence there are no new spaces.
+
+Consequently $q^a\Delta M_{a+1}$ is the expectation of $q^\mu I\gb{\mu}{a}$, with $I$ the indicator of dependence. Applying the expansion to the old nullity gives a bound valid even with prescriptions.
+\[
+ J_e=\sum_{a=1}^{h-1}(-1)^{a+1}q^{\binom{a+1}2}\Delta M_{a+1}
+ \ \ge\ q\Delta M_2-q^3\Delta M_3 .
+\]
+The next estimate counts the configurations in the subtractive term that are more likely than for independent rows. It uses a free tape.
+
+\subsection{A short polynomial multiplier}
+Let $S$ be the $h$ starts, with minimum distance $g<n$. Write $A=\langle z^i:i\in S\rangle$, $H_l=\ff[z]_{<l}$. Products of spaces denote spans of products. A relation space $T\le A$ lies in the left kernel exactly when the random tape functional annihilates $TH_n$. Its probability is $q^{-\dim TH_n}$.
+
+Fix a nonzero $j$-space $U\le A$. Let $b$ be its largest degree. Consider $(j+1)$-spaces $T$ for which cutting off the highest exponent leaves exactly $U$. Each has the form $U+\langle x\rangle$ with $x$ monic of degree $b+\delta'$, $\delta'\ge g$, unique modulo $U$. Put
+\[
+ c=\dim TH_n-\dim UH_n .
+\]
+\begin{lemma}\label{lem:short}
+If $c<n$, there exists a monic $f$ with $xf\in UH_n$ and $\deg f\le c-\delta'$. In particular $c\ge g$.
+\end{lemma}
+\begin{proof}
+Consider
+\[
+ F_x=\{f\in H_n:xf\in UH_n\},\qquad \dim F_x=n-c.
+\]
+Every nonzero $f$ in this space has degree at most $n-1-\delta'$ by the leading degree. Eliminating the $n-c-1$ highest coefficients leaves a nonzero monic choice with
+\[
+ \deg f\le c-\delta'\le c-g. \tag{2}
+\]
+\end{proof}
+
+\subsection{Counting the extensions for a fixed multiplier}
+For fixed nonzero $f\in H_n$ let $X_f=\{x\in A:xf\in UH_n\}$. Choose a basis with distinct leading degrees. They belong to $S$, so the shifts of that basis by $0,\ldots,g-1$ have pairwise distinct leading degrees. Multiplication by $f$ preserves independence. It follows that
+\[
+ g\dim X_f=\dim(f X_f H_g)\le \dim U H_{n+g-1}
+ \le j(n+g-1).
+\]
+Set $d_j=\lfloor j(n+g-1)/g\rfloor$. Since $U\le X_f$, each $f$ yields at most $q^{d_j-j}$ different cosets, even if we include every possible top degree at once. For fixed $c<n$ the number of monic $f$ in (2) is at most $q^{c-g}/V$.
+
+\subsection{An estimate that keeps the independent cost}
+On a free tape abbreviate
+\[
+ M_j^0=\gb{h}{j}q^{-nj},\quad E_j=M_j-M_j^0,\quad
+ L_j=\frac{n-g}{V}q^{-g+d_j-j}.
+\]
+All $E_j$ are nonnegative by homogeneity. For each old $U$, the preceding count gives
+\[
+ \sum_{T\text{ above }U}(q^{-c}-q^{-n})\le L_j. \tag{3}
+\]
+Indeed sum over $c=g,\ldots,n-1$. The factor $q^c$ from counting short multipliers cancels the weight $q^{-c}$.
+
+\subsection{Two uses of the same estimate}
+At the single last insertion, each $U$ on the old starts has exactly $q^{h-1-j}$ extensions with top degree at the new start. Thus, writing $R_{j+1}$ for the excess over the independent extension cost,
+\[
+ \Delta M_{j+1}=q^{h-1-j-n} M_j^-+R_{j+1},
+ \qquad 0\le R_{j+1}\le L_j M_j^- .
+\]
+In particular for $h\ge3$ the strengthened lower bound is
+\[
+ J_e\ge t^e(M_1^--qM_2^-)+qR_2-q^3L_2 M_2^-. \tag{4}
+\]
+When the last distance is $\delta<n$, the plane of the final two coordinates alone gives $R_2\ge q^{-n-\delta}-q^{-2n}$.
+
+Across the entire $h$-row array, count each $(j+1)$-space by its unique $U$ obtained by canceling the highest exponent. At most $[h-j]_q=(q^{h-j}-1)/(q-1)$ extensions correspond to any $U$. Subtract the independent probability before summing, using
+\[
+ q^{-\dim UH_n-c}-q^{-n(j+1)}
+ =q^{-n}(q^{-\dim UH_n}-q^{-nj})
+   +q^{-\dim UH_n}(q^{-c}-q^{-n}).
+\]
+This gives the uniform recurrence
+\[
+ E_{j+1}\le [h-j]_q q^{-n} E_j+L_j M_j . \tag{5}
+\]
+
+\section{Completing an arbitrary overlapping core}\label{sec:wide}
+Let $P_h$ denote the probability of full row rank for any $h$ starts beginning at zero in width $n\ge h$. In this section put $s=n-2h$.
+\begin{theorem}\label{thm:core}
+For every field, $P_h\ge B_n/B_{n-h}$ under either hypothesis
+\[
+ p>0,\quad s\ge0\qquad\text{or}\qquad
+ p=0,\quad s\ge\sqrt{2n}+\log_2 n+6.
+\]
+\end{theorem}
+
+\begin{proof}
+First suppose $p>0$.
+Every line with highest start below $p$ is impossible by the impulse at $p-1$. Every other line costs $q^{-n}$. The line supported at zero is impossible, so $P_h\ge1-[h]_q q^{-n}+q^{-n}$. The independent probability is at most $1-[h]_q q^{-n}+\tfrac12 [h]_q^2q^{-2n}$ by two-term inclusion and exclusion on the factors. The last term is at most $\tfrac12q^{-n}$ since $[h]_q\le q^h$ and $n\ge2h$.
+
+In the free case all line probabilities agree with the independent comparison. Disjoint windows already give equality. Otherwise let $g<n$ be the minimum distance. For left nullity $d$, the correction above $1-M_1$ equals
+\[
+ \EE\,([d]_q-1)_+ .
+\]
+The closest pair is zero with probability $q^{-n-g}$, and on this event the correction is at least $q$. The independent correction is at most $q M_2^0$ by even truncation. We use
+\[
+ \gb{h}{i}\le4q^{i(h-i)}
+\]
+from the product formula since $B_i>1/4$ (keep the first two binary factors and use $1-\sum_{j\ge3}2^{-j}$ for the rest). Thus $g\le s+2$ gives $q^{-n-g}\ge4 q^{2h-4-2n}\ge M_2^0$. This proves the result for these gaps. For $h=2$ the two-term expansion is exact and $M_2\ge M_2^0$, so we take $h\ge3$ below.
+
+Suppose $g\ge s+3$ and $g<n$. The closest coordinate plane gives
+\[
+ E_2\ge q^{-n-g}-q^{-2n}\ge\tfrac12 q^{-n-g},
+ \qquad
+ \frac{M_2}{E_2}\le 1+8q^{g-s-4}\le q^{g-s}.
+\]
+For the last step divide by $q^{g-s}$ and use $q^{-3}+8q^{-4}<1$.
+
+Applying (5) at $j=2$ gives
+\[
+ \frac{q^2 E_3}{E_2}\le q^{h-n}
+       +2n q^{2+2(n-1)/g-s}<\tfrac12 .
+\]
+Indeed $2(n-1)/g\le\sqrt{2n}$ and $s\ge\sqrt{2n}+\log_2 n+6$, so the second term is at most $1/8$. The first term is at most $1/8$ as $n-h\ge h\ge3$. The fourth independent moment satisfies
+\[
+ \frac{q^5 M_4^0}{E_2}
+ \le8q^{4h-3n+g-11}=8q^{-2s+g-n-11}<\tfrac14 .
+\]
+Odd truncation for the actual experiment and even truncation for the independent one now give
+\[
+ P_h-B_n/B_{n-h}\ge qE_2-q^3E_3-q^6M_4^0
+ \ge \tfrac14 qE_2>0 .
+\]
+This proves the theorem.
+\end{proof}
+
+\begin{corollary}
+Under the hypotheses of Theorem~\ref{thm:core}, suppose the remaining $n-h$ rows are free groups of size one or two, each using digits disjoint from the core and from the other groups. Then $Q\ge B_n$.
+\end{corollary}
+\begin{proof}
+On any previous success let $d$ denote the right nullity. Each nonzero combination of a pair is uniform on the dual of that kernel, by injective polynomial multiplication. Both restrictions vanish with probability at least $q^{-2d}$ since at most $2d$ homogeneous conditions are imposed. Hence the pair succeeds with probability at least
+$1-(q+1)q^{-d}+q^{1-2d}=B_d/B_{d-2}$.
+A singleton succeeds with probability $B_d/B_{d-1}$. Multiplication gives $Q\ge B_{n-h}P_h\ge B_n$, hence the required bound on $J$ for the original endpoint, in any order of the groups.
+\end{proof}
+
+\section{Starts on a common lattice}\label{sec:lattice}
+
+Let $n$ be the number of rows and columns and suppose $S=gU$ with $|U|=n$, $0\in U\subset\mathbb Z_{\ge0}$, $g\le n$. Write $b=\lceil n/g\rceil$, $A_\delta=|U\cap(U-\delta)|$ for $1\le\delta<b$. Put $B_d=\prod_{i=1}^d(1-q^{-i})$, $B_0=1$. Let $Q_p$ be the nonsingularity probability of $(x_{s+i})_{s\in S,0\le i<n}$ over $\mathbb F_q$, with independent uniform digits for $p=0$ and with $x_0,\dots,x_{p-1}=0,\dots,0,1$ fixed and later digits independent uniform for $1\le p<n$.
+
+\begin{theorem}\label{thm:lattice}
+Suppose $b\ge3$ and $g\ge10b^2$. For every prime power $q$ and every prescription $0\le p<n$, $Q_p\ge B_n$. Equality occurs exactly when $p=0$ and no two windows overlap. More precisely, let $\Lambda$ be the maximum of
+\[
+ \{A_\delta+n-g\delta : 1\le\delta<b,\ A_\delta>0\},
+\]
+adjoining $n$ as a candidate if $p>0$. Unless this list is empty,
+\[
+ Q_p-B_n\ \ge\ q^{-2n+\Lambda}
+ \left(q^{-4b-6}-gb^2q^{-g+6b^2}\right)>0.                 \tag{L1}
+\]
+\end{theorem}
+
+The condition allows unbounded $b$. For example $n=10b^3$, $g=10b^2$ works for every $b\ge3$. No restriction is placed on the gaps within $U$.
+
+\subsection{Independent groups and the first prescribed digit}
+In this section $V$ denotes a polynomial space. Set $V=\langle z^u:u\in U\rangle$. Columns of each residue $c$ modulo $g$ form a group of width $w_c\in\{b-1,b\}$. Its functionals on $V$ are
+\[
+ v\longmapsto T_c(z^iv),\quad 0\le i<w_c,\qquad
+ T_c(z^u)=x_{c+gu}.
+\]
+Different groups use independent tapes. In the prescribed case expose first the group $*$ containing $p-1=g\ell+c_*$, of width $w_*>\ell$. Its tape has first nonzero digit $1$ at $\ell$. Other groups have a zero prefix of length $a_c\le a=\ell+1$ followed by free digits. In the free case set $w_*=a=a_c=0$ and omit the pivot. Expose nonpivot groups in nonincreasing order of width, writing their widths as $w_1,\dots,w_N$.
+
+\subsection{The pivot and rank expansion}
+\noindent\emph{Proof of Theorem~\ref{thm:lattice}.} The pivot group's failure probability when present is at most $q^{-n}\sum_{i=1}^{w_*-1}q^i$. Indeed a monic relation of degree $i$ is impossible if $\ell-i\in U$. Otherwise it costs $q^{-n+d_i}$ where $d_i=|\{u\in U:u<\ell-i\}|$, by the distinct highest free symbols. There are $q^i$ relations of this degree. For $i>\ell$, $i+d_i=i$. For feasible $i\le\ell$, $h=\ell-i$ belongs to the missing indices in $[1,\ell]$ and $i+d_i=\ell-|[0,h-1]\setminus U|$. These exponents are distinct in $[1,\ell]$. By two-term inclusion-exclusion for the product $B_n/B_{n-w_*}$, pivot success exceeds that product by at least $q^{-n}-q^{2b-2n}/2\ge q^{-n}/2$. In the pivot group, the rows with $u\le\ell$ have their first nonzero entries in distinct positions $\ell-u$. Consequently every nonzero polynomial in $V$ annihilated by the pivot columns has degree at least $a$.
+
+After the pivot and $j$ other groups, let $E_j$ be the event that all columns so far are independent. Write $m_j=\sum_{i=1}^jw_i$, $d=n-w_*-m_j$. On $E_j$ their common annihilator $W\le V$ has dimension $d$ and every nonzero member has degree at least $a$, also in the free case.
+
+\subsection{The exact expansion}
+Let $w=w_{j+1}$, and let $\pi_c$ discard all terms of degree below $a_c$ for this next group. On $E_j$ let $R_r$ count tuples $(y_0,\dots,y_{w-1})\in W^w$ spanning dimension $r$ with
+\[
+ \pi_c\!\left(\sum_{i=0}^{w-1}z^iy_i\right)=0.
+\]
+Here $R_1=0$ since a nonzero product of a column polynomial and a nonzero member of $W$ has degree at least $a$. The contribution of this group to the telescoping difference $Q_p-B_n$ is
+\[
+ \sum_{r=2}^w(-1)^r B_{d-r}q^{-rd+\binom r2}\,
+ \mathbb E[\mathbf1_{E_j}R_r].                              \tag{L2}
+\]
+Indeed a subspace $P\le\mathbb F_q^w$ of dimension $i$ lies in the kernel of the next group after restriction to $W$ with probability $q^{-di}$ times the number of relation tuples in $P\otimes W$, by linear duality. A rank-$r$ tuple lies in $P\otimes W$ exactly when $P$ contains its $r$-dimensional coefficient space (the image of $W^*\to\mathbb F_q^w$). Subspace inversion with weights $(-1)^i q^{\binom i2}$ therefore gives coefficient
+\[
+ \sum_{i=r}^w \gb{w-r}{i-r}(-1)^i q^{\binom i2-di}
+ =(-1)^r q^{\binom r2-rd} B_{d-r}/B_{d-w}
+\]
+by the finite $q$-binomial identity. Rank zero gives the independent factor $B_d/B_{d-w}$. Telescoping with the remaining independent factors multiplies each difference by $B_{d-w}$. The pivot contributes separately at least $q^{-n}/8$ when present, since $B_h>1/4$ for all $h$ (retain the first two binary factors and bound the tail by $1-\sum_{i\ge3}2^{-i}$).
+
+\subsection{A positive term from a shift pair}
+If the maximum is $n$ and there is a pivot, use its contribution. Otherwise take a maximizing $\delta$. In the prescribed case $A_\delta>g\delta\ge b$, and at least one nonpivot width exceeds $\delta$. Indeed if none does, $n-g\delta\le1$, while $A_\delta\le n-1$. In the free case existence follows from $\delta<b$.
+
+Use the last index $j$ for which $w_{j+1}>\delta$ and $d\ge3b+4$. Such an index exists at least at $j=0$. By the ordering of widths,
+\[
+ \sum_{i>j}(w_i-\delta)\le4b+3.
+\]
+In fact either all later widths after the current group equal $\delta$, or the remaining dimension drops below $3b+4$ after this group.
+
+At least $q^{A_\delta}/2$ nonzero polynomials $v\in V$ have $z^\delta v\in V$ and $\deg v\ge a$, since the space of candidates before the degree test has dimension $A_\delta$. For any one, the pair survives the earlier groups with probability $q^{-w_*-m_j-(j+\epsilon)\delta}$, where $\epsilon=1$ if the pivot exists and $0$ otherwise. Each earlier group of width $u$ tests $u+\delta$ successive shifts, since $\delta\le b-1\le u$. Their distinct leading degrees lie in the free tape positions even for the pivot. Conditioned on these tests the groups remain independent. The conditional failure probability of an earlier group of width $u$ given earlier successes is at most $q^{3b-d'}$, where $d'$ is the dimension remaining before that group. Indeed before conditioning on its own tests, each nonzero column polynomial gives $d'$ independent constraints by leading degree, and there are fewer than $q^b$ projective choices. For the pivot use its failure bound above. Conditioning costs a factor at most $q^{2b}$. The sum of these bounds is at most $\sum_{h\ge d+1}q^{3b-h}<1/2$.
+
+The pair supplies the distinct rank-two tuple with $y_0=-z^\delta v$, $y_\delta=v$ and other entries zero. By (L2) the positive contribution is at least
+\[
+ \tfrac1{16}q^{1-2d+A_\delta-w_*-m_j-(j+\epsilon)\delta}
+ \ge q^{-2n+\Lambda-4b-6}.                                \tag{L3}
+\]
+
+\subsection{The rank of the previous tests}
+Fix a contributing rank $r\ge3$ tuple and write $y_i=\sum_{k=1}^r c_{ik}v_k$ for independent $v_1,\ldots,v_r\in W$. Thus $h_k=\sum_{i=0}^{w-1}c_{ik}z^i$ are linearly independent over $\mathbb F_q$ and $\deg\sum_k h_k v_k<a$. For each $1\le u\le b$ define
+\[
+ \mathcal C_u=\{H\in\mathbb F_q[z]^r:\deg H<u,\ \deg(Hv)<a\},
+ \qquad h'_u=\dim\mathcal C_u-\dim\mathcal C_{u-1},
+\]
+using $\mathcal C_0=0$, $\deg0=-\infty$, row-vector $H$, column-vector $v$ and maximum entry degree. The increment $h'_u$ is the dimension of the image under extraction of the coefficient of $z^{u-1}$. We have $h'_1=0$. Let $e=\max h'_u\ge1$ and $L+1$ its first occurrence. We have $1\le L<b$ and $e<r$. Indeed $r$ rows with invertible leading matrix at degree $L$ give a product with $v$ of degree $L+\max_k\deg v_k\ge a$.
+
+Write $D=e+L-1$. For $u=b-1,b$ one has
+\[
+ \dim\mathcal C_u\le eu-D.
+\]
+Compared with $e$ at each level the first level loses $e$, and levels $2$ through $L$ each lose at least one. Thus an earlier nonpivot group of width $u$ tests $v$ at cost at least $(r-e)u+D$ independent conditions. Its cutoff is at most $a$, so the kernel of its test map on polynomial coefficients is contained in $\mathcal C_u$. Ignoring the pivot and prior success conditions, the probability of survival of this fixed tuple is at most
+\[
+ q^{-(r-e)m_j-Dj}.                                          \tag{L4}
+\]
+The spaces $\mathcal C_u$ need not be closed under multiplication by $z$ in the prescribed case.
+
+\subsection{Counting tuples before exposure}
+There are at most $q^{b^2}$ coefficient arrays $(c_{ik})$. We bound the choices of $v$ by fixing polynomial equations and their right sides. In the following, only tuples that can occur on a successful history are counted. In particular every nonzero constant linear combination of their $v_k$ has degree at least $a$.
+
+\emph{Case $e\ge2$.} Select $e$ rows in $\mathcal C_{L+1}$ independent in their leading coefficients. Their matrix $H$ and the remainders $Hv$ have at most $q^{eb^2+eb}$ possibilities, encoding the rows at full length $b$. Choose deterministically $e$ pivot columns whose leading matrix is invertible. Denote these columns by $H_P$ and the others by $H_F$. Over $\mathbb F_q(z)$ the pivot variables are determined by the remaining ones. At infinity
+\[
+ H_P^{-1}H_F=C_0+C_\delta z^{-\delta}+\cdots,\qquad C_\delta\ne0,
+ \quad 1\le\delta\le L.
+\]
+Indeed a constant matrix would imply $H_P(v_P+C_0v_F)$ has degree below $a$, impossible by the leading matrix and the degree condition on the $v_k$. The first nonconstant term must occur by order $L$ because $H_F-H_PC_0$ is a nonzero polynomial matrix.
+
+\subsection{Counting by a difference of degrees}
+Fix all but one of the free variables, choosing the variable and one pivot equation from a nonzero entry of $C_\delta$. For differences $f\in V$ of two permitted choices the corresponding rational entry times $f$ belongs to $V$. After subtracting its constant part it has degree $\deg f-\delta$ for $f\ne0$. Hence the space of such differences has dimension at most $A_\delta$, by a basis with distinct highest degrees. The total count, apart from coefficient arrays and equation choices, is at most
+\[
+ q^{(r-e-1)n+A_\delta}.                                     \tag{L5}
+\]
+The allowed differences lie in a linear subspace defined by the rational entry after subtracting its constant term. In the free case, if $A_\delta=0$, one can replace $\delta$ in this bound by some $1\le\delta'\le L$ with $A_{\delta'}>0$. Otherwise the translates $u+[0,L]$ for $u\in U$ are disjoint, so a nonzero row $H$ with $Hv=0$ would force each of its coefficient rows to annihilate $v$, contradicting independence. This replacement only enlarges the bound.
+
+\emph{Case $e=1$ with two rationally independent rows of $\mathcal C_b$.} This requires $p>0$. In the free case choose a nonzero row of minimal degree $L$. Every other row can have its leading coefficient eliminated with a shifted multiple of this row since all leading coefficient images have dimension at most one, and iteration gives a polynomial multiple. For $p>0$ encode the two independent rows and their remainders in at most $q^{2b^2+2b}$ ways. Solving for two variables gives at most $q^{(r-2)n}$ choices of $v$.
+
+\emph{Case $e=1$ with rational rank one.} Divide the original row $(h_k)$ by its polynomial gcd to obtain $H^0$. This row still lies in $\mathcal C_b$, and its entries are independent over $\mathbb F_q$. Every row is a polynomial multiple of $H^0$ by primitivity, so $\deg H^0=L\ge r-1\ge2$. By a deterministic invertible constant change of variables its entries can be given distinct degrees in $[0,L]$. Choose two degrees differing by $1\le\delta\le L-1$, possible since there are at least three. Fixing the other variables and $H^0v$, differences in the chosen two must satisfy a homogeneous equation with their leading degrees differing by $\delta$. This gives (L5) with $e=1$. The remainder costs at most $q^b$ choices. In the free case if $A_\delta=0$, there is again a substitute with $A_{\delta'}>0$, now with $\delta'\le L-1$. Otherwise the interior coefficients of all translates $u+[0,L]$ are isolated. Thus the internal coefficient vectors of $H^0$ annihilate $v$ and must vanish, leaving at most two independent entries.
+
+\subsection{Comparing the exponents}
+In either case using (L5), the exponent from (L2), (L4) and (L5), apart from encoding costs, the pivot width and $\binom r2$, is
+\[
+ -2n + A_\delta + m_j-j\delta
+ -(e-1)(n-m_j)-(D-\delta)j.                                \tag{L6}
+\]
+Here $A_\delta+n-g\delta\le\Lambda$ also for $p>0$, $A_\delta=0$. Since every width is at least $\delta$, we have $m_j-j\delta\le n-g\delta$. If $e\ge2$, then $D-\delta\ge e-1$ and $n-m_j+j\ge g$. Thus (L6) is at most $-2n+\Lambda-(e-1)g$. If $e=1$ in (L5), every width exceeds $\delta$ and $D-\delta\ge1$. Then $n-g\delta-(m_j-j\delta)\ge g-j$, giving the same estimate with loss $g$. In the case of two independent rows and $e=1$, the corresponding exponent is $-2n+m_j-Dj\le-n-g\le-2n+\Lambda-g$ since $p>0$.
+
+All encoding costs, $rw_*$ and $\binom r2$ together cost at most $(e+5/2)b^2+eb\le6(e-1)b^2$ in the exponent for $e\ge2$, and at most $(9/2)b^2+2b\le6b^2$ for $e=1$. There are at most $g$ stages, $b$ ranks and $b$ cases for each rank (including the split at $e=1$). Thus the total magnitude of the adverse terms is at most $gb^2 q^{-2n+\Lambda-g+6b^2}$. This proves (L1) since $gb^2 2^{-g+6b^2+4b+6}<1$ at $g=10b^2$, $b\ge3$, and decreases thereafter in $g$. The list defining $\Lambda$ is empty exactly for an unprescribed matrix with disjoint windows, whose entries are independent. \hfill$\square$
+
+\section{Limits of projection tests}\label{sec:limits}
+The next comparison uses a larger class of random matrices. Fix $k\ge2$ and choose a uniform $k$-square matrix $A$ subject to
+\[
+ \operatorname{tr} A=c,\qquad
+ c=\begin{cases}0&k\text{ odd},\\1&k\text{ even}.\end{cases}
+\]
+\begin{proposition}
+If $H$ is any full row rank $l\times k$ matrix with $l<k$, then $HA$ is uniform on all $l\times k$ matrices. The column analogue also holds. Yet
+\[
+ \Pr(A\text{ invertible})=B_k-\eta q^{-k(k+1)/2},
+ \qquad \eta=\begin{cases}q-1&k\text{ odd},\\1&k\text{ even}.\end{cases}
+\]
+\end{proposition}
+\begin{proof}
+The map $A\mapsto HA$ is surjective and the trace varies freely in each fiber. Add $uv^{\mathsf T}$ with $u\ne0$ in $\ker H$ and $v^{\mathsf T}u=1$ to increment the trace. Transposition gives the other assertion.
+
+To compute the probability, expand the full rank indicator over subspaces of the left kernel as in Section~\ref{sec:counts}. Every term of dimension $j<k$ has the independent expectation because the corresponding row projection is uniform. Only the term for the entire space can change. Its multiplier is $(-1)^kq^{\binom k2}$. The probability of the zero matrix changes from $q^{-k^2}$ to $\one_{c=0}q^{1-k^2}$. Multiplying gives exactly the stated difference.
+\end{proof}
+
+\subsection{The missing full-rank term}
+The old array has the independent law, each fixed representation of the final row still costs $q^{-k}$, and every $\Delta M_j$ for $j<k$ is unchanged. Nonetheless $J$ is smaller than its required value by $\eta q^{-k(k+1)/2}$. Even knowing every one of these separate projection laws does not determine the needed bound among general matrix laws.
+
+This example cannot be a free window array. Each row has independent coordinates, and any two distinct entries in different rows are independent by the trace constraint for $k>2$. For $k=2$ use the fact that the repeated entries of two overlapping windows are the off-diagonal pair, which is also independent here. Disjoint windows would give an independent square. A prescription would give a fixed digit.
+
+\section{The remaining comparison}
+For a fixed square, the exact difference is
+\[
+ Q-B_k=(1-t)P-B_k-D,\qquad D=t(1-P)-J .
+\]
+A bound $D\le d$ proves the claim whenever $(1-t)P-B_k\ge d$. Failure of that check need not reflect an actual deficit. In Example~\ref{ex:deletion} the universal endpoint estimate gives $d=1/4$, while $D=1/128$ and the permitted loss is $731/32768$. For the same example the bound from shifted relations gives $J\ge2176/32768$ and the detailed degree sum gives only a negative lower bound. The required value is $5157/32768$, while $J=5632/32768$.
+
+\subsection{Why a direct truncation is insufficient}
+If the rows are independent and uniform, $P=B_k/(1-t)$ and $J=t(1-P)$. For $k\ge4$ the lower truncation $q\Delta M_2-q^3\Delta M_3$ is strictly smaller than $J$. Indeed the history with all entries zero has positive probability, and its old nullity is at least three, where the truncated bound is strict. The other histories give no compensating overestimate.
+
+\subsection{The full signed sum}
+In the free case, use the excesses $R_j$ of the extension calculation. The full subspace expansion, after subtracting the independent last-row contribution, gives
+\[
+ J_e-t^e(1-P)=
+ \sum_{j=2}^h (-1)^j q^{\binom j2} R_j.
+\]
+The first term on the right is favorable. For $h=n$ the sum may be negative. The permitted lower bound is $B_n-(1-t)P$. A useful next step would be to group all ranks arising from one short multiplier and prove that their total adverse contribution fits this allowance. The companion analysis of disjoint groups in~\cite{Polynomial} obtains a positive contribution from families of subspaces specified by a common rational relation. For general connected starts the multiplier constraint $xf\in UH_n$ depends on $U$ itself, so that calculation does not yet apply. Prescribed starts also require the affine zero tests to be retained.
+
+\section{Finite checks}
+The script \texttt{endpoint.py} enumerates 824 binary configurations with 630,044 ordinary tapes and compares the weighted count with the sequential sampling law. It also checks the shorter-distance estimates through $v=9$. The program \texttt{moments.py} compares direct rank calculations and subspace inversion in 429 cases. It uses exact subspace counts in 45 additional cases with six rows and widths $40,56,72$, and reproduces Example~\ref{ex:deletion}. The script \texttt{tracecheck.py} enumerates six small trace-conditioned matrix spaces. Finally, \texttt{check.py} evaluates the two endpoint criteria for a specified square, optionally using an exact value of $P$. These checks supplement the arguments above. They do not establish the asymptotic estimates or verify the proofs formally.
+
+\begin{thebibliography}{9}
+\bibitem{Anzis} B. Anzis, S. Chen, Y. Gao, J. Kim, Z. Li and R. Patrias,
+Jacobi--Trudi determinants over finite fields, \emph{Ann. Comb.} \textbf{22}
+(2018), 447--489. \href{https://arxiv.org/abs/1611.00216}{arXiv:1611.00216}.
+\bibitem{Polynomial} K. Ibrahem, Polynomial relations and the Anzis bound for overlapping windows, AARD project, 31 December 2026.
+\href{https://github.com/Kaemai/AARD/tree/main/manuscripts/Anzis-Polynomial-Relations}{Manuscript and verification files}.
+\bibitem{Joint} K. Ibrahem, Joint ranks of repeated pairs in Jacobi--Trudi matrices over finite fields, AARD project, 31 December 2026.
+\href{https://github.com/Kaemai/AARD/tree/main/manuscripts/Anzis-Joint-Ranks}{Manuscript and verification files}.
+\end{thebibliography}
+\end{document}

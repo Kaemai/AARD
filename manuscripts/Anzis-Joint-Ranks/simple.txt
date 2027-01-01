@@ -1,0 +1,12 @@
+r=1, Q=1/2 > B_2
+r=2, Q=7/16 > B_4
+r=3, Q=25/64 > B_6
+r=4, Q=45/128 > B_6
+r=5, Q=349/1024 > B_6
+r=6, Q=687/2048 > B_6
+r=7, Q=5451/16384 > B_6
+Delta=4, h=6, states=1824, worst=19/64, unconditional Q >= 19/64 > B_6
+Delta=7, h=7, states=5760, worst=19/64, unconditional Q >= 1197/4096 > B_18
+Delta=8, h=8, states=8160, worst=19/64, unconditional Q >= 2413/8192 > B_6
+Delta=6, h=7, states=4224, worst=19/64, unconditional Q >= 19/64 > B_6
+Delta=12, h=10, states=22176, worst=19/64, unconditional Q >= 38893/131072 > B_6

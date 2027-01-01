@@ -1,0 +1,169 @@
+Write $\gb{m}{j}$ for the number of $j$-dimensional subspaces of $\ff^m$, zero for $j$ outside $[0,m]$. The product formula follows by counting ordered bases. In particular
+\[
+ \gb{m}{j}\le q^{j(m-j)}/B_j\le4q^{j(m-j)}
+\]
+for $0\le j\le m$. Indeed $B_j>1/4$ by keeping the first two binary factors and using $1-\sum_{i\ge3}2^{-i}$ for the remaining product.
+
+For $d>0$ and any nonnegative $a$,
+\[
+ \sum_{j=0}^a(-1)^j q^{\binom j2}\gb{d}{j}
+ =(-1)^a q^{\binom{a+1}2}\gb{d-1}{a}.
+\]
+This follows by inserting $\gb{d}{j}=\gb{d-1}{j-1}+q^j\gb{d-1}{j}$ and canceling consecutive terms. For $d=0$ the left side is one. Applied to a kernel dimension, odd truncation is therefore a lower bound on its triviality indicator, and full inversion is exact.
+
+\paragraph{Notation.}
+Write $H_m=\ff[z]_{<m}$, $K=\ff(z)$ and $A=\langle z^s:s\in S\rangle_{\ff}$. Identify a relation among the rows with its coefficient polynomial in $A$. For $U\le A$ the probability that all its relations vanish is $q^{-\dim UH_n}$ because the free tape functional must vanish on the indicated product space.
+
+Write $N_r$ for the number of rank $r$ tensors in the kernel of polynomial multiplication $A\otimes H_n\to\ff[z]$. A tensor of rank $r$ has an expression $\sum_{i=1}^r u_i\otimes v_i$ with both lists independent over $\ff$. We have $N_0=1$ and $N_1=0$.
+
+\subsection{Keeping a positive rank-two contribution}\label{sub:sparse2}
+Let $R$ be the least odd integer at least $2\sqrt n$. In particular $5\le R\le3\sqrt n<n$. Subspace inversion through the odd cutoff $R$ gives
+\[
+ Q\ge \sum_{r=0}^R (-1)^r q^{\binom r2-nr} N_r F_{n-r,R-r},
+\qquad
+ F_{m,a}=\sum_{j=0}^a(-1)^j\gb{m}{j}q^{\binom j2-mj}.
+\]
+Indeed for a $k$-space $U$ the number $q^{nk-\dim UH_n}$ is the count of tensors in $U\otimes H_n$ killed by multiplication. A tensor of rank $r$ is counted by $\gb{n-r}{k-r}$ such subspaces. Substitution into the truncated inversion formula yields the display.
+
+The absolute terms in $F_{m,a}$ decrease, since the ratio from $j$ to $j+1$ is $(1-q^{j-m})/(q^{j+1}-1)$. Hence $0\le F_{m,a}\le1$. For $m,a\ge3$ we have $F_{m,a}\ge1/8$. For $q\ge3$ use just the first two terms. For $q=2$ use the first four since the term at $j=2$ is at least $7/32$, and the next has magnitude at most one seventh as large. Full inversion gives $F_{n,n}=B_n$. Thus
+\[
+ F_{n,R}\ge B_n-4q^{-(R+1)(R+2)/2}\ge B_n-4q^{-2n},
+\]
+using $\gb{n}{j}\le4q^{j(n-j)}$.
+
+For a maximizing distance $d$, choose $0\ne u\in A$ with $z^d u\in A$ and $0\ne v\in H_{n-d}$. The tensor $u\otimes z^dv-z^du\otimes v$ determines the line of $u$ by canceling the top degree in its first factor space. With $u$ fixed it determines $v$. Therefore
+\[
+ N_2\ge\frac{(q^{A_d}-1)(q^{n-d}-1)}{q-1}\ge q^{n+\Lambda-2}.
+\]
+The positive contribution is at least $q^{-n+\Lambda-4}$.
+
+\subsection{Recording local equations}\label{sub:sparse3}
+Fix $3\le r\le R$ and count ordered independent tuples $u=(u_1,\ldots,u_r)\in A^r$ that occur in a rank $r$ tensor. Define their polynomial relations of width $n$ by
+\[
+ \mathcal N(u)=\{v\in H_n^r:u\cdot v=0\}.
+\]
+The following encoding is the main reason the rank cutoff can grow with $n$.
+
+\begin{lemma}[Local equations]\label{lem:lists}
+The number of distinct spaces $\mathcal N(u)$ is at most
+\[
+ (1+3nq^{3br})^{4r}\le q^{12br^2+4r\log_2(4n)} .
+\]
+\end{lemma}
+
+\begin{proof}
+Start with the whole candidate space $W=H_{2n}^r$. Partition the nonnegative exponents in the output $u\cdot v$ into successive intervals of length $n$. The contribution of each start lies within an interval of length $2n$, meeting at most three output intervals. There are at most $3n$ relevant output intervals, determined by $S$. The equations on any one of them use only coefficients of $u$ in a range of at most $3n$ consecutive positions, hence at most $3b$ starts.
+
+Whenever an output interval gives a map on the current $W$ of rank at least $n/2$, record its index and those at most $3br$ coefficients. Restrict $W$ to the kernel of these equations. At most $4r$ records are needed, by the initial dimension $2nr$. Pad shorter lists with blanks.
+
+If two tuples $u,u'$ have the same list, they have the same terminal $W$. For $v\in\mathcal N(u)$ we have $v H_n\subset W$. Were $u'\cdot v$ nonzero, its first nonzero coefficient and the next $n-1$ positions would give rank $n$ on this subspace by triangular multiplication. These positions meet at most two output intervals. Each has rank strictly below $n/2$ on $W$ for $u'$, an impossibility. Interchanging $u,u'$ proves the assertion.
+\end{proof}
+
+\subsection{Polynomial relations within one list}\label{sub:sparse4}
+Fix a nonempty class of tuples that share a list. Let $\mathcal N$ be its space of relations and $e$ the dimension of its $K$-span. Write $\ell=r-e$. Since we count rank $r$ tensors, $\mathcal N$ contains a vector whose $r$ entries are independent over $\ff$. Also $1\le e<r$, by the nonzero row $u$.
+
+For $j=0,\ldots,n-1$, let $L_j$ be the set of leading coefficient vectors at degree $j$ among relations of degree at most $j$, including zero. The $L_j$ are nested by multiplication by $z$. When $L_j$ increases, select relations whose leading vectors extend the previously chosen basis. The selected rows $f_i$ have degrees $d_i$ and independent leading vectors. Thus they are independent over $K$, as seen by clearing denominators and comparing highest coefficients. Every relation of degree below $n$ is a polynomial combination of these rows by successively eliminating its highest coefficient. There are exactly $e$ selected rows.
+
+Every $d_i\ge g$. For a relation of degree below $g$ the coefficient intervals belonging to different starts are disjoint. Each coefficient of the relation would separately give a constant dependence of the $u_i$. Write
+\[
+ D=\sum_{i=1}^{e}d_i\ge eg,\qquad
+ \dim\mathcal N=\sum_{i=1}^e(n-d_i)=en-D.
+\]
+The second equality follows by taking all permitted shifts of the selected rows, independent by their leading vectors.
+
+\paragraph{A normalized count.}
+If the class contains at most $q^C$ choices of $u$, the number of rank $r$ tensors it supplies, multiplied by $q^{-nr}$, is at most
+\[
+ q^{C-\ell n-D}.
+\]
+Indeed one may count all $v\in\mathcal N$, retaining all multiple descriptions. The $e$ independent equations over $K$ give $C\le\ell n$ by solving for $e$ entries. We next improve the normalized exponent for each class to at most
+\[
+ -n+\Lambda-g/3 .
+\]
+
+\subsection{One generating relation}\label{sub:sparse5}
+First suppose $e=1$ and let $f$ be the selected row of degree $D<n$. Its entries are independent over $\ff$, since a polynomial multiple of it has independent entries. Let $F$ be their span. The number of $u\in A^r$ satisfying $u\cdot f=0$ is exactly $q^{rn-\dim AF}$. Thus we may use $C=rn-\dim AF$.
+
+Choose three distinct leading degrees from a basis of $F$. Among these choose two at minimum positive distance $d$, so $d\le D/2$. Multiplication by the monomials indexed by $S$ gives translated sets of leading degrees. The first two sets already give
+\[
+ \dim AF\ge2n-A_d .
+\]
+If $A_d>0$, the normalized exponent is at most
+\[
+ n-\dim AF-D\le -n+\Lambda-(D-d)\le -n+\Lambda-g/2.
+\]
+
+\paragraph{When the first two translates are disjoint.}
+Suppose $A_d=0$. For either of the other two differences $a$ one has $A_a\le\Lambda+D$ since $a\le D<n$ and $\Lambda+D\ge1$. Thus the third translate contributes at least $\max(0,n-2(\Lambda+D))$ additional positions. It follows that
+\[
+ \dim AF+D-2n+\Lambda
+ \ge\max(\Lambda+D,n-\Lambda-D)\ge n/2.
+\]
+This gives the same conclusion as before.
+
+\paragraph{Several generating relations of large total degree.}
+Suppose $e\ge2$ and $D\ge2n$. Then $e\ge3$ since $d_i<n$. The elementary count $C\le\ell n$ suffices, because
+\[
+ D-n+\Lambda\ge D-n-g\ge 2D/3-n\ge n/3.
+\]
+It remains to treat $e\ge2$, $D<2n$.
+
+\subsection{Two columns of a polynomial matrix}\label{sub:sparse6}
+Form the $e\times r$ matrix of selected rows. Every maximal minor has degree at most $D$. Choose an invertible set of $e$ columns with determinant $P$ of largest degree. Solving for the corresponding entries of $u$ over $K$ expresses them in terms of $\ell$ free entries. The coefficients are rational functions bounded at infinity since they are ratios of maximal minors to $P$ up to signs.
+
+Subtract their constant parts by an invertible change of the $u$ over $\ff$ that fixes the free entries. The new $u$ remain independent in $A$. Call the resulting coefficient matrix $M$ so that the pivot entries equal $M$ times the free entries. Each nonzero $M_{ij}$ vanishes at infinity and has numerator $P M_{ij}$ polynomial. The product of $P$ with any two-by-two minor of $M$ is polynomial too, since it is up to sign the determinant after replacing two pivot columns, with constant column operations allowed.
+
+\paragraph{An entry of moderate order.}
+If some $M_{ij}$ has order $d$ at infinity in $[1,D/2]$, fix all but free entry $j$. Differences $a$ of possible values satisfy $a\in A$ and $M_{ij}a\in A$. For nonzero $a$ their leading degrees differ by $d$. The linear space defined by these two membership conditions has dimension at most $A_d$, by choosing a basis with distinct degrees. Therefore $C\le(\ell-1)n+A_d$.
+
+\paragraph{If every nonzero entry has order above $D/2$.}
+Every two-by-two minor multiplied by $P$ is then a polynomial vanishing at infinity, hence zero. The matrix has rank one since each row is nonzero by independence of the new $u$. Take two pivot entries. Their ratio is the ratio of two polynomials $P M_{ij}$ in a common nonzero column, each of degree below $D/2$. This ratio is nonconstant. Subtracting a constant if the degrees are equal, and swapping the entries if needed, gives a rational multiplier of order $1\le d\le D/2$. Either pivot entry used as the input can be extended to a list of $\ell$ free parameters over $K$, since its coefficient row is nonzero. The same difference count gives $C\le(\ell-1)n+A_d$.
+\subsection{A saving that grows with the rank}\label{sub:sparse7}
+In both cases in Section~\ref{sub:sparse6} $d<n$ since $D<2n$. If $A_d>0$ we get
+\[
+ C-\ell n-D\le -n+A_d-D\le -n+\Lambda-D/2.
+\]
+If $A_d=0$ use $D+\Lambda\ge 2g+1-g>g$. This proves the promised bound $-n+\Lambda-g/3$ for every class.
+
+\paragraph{The range $r\ge8b^2$.}
+Here we need a stronger saving to account for the number of lists. If $e\ge r/(2b)$ then
+\[
+ D\ge eg\ge rn/(2b^2).
+\]
+Thus $D-n+\Lambda\ge rn/(2b^2)-2n\ge rn/(4b^2)$ and again $C\le\ell n$ suffices.
+
+Otherwise take in $\mathcal N$ a relation $f$ with independent entries and write $F$ for their span. At least $n/b$ starts have disjoint windows by taking every $b$th start beginning with the first. The shifts of $F$ by these starts have disjoint supports, whence $\dim AF\ge rn/b$. Counting the solutions of $u\cdot f=0$ gives $C\le rn-rn/b$ and
+\[
+ C-\ell n-D \le en-rn/b < -rn/(2b)
+ \le -n+\Lambda-rn/(4b^2).
+\]
+The last inequality uses $r\ge 8b^2$, $b\ge2$ and $\Lambda\ge1-g$.
+
+\paragraph{How the two counts fit together.}
+For small rank the location of one pair of translated leading degrees matters. At larger rank, many independent polynomial relations force a large $D$. In their absence the independence of the entries of one relation imposes many conditions on the tuple of row coefficients. Both estimates apply to the same local lists.
+
+\subsection{Summing the signed contributions}\label{sub:sparse8}
+The list count and the factor $q^{\binom r2}$ have combined exponent at most
+\[
+ C_r=13br^2+4r\log_2(4n).
+\]
+If $3\le r<8b^2$, then $C_r\le832b^5+32b^2\log_2(4n)\le n/(6b)$. To verify the last inequality divide by $n$ and use monotonicity above $2^{18}b^6$. At that endpoint $\log_2(4n)=20+6\log_2 b\le20+6b$. The preceding bound with saving $g/3$ therefore leaves at least $n/(6b)$ in the exponent.
+
+For $8b^2\le r\le R$, we have
+\[
+ C_r/r\le39b\sqrt n+4\log_2(4n)\le40b\sqrt n\le n/(8b^2),
+\]
+using $\sqrt n\ge512b^3$. The saving $rn/(4b^2)$ leaves at least $rn/(8b^2)\ge n$. Hence
+\[
+ \sum_{r=3}^R q^{\binom r2-nr}N_r
+ \le 3\sqrt n\,q^{-n+\Lambda-n/(6b)}
+ \le q^{-n+\Lambda-7}.
+\]
+Indeed $n/(6b)\ge\sqrt n$ and $\sqrt n\ge7+\log_2(3\sqrt n)$ in this range. The independent truncation error is also at most $q^{-n+\Lambda-7}$ since $(R+1)(R+2)/2\ge2n+3\sqrt n$ and $\Lambda\ge1-g$. Subtracting these errors from the positive rank-two contribution proves the free case of Theorem~\ref{th:sparse}.\hfill\(\square\)
+
+\paragraph{Consequence for the last row.}
+If $P$ is full rank probability on the first $n-1$ rows and $J$ the weighted count of dependent extensions of deficient histories, the identity $Q=P-q^{-1}+J$ gives
+\[
+ J\ge B_n-P+q^{-1}+q^{-n+\Lambda-6}.
+\]
+The argument used homogeneity of the tape in both the inversion and the list count.

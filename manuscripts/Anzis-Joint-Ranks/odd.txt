@@ -1,0 +1,8 @@
+u=1. Strictly above B_3. Constant coefficient of difference after clearing denominators = 1296.
+u=2. Strictly above B_5. Constant coefficient of difference after clearing denominators = 336909537.
+u=3. Strictly above B_5. Constant coefficient of difference after clearing denominators = 4060091142.
+u=4. Strictly above B_5. Constant coefficient of difference after clearing denominators = 111946983768.
+h=4, delta=2, states=180, tail=False. Strictly above B_5. Constant coefficient of difference after clearing denominators = 46860341616.
+h=5, delta=2, states=180, tail=False. Strictly above B_5. Constant coefficient of difference after clearing denominators = 3064409974548.
+h=6, delta=2, states=180, tail=False. Strictly above B_5. Constant coefficient of difference after clearing denominators = 96923308256064.
+h=7, delta=9, states=3300, tail=True. Strictly above B_5. Constant coefficient of difference after clearing denominators = 35801997177674325312.

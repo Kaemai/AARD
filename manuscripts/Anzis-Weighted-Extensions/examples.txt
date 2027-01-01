@@ -1,0 +1,16 @@
+B_k = 9765/32768
+shifted lower bound on J = 17/256
+degree upper bound on D = 7/32
+sufficient prefix probability = 23973/32768
+J lower bound = 17/256
+J needed = 5157/32768
+Q lower bound = 53/256
+decision = UNDECIDED
+B_k = 9765/32768
+shifted lower bound on J = 1/4
+degree upper bound on D = 15/64
+sufficient prefix probability = 17957/32768
+J lower bound = 1/4
+J needed = 1573/32768
+Q lower bound = 1/2
+decision = CERTIFIED

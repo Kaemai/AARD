@@ -1,0 +1,4 @@
+q=3: 60 marked transitions and all unmarked marginals verified.
+q=4: 60 marked transitions and all unmarked marginals verified.
+q=5: 60 marked transitions and all unmarked marginals verified.
+q=7: 60 marked transitions and all unmarked marginals verified.

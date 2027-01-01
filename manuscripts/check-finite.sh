@@ -17,6 +17,10 @@ check_transcript() {
   echo "Matched $transcript"
 }
 check_transcript Anzis-Staircases examples.py Examples.txt
+for project in Anzis-Weighted-Extensions Anzis-Polynomial-Relations Anzis-Joint-Ranks; do
+  echo "== $project =="
+  bash "$project/check.sh"
+done
 for project in Ram-Restrictions Ram-Order; do
   check_transcript "$project" finite.py Finite-checks.txt
 done

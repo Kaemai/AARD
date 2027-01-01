@@ -1,18 +1,21 @@
 # Arithmetic Abstraction and Relational Discovery
 
-**Kareem Ibrahem** · Research manuscripts for independent review · 28 and 29 December 2026
+**Kareem Ibrahem** · Research manuscripts for independent review · 28, 29 and 31 December 2026
 
-[Main findings and open problems](Review-Guide.pdf) · [Precise remaining cases](Open-Questions.pdf) · [AARD overview](AARD/AARD-Manuscript.pdf) · [Edmonds applications](Edmonds-Profile/Edmonds-Comparison.pdf)
+[28 December review guide](Review-Guide.pdf) · [28 December open questions](Open-Questions.pdf) · [AARD overview](AARD/AARD-Manuscript.pdf) · [Edmonds applications](Edmonds-Profile/Edmonds-Comparison.pdf)
 
-The Anzis manuscript proves two staircase conjectures over every finite field. Other papers give a determinant formula for counting restrictions of partial linear maps and an exponential width lower bound for affine changes of variables. **The general Anzis inequality, deterministic polynomial-time commutative rank for arbitrary pencils and unrestricted polynomial identity testing remain open in this collection.**
+The first Anzis manuscript proves two staircase conjectures over every finite field. Three companion papers dated 31 December treat overlapping windows and give stronger bounds for several families. Other papers give a determinant formula for counting restrictions of partial linear maps and an exponential width lower bound for affine changes of variables. **The general Anzis inequality, deterministic polynomial-time commutative rank for arbitrary pencils and unrestricted polynomial identity testing remain open in this collection.**
 
 ## Results and limits
 
-“Closed” describes the proof in the cited manuscript. The six Lean projects cover selected results from 28 December. The cancellation theorem has a written proof and finite checks. These drafts make no claim of independent peer review.
+“Closed” describes the proof in the cited manuscript. The six Lean projects cover selected results from 28 December. The cancellation paper and the three Anzis papers dated 31 December use written proofs and reproducible calculations. The Lean projects do not cover these four papers. These drafts make no claim of independent peer review.
 
 | Manuscript | Main result | Scope |
 | --- | --- | --- |
 | [Anzis and Hankel blocks](Anzis-Staircases/Anzis-Staircases.pdf) | Exact invertibility probabilities for arithmetic-progression partitions and their conjugates. | **Closed** for Blasiak, Dwivedi and Grinberg 3.3 and 5.3. **Open in general** for Anzis et al. 5.10. |
+| [Weighted dependent extensions](Anzis-Weighted-Extensions/Anzis-Weighted-Extensions.pdf) | An exact last-row identity and two lower bounds on the contribution from deficient prefixes. | The Anzis bound holds for the specified singleton tails, independent completions and common lattices. |
+| [Polynomial relations for overlapping windows](Anzis-Polynomial-Relations/Anzis-Polynomial-Relations.pdf) | Four sufficient conditions for the Anzis bound, including gaps of at least $n-c$ when $n\ge16c$. | Every finite field and every proper prescription, including the free case. |
+| [Joint ranks of repeated pairs](Anzis-Joint-Ranks/Anzis-Joint-Ranks.pdf) | Strict bounds for starts $0,1,4,5,8,9,\ldots$ over every finite field. | $p=n-2$ for all $n\ge2$ and $p=n-1$ for even $n$. Varying run lengths remain open in general. |
 | [Ram 2.7](Ram-Restrictions/Ram-Restrictions.pdf) | A quotient of integer determinants counts restrictions to a prescribed similarity type over every finite field. | **Closed** for the counting question, including proper domains. |
 | [Affine ROABPs](Affine-ROABP/Affine-ROABP.pdf) | Every nonzero multiple of an explicit degree-$3n$ polynomial requires width at least $2^n$ after every invertible affine change and for every variable order. | **Proved** over every field for read-once oblivious algebraic branching programs. |
 | [Ram 2.8](Ram-Order/Ram-Order.pdf) | Comparability, least chains, shellability of intervals and flag counts. | **Proved** in the stated ranges. The broader problem of studying the order is open-ended. |
@@ -21,6 +24,12 @@ The Anzis manuscript proves two staircase conjectures over every finite field. O
 | [Polynomial identity testing](Congruence-PIT/Congruence-PIT.pdf) | A deterministic two-ended search runs in polynomial time at polynomial path rank. Some zero products require exponential path rank. | **Partial.** The example limits this search rule. Unrestricted testing remains open. |
 
 The [AARD manuscript](AARD/AARD-Manuscript.pdf) also gives a sharp threshold for cyclic operators. For every prescribed list of at most $q-2$ subspaces, a common cyclic seed exists over $\mathbb F_q$. For lists of length $q-1$, that guarantee holds exactly when the operator has at most one distinct eigenvalue in the field. The seed may depend on the list. The overview separates its own proofs, finite computations and results recorded from earlier reports.
+
+## How the Anzis papers fit together
+
+The [weighted extension paper](Anzis-Weighted-Extensions/) expresses the probability of full rank as $Q=P-q^{-1}+J$. Here $P$ is the probability that the first $n-1$ rows are independent and $J$ counts representations of a dependent last row when the prefix is deficient. A general proof by this route would need $J\ge B_n-P+q^{-1}$, where $B_n=\prod_{i=1}^n(1-q^{-i})$.
+
+The [polynomial relations paper](Anzis-Polynomial-Relations/) proves the comparison in four regimes. Section 9 identifies dense configurations beyond these conditions. The [joint rank paper](Anzis-Joint-Ranks/) treats the repeated pairs in that section. At even widths $n\ge6$ with $p=n-2$ it proves $Q>B_6$. Section 11 describes the remaining question for mixtures of runs of length two and three.
 
 ## What the Edmonds comparison measures
 
@@ -51,8 +60,9 @@ The second command uses only Python 3.10 or later. In a **separate** 64-state ex
 | --- | --- | --- |
 | `bash check-all.sh` | Bash, Python 3, Lean and Mathlib 4.19.0 | Six isolated projects rebuild 21 Lean source files with warnings treated as errors. [Lean transcript](verification/lean.txt) |
 | `bash Cancellation-Order/check.sh` | Bash, diff, Python 3.10+ with assertions enabled | [420 full-expansion comparisons and additional examples](Cancellation-Order/) match the recorded output. |
+| `bash Anzis-Joint-Ranks/check.sh --enumerate` | Bash, Python 3.10+ with assertions enabled, g++ with C++17 and OpenMP | Optional full enumeration reproduces all ten [binary joint distributions](Anzis-Joint-Ranks/Anzis-Binary-Joint-Ranks.csv). |
 | `bash check-finite.sh` | Bash, diff, Python 3.10+ with assertions enabled, g++ with C++17 support | The Anzis, Ram, AARD, Edmonds and cancellation checks match their transcripts. [Finite checks](verification/finite.txt) |
-| `bash build-papers.sh` | Bash and TeX Live with pdfLaTeX, Latin Modern, TikZ, LaTeX Extra and the mathematics packages | Eleven PDFs are written under `build/`, leaving the distributed copies intact. |
+| `bash build-papers.sh` | Bash and TeX Live with pdfLaTeX, Latin Modern, TikZ, LaTeX Extra and the mathematics packages | Fourteen PDFs are written under `build/`, leaving the distributed copies intact. |
 
 For a first Lean run, install Elan and Git and allow Lake to retrieve the pinned dependencies and Mathlib cache. To use an existing compiled Mathlib 4.19.0 checkout, set `MATHLIB_DIR` to its absolute path. The included run used this second route. The projects share Mathlib but build their local modules in separate temporary directories.
 
@@ -60,6 +70,6 @@ For each Lean project, read its `Statement.lean` and `Verification.lean` alongsi
 
 ## Authorship and citation
 
-Kareem Ibrahem made extensive use of both OpenAI tools and Claude, Anthropic’s AI model, throughout AARD and in developing the Anzis proof. He takes responsibility for the claims and their presentation.
+Kareem Ibrahem made extensive use of both OpenAI tools and Claude, Anthropic’s AI model, throughout AARD, including the work on the Anzis conjectures. He takes responsibility for the claims and their presentation.
 
 For a particular result, cite the author, manuscript title, manuscript date and theorem or section number. [CITATION.cff](CITATION.cff) describes the collection. No reuse license is specified in this edition.

@@ -10,7 +10,7 @@ cd "$(dirname "$0")"
 scratch="$(mktemp -d)"
 trap 'rm -rf "$scratch"' EXIT
 cp ./*.tex "$scratch/"
-projects=(Anzis-Staircases Edmonds-Profile Congruence-PIT Cancellation-Order Ram-Restrictions Ram-Order Affine-ROABP AARD)
+projects=(Anzis-Staircases Anzis-Weighted-Extensions Anzis-Polynomial-Relations Anzis-Joint-Ranks Edmonds-Profile Congruence-PIT Cancellation-Order Ram-Restrictions Ram-Order Affine-ROABP AARD)
 for project in "${projects[@]}"; do
     mkdir "$scratch/$project"
     cp "$project"/*.tex "$scratch/$project/"
@@ -46,4 +46,4 @@ for project in "${projects[@]}"; do
     fi
 done
 typeset_paper Edmonds-Profile Edmonds-Comparison Edmonds-Comparison
-echo "Built eleven PDFs in $destination"
+echo "Built fourteen PDFs in $destination"

@@ -1,0 +1,101 @@
+\section{Sparse starts with a prescribed prefix}\label{sec:sparsep}
+Retain $S,n,g,b,\Lambda,R$ and the numerical hypotheses of the sparse-start theorem. Fix $1\le p<n$, so that the tape has $p-1$ initial zeros followed by one. Let $A_0$ be the subspace of $A$ on the starts below $p$, and put $m=\dim A_0$, $1\le m\le b$, and $\Lambda_+=\max(0,\Lambda)$.
+
+\paragraph{Transverse subspaces.}
+A nonzero row relation supported in $A_0$ is impossible since its last participating start $s$ meets the impulse in column $p-1-s$. Call $U\le A$ admissible when $U\cap A_0=0$. Write $\psi$ for a nontrivial additive character of $\ff$ and $M$ for polynomial multiplication. Let $N_r'$ be the sum of
+\[
+ \psi([z^{p-1}]M(X))
+\]
+over tensors $X\in A\otimes H_n$ of rank $r$ with admissible first factor space and $M(X)\in H_p$. Then $N_0'=1$, $N_1'=0$ by degree. Orthogonality gives the probability that an admissible $k$-space $U$ lies in the kernel by summing these characters over $U\otimes H_n$ with $M(X)\in H_p$, then multiplying by $q^{-nk}$. Indeed this averages the additive characters of the $nk$ equations over the tape.
+
+An admissible $r$-space extends to an admissible $k$-space in $q^{m(k-r)}\gb{n-m-r}{k-r}$ ways, by lifting from $A/A_0$. The identical odd cutoff gives
+\[
+ Q\ge\sum_{r=0}^R(-1)^r q^{\binom r2-nr}N_r' F_{n-m-r,R-r}.
+\]
+The rank-zero term is at least $B_{n-m}-4q^{-2n-3\sqrt n}$, and $B_{n-m}-B_n\ge q^{-n}/4$ by retaining just the final factor.
+
+\subsection{Affine equations with a fixed low part}\label{sub:sparsep2}
+For an admissible basis $u$ use
+\[
+ \mathcal N_p(u)=\{v\in H_n^r:u\cdot v\in H_p\}.
+\]
+Record first all entries of $u$ on starts below $p+2n$, costing at most $3br$ scalar digits. Perform the previous local encoding on $H_{2n}^r$ using only output intervals starting at $p+2n$ or later, partitioned from that index in lengths $n$.
+
+For $v\in\mathcal N_p(u)$ every member of $vH_n$ belongs to the terminal $W$ since its product has degree below $p+n$. A second tuple with the same list has identical outputs below $p+2n$ on $v$. If it fails the test on $v$, its first nonzero output at or above $p$ is at some index $s\ge p+2n$. The lower outputs below $p$ cannot reach $s$ under the $n$ shifts. Thus the same triangular rank contradiction applies. The new list determines $\mathcal N_p$ and fixes the entire polynomial $u\cdot v$ for every $v$ in this space.
+
+\paragraph{Filtration without closure under shifts.}
+Set $e=\dim_K\operatorname{span}_K\mathcal N_p$, $\ell=r-e$, $D=en-\dim\mathcal N_p$. Differences of tuples within the list solve the homogeneous equations for all its relations. Hence $C\le\ell n$ still holds, even when $\ell=0$. At degrees $j<n$ the leading coefficient images $L_j$ have dimension at most $e$, by rational independence of vectors with independent leading coefficients. They vanish below $g$. In fact coefficients belonging to starts at least $p$ are then in disjoint intervals, free also of contributions from smaller starts. Admissibility makes those high coefficient rows jointly of rank $r$. Thus $D\ge eg$.
+
+The count for ranks $r\ge8b^2$ is unchanged since the argument with an independent-entry relation counts differences in each list. We next verify the smaller ranks $r\ge3$.
+
+\subsection{Several independent relations}\label{sub:sparsep3}
+If $e=1$ take a primitive polynomial generator $f$ of its rational line. It belongs to $\mathcal N_p$, by dividing a nonzero member by its polynomial gcd. All polynomial members of the line are multiples of $f$. Thus $\deg f\le D$ and its entries are independent, since we count rank $r$ tensors. The three-translate argument for $e=1$ applies to differences of tuples, with $\deg f$ in place of $D$ in the translate selection.
+
+Suppose $e\ge2$. If $D\ge n+g$, the bound $C\le\ell n$ gives normalized exponent at most $-n-g$. Otherwise some $L_j$ has dimension $e$, since $L_j=0$ for $j<g$ and $(e-1)(n-g)\le en-(n+g)$. Choose rows with independent leading vectors, extending the basis of the cumulative span of $L_0,\ldots,L_j$ at each $j$. If their degrees are $d_i$, then
+\[
+ \sum_{i=1}^e d_i=\sum_{j=0}^{n-1}(e-\dim\textstyle\sum_{a\le j}L_a)
+ \le D .
+\]
+
+\paragraph{Why no constant relation is introduced.}
+Their $K$-span contains no nonzero constant vector. Indeed in a combination $\sum_i a_i f_i$ with rational coefficients the maximum of $\deg a_i+d_i$ is the degree of the combination by independence of leading vectors. To obtain a constant vector one needs $\deg a_i\le-d_i$ for each nonzero coefficient. Its product with $u$ would have degree below $p$, contradicting admissibility.
+
+Consequently the argument on the maximal minor matrix applies to tuple differences, whose equations are homogeneous. The proper rational coefficient matrix has no zero row and no two rows in a constant ratio, by the absence of constant relations in the rational span. For $D<n+g\le2n$ this gives $C\le(\ell-1)n+A_d$ for some $1\le d\le D/2$. We have proved precisely the previous bounds for $r\ge3$, replacing $\Lambda$ by $\Lambda_+$.
+
+\subsection{Which planes can be adverse?}\label{sub:sparsep4}
+Each admissible plane contributes to $N_2'$ the character sum on $\mathcal N_p$ minus one, since rank one is impossible. The sum on this linear space is either zero or its size. Thus a plane costs at most one unit adversely. A list with $e=2$ supplies at most one tuple by $C\le\ell n$.
+
+For $e=1$ take the primitive generator $f$. Only planes with nonzero $\mathcal N_p$ matter, so the entries of $f$ are independent. Put the entries in distinct degrees by a constant basis change. The ratio of the higher to the lower entry, after scaling, has the following Laurent expansion
+\[
+ \lambda=z^d+c+\sum_{j<d,\ j\ne 0} c_j z^j,\qquad 1\le d<n,
+\]
+where $c$ denotes its constant Laurent coefficient. In other words we subtract both $z^d$ and the constant term in the following test. Tuple differences in suitable coordinates are determined by $y\in A$ with $\lambda y\in A$. Therefore $C\le A_d$.
+
+\paragraph{A second exponent.}
+Assume $\Lambda_+<g/8$ and $A_d>n-g/8$, so $d>n-g/4$. If $\lambda\ne z^d+c$, let $d'$ be the leading degree after subtraction. Then $-g/4<d'<d$, $d'\ne0$, because the denominator degree is at most $n-1-d$. The possible leading degrees $s$ of $y$ satisfy
+\[
+ s\in S,\qquad s+d'\in S\cup(S+d).
+\]
+For $d'<0$, no $s+d'$ belongs to $S$ by spacing, leaving at most $n-A_d$ choices. For $0<d'<d$, the count is at most
+\[
+ \min(A_{d'},A_{d-d'})+n-A_d
+ \le d/2+\Lambda_++n-A_d\le3n/4,
+\]
+by using each of the two sets in the union first. Distinct leading degrees count the dimension of any linear space of polynomials. Thus only the ratios $z^d+c$ require further attention in this range.
+
+\subsection{Summing the low lifts of a plane}\label{sub:sparsep5}
+Consider all admissible planes with a basis $u,v$ such that $u$ is monic and
+\[
+ v=z^d u+a,\qquad a\in H_p,\qquad n-g/4<d<n .
+\]
+Here $u$ is uniquely determined by the lower-degree line and $d$ is the difference of leading degrees. Also $v$ is unique because two choices would differ in $A_0$. This covers all the remaining ratios found above by changing the basis of the plane.
+
+For any such plane assign the provisional contribution
+\[
+ -1+\sum_{\substack{h\in H_{n-d}\\ah\in H_p}}\psi([z^{p-1}]ah)
+ = -1+q^{n-d}\one_{\{\deg a<p-(n-d)\}},
+\]
+using $\deg 0=-\infty$. If the inequality fails, multiplication by a suitable monomial hits the impulse degree and the character sum vanishes. The provisional contribution is exact if $e=1$, because the relation $(-z^d,1)$ is primitive and all members are its multiples.
+
+\paragraph{Summing before bounding.}
+Fix $d$ and the parts of $u,v$ in degrees at least $p$. Consider the choices of their low parts. Indeed the high part of $v$ must equal the shift of the high part of $u$, plus terms in degrees below $p+d$ coming from the low part of $u$. Thus some low coefficients of $u$ are fixed by the high part of $v$. The remaining low coefficients of $u$ and all low coefficients of $v$ are free. More precisely the choices form an affine space, and the attainable $a$ form a linear space with uniform multiplicities, since the fixed coefficients of $u$ shift to degrees at least $p$ and disappear from $a$.
+
+Imposing $\deg a<p-(n-d)$ therefore costs at most $n-d$ homogeneous conditions. The provisional contributions have nonnegative sum. For a plane with $e=2$ the actual contribution may be smaller by at most $q^{n-d}\le q^{g/4}$, and there is at most one ordered tuple per such list.
+
+\subsection{The final bounds}\label{sub:sparsep6}
+At rank two the list exponent is at most $H=54b+8\log_2(4n)\le g/64$. For $r\ge3$, including the extra $3br$ digits in the summation argument allows the bound $14br^2+4r\log_2(4n)$. This is at most $n/(12b)$ for $r<8b^2$, and at most $rn/(8b^2)$ otherwise. The first two numerical comparisons follow at $n=2^{18}b^6$ by substitution and persist by monotonicity after division by $n$. The last uses $43b\sqrt n\le n/(8b^2)$.
+
+For the smaller ranks $g/3-n/(12b)\ge g/4$. The larger ranks save at least $n$. Consequently the total from ranks at least three in absolute value is bounded by
+\[
+ 3\sqrt n\,q^{-n+\Lambda_+-g/4}\le q^{-n+\Lambda_+-g/5}.
+\]
+Here $g/20\ge\log_2(3\sqrt n)$.
+
+\paragraph{Two cases.}
+If $\Lambda_+<g/8$, group the planes as in Section~\ref{sub:sparsep5}. Each remaining list with $e=1$ has at most $q^{n-g/8}$ tuples by the second exponent calculation. Including all possible losses at $e=2$ gives
+\[
+ N'_2\ge -q^H(q^{n-g/8}+q^{g/4})\ge-q^{n-g/16}.
+\]
+The rank-zero surplus $q^{-n}/4$ exceeds the sum of $4q^{-2n-3\sqrt n}$, $q^{1-n-g/16}$ and $q^{-n-3g/40}$.
+
+If $\Lambda_+\ge g/8$, no grouping is needed. At a maximizing distance $d$ choose nonzero $u$ with $u,z^du\in A$ supported at starts at least $p$. There are at least $A_d-m$ free coefficients. Each projective choice gives a distinct admissible plane of contribution $q^{n-d}-1$, since the low part is absent. The favorable sum is at least $q^{n+\Lambda_+-m-2}$. All adverse planes together cost at most $q^{n+H}$ by $C\le n$ at rank two. As $H+m+10\le g/16$, multiplication by $q^{1-2n}F_{n-m-2,R-2}$ leaves at least $q^{-n+\Lambda_+-m-5}$. This dominates the higher-rank error and the independent truncation error, completing the proof of Theorem~\ref{th:sparse}.\hfill\(\square\)

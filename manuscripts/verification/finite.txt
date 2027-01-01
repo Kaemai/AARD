@@ -1,5 +1,22 @@
 == Anzis-Staircases ==
 Matched Examples.txt
+== Anzis-Weighted-Extensions ==
+Matched endpoint.txt
+Matched moments.txt
+Matched tracecheck.txt
+Matched examples.txt
+== Anzis-Polynomial-Relations ==
+88 exact projected/unprojected Fourier checks passed.
+== Anzis-Joint-Ranks ==
+polynomial verified
+simple verified
+terminal verified
+odd verified
+bound verified
+tablecheck verified
+summary verified
+recheck verified
+Verified 477 rows in the expanded binary distribution.
 == Ram-Restrictions ==
 Matched Finite-checks.txt
 == Ram-Order ==

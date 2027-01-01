@@ -1,0 +1,356 @@
+\section{Fourier expansion for independent groups}\label{sec:groups}
+We turn to Theorem~\ref{th:groups}, retaining the notation $A_i,b_i,K_{ig},K_g,\Gamma,w,R$ from its statement.
+Put $\theta=n/(16R^3)$. We split the Fourier tests within each incoming group into subspaces detected by polynomial ratios of small degree. These admit compensation across all ranks. Outside those subspaces the rank-two tests have the favorable sign. A degree estimate controls the higher ranks. One witnessing plane supplies a quantitative surplus, even when its distance approaches $n$.
+
+\subsection{The pivot and the continuation value}\label{sub:groups2}
+Write $H_a=\ff[z]_{<a}$ and $K=\ff(z)$. Identify rows with functionals on $H_n$. For each group let $U_i$ be the span of the monomials with exponents in $A_i$. Products of spaces denote the $\ff$-span of products. The random row combination with coefficients $f\in U_i$ acts on $v\in H_n$ by evaluating the group's uniform tape functional at $fv$.
+
+\paragraph{Pivot success.}
+Write $[a]_q=(q^a-1)/(q-1)$ for the number of lines. For $w>0$ let $P_0$ be the probability that the pivot rows are independent. Any projective relation with largest active offset $u<p$ is impossible by looking at column $p-1-u$. This excludes at least one line. Each remaining relation has probability $q^{-n}$ by exposing the successive digits at $u,\ldots,u+n-1$. Consequently
+\[
+ P_0\ge 1-([w]_q-1)q^{-n}
+ \ge B_n/B_{n-w}+\tfrac12 q^{-n}.
+\]
+Indeed the product in the ratio is at most $1-[w]_q q^{-n}+[w]_q^2 q^{-2n}$ by the two-term inclusion-exclusion bound, and $n\ge 2w+1$. With no pivot put $P_0=1$.
+
+\paragraph{Continuation.}
+Fix any successful pivot with span $L\subset H_n^*$, taking $L=0$ when $w=0$. At every step credit the history with zero after dependence and with $B_d$ otherwise, where $d$ rows remain. Initially this gives $B_{n-w}$. Finally it is the full rank indicator. A group of $b$ independent uniform rows would preserve the credit in expectation since its success probability on the remaining $d$ coordinates is $B_d/B_{d-b}$. This proves the singleton assertion. We henceforth assume some free group contains a pair at distance below $n$.
+
+We will sum the expected changes for the actual groups, with the pivot fixed throughout. The estimates are uniform in $L$. We use $B_n>1/4$, obtained by taking the first two factors at $q=2$ and bounding the rest below by $1-\sum_{h\ge3}2^{-h}$.
+
+\subsection{Expansion by the rank of a test}\label{sub:groups3}
+Consider the incoming group $U=U_{j+1}$ of size $b$ after $j$ free groups. Let $D=\max A_{j+1}$ and $d=n-w-\sum_{i\le j}b_i$. On previous success the right kernel $W\le L^\perp$ has dimension $d\ge b$.
+
+\paragraph{Fourier coefficients.}
+In the uniform space of $b\times d$ matrices, the normalized Fourier coefficient of the full row rank indicator at a frequency matrix of rank $r$ equals
+\[
+ \sum_{a=r}^b \genfrac{[}{]}{0pt}{}{b-r}{a-r}_q(-1)^a q^{\binom a2-ad}
+ =(-1)^r q^{\binom r2-rd}\frac{B_{d-r}}{B_{d-b}} .
+\]
+Here $\genfrac{[}{]}{0pt}{}{m}{h}_q$ counts $h$-spaces in $\ff^m$. For the first expression expand the indicator by summing $(-1)^a q^{\binom a2}$ over all $a$-spaces in the left kernel. Character orthogonality leaves just spaces containing the frequency's column span, each with mass $q^{-ad}$. Both the indicator expansion and the displayed evaluation follow from
+\[
+ \sum_{h=0}^m \genfrac{[}{]}{0pt}{}{m}{h}_q (-x)^h q^{\binom h2}
+ =\prod_{i=0}^{m-1}(1-xq^i),
+\]
+which follows by induction on $m$ by counting subspaces according to containment in a fixed hyperplane.
+
+\paragraph{Surviving frequencies.}
+The test space is $U\otimes W$ using the monomial basis of $U$. On averaging over the incoming tape, a tensor survives exactly when its polynomial product is zero. Rank one cannot survive since polynomials form a domain. Rank zero cancels the incoming credit.
+
+For each $T\le U$ of dimension $2\le r\le b$ choose a basis $f_1,\ldots,f_r$ with distinct leading degrees. Every rank $r$ tensor with column span $T$ has a unique expression $\sum_a f_a\otimes v_a$ with the $v_a\in W$ independent. The surviving tensors satisfy $\sum_a f_a v_a=0$.
+
+\subsection{An exact term and its approximation}\label{sub:groups4}
+Fix $T$ and its chosen basis $f=(f_1,\dots,f_r)$. Let $\mathcal V$ consist of the tuples $v\in(L^\perp)^r$ satisfying $f\cdot v=0$. For an independent tuple put $V=\langle v_1,\ldots,v_r\rangle_{\ff}$ and $\rho_i(v)=\dim U_iV$. Let $\pi(v)$ be the probability of success through group $j$ conditional on all the first $j$ tapes annihilating their respective $U_iV$. This conditions independent groups separately. The exact change contributed by $T$, averaged over the preceding groups, is
+\[
+ \Delta_T=(-1)^r q^{\binom r2-rd} B_{d-r}
+ \sum_{\substack{v\in\mathcal V\\v\ \mathrm{independent}}}
+ q^{-\sum_{i\le j}\rho_i(v)}\,\pi(v).
+\]
+Indeed the power inside the sum is the probability that $V$ lies in the previous kernel. The factor $B_{d-b}$ in the outgoing credit has canceled.
+
+\paragraph{The approximation.}
+Define
+\[
+ \begin{split}
+ s_i&=\dim_{\ff}\{\lambda\in K:\lambda T\subseteq U_i\},\qquad
+ S=\sum_{i\le j}s_i,\\
+ E&=\dim_{\ff}\{\xi\in H_{n+D}^*:\xi T\subseteq L\},\qquad
+ F(T)=q^{-D+E+S},
+ \end{split}
+\]
+where $(\xi f)(v)=\xi(fv)$. The adjoint of $v\mapsto f\cdot v$ on $(L^\perp)^r$ has kernel of dimension $E$, so
+\[
+ |\mathcal V|=q^{r(n-w)-n-D+E},\qquad -D+E\le w .
+\]
+The inequality uses the image of one nonzero $f_a$ on $L^\perp$. Count all these tuples at costs $\rho_i=b_i r-s_i$ and success factor $B_n/B_{d-r}$. This defines the explicit approximation
+\[
+ \widehat\Delta_T=(-1)^r q^{-n+\binom r2} B_n F(T).
+\]
+We will use this approximation on selected subspaces and estimate the other contributions directly.
+
+\subsection{Partition by polynomial ratios}\label{sub:groups5}
+For a nonzero polynomial space $T$, write
+\[
+ h(T)=\max_{f\in T,\ f\ne0}\deg f-\deg\gcd(T).
+\]
+Dividing by the common divisor gives a space of maximum degree $h(T)$ with gcd one. This number is invariant under multiplying the space by any nonzero rational function that keeps all products polynomial. Indeed, the denominator in reduced form must divide the common divisor, and the remaining multiplier changes the maximum and common degrees equally.
+
+\paragraph{Subspaces for compensation.}
+In the incoming offset set, start a new block after each consecutive distance greater than $4\theta$. For $f\in U$, let $f_B$ denote its terms in block $B$. Partition the nonzero $f$ by the $K$-line of $(f_B)_B$. Each part with zero adjoined is an $\ff$-space $A$ because the map to the vector of blocks is linear and injective. Call $T$ internal if $T\subseteq A$ for one such space, and external otherwise.
+
+Every internal $T$ satisfies $h(T)\le4R\theta$. Indeed choose a nonzero block of the line. On this part the polynomial $f$ is a fixed nonzero rational multiple of $f_B$, obtained by summing the fixed ratios of all blocks to $B$. The latter polynomials have exponents in an interval of width at most $4R\theta$. The claimed bound follows by invariance.
+
+Conversely every $T$ of height $h(T)\le4\theta$ is internal. For any two nonzero $f,g\in T$, write $f=cf'$, $g=cg'$ with $c=\gcd(T)$. The identity $fg'=gf'$ separates block by block since the factors $f',g'$ have degrees at most $4\theta$ and the expanded block intervals remain disjoint. Thus $f_B g'=g_B f'$ for each $B$, proving proportionality.
+
+These statements work for arbitrary gaps. The blocks are used only for grouping the tests. No probabilistic independence between the blocks is assumed.
+
+\subsection{Compensation across all ranks}\label{sub:groups6}
+For a fixed part $A$ from Section~\ref{sub:groups5} sum over all $T\le A$ of dimension at least two. The factor $F(T)$ is a positive linear combination of indicators of the form $\one_{\{T\le A'\}}$ with $A'$ a subspace of $A$. In fact choose $\xi\in H_{n+D}^*$ and a multiplier $\lambda_i\in K$ for every $i\le j$. Use the subspace
+\[
+ A'=\{f\in A:\xi f\in L,\ \lambda_i f\in U_i\text{ for all }i\le j\}.
+\]
+Each such choice has weight $q^{-D}$. For each $i$ only finitely many multipliers are needed, since on a nonzero $T$ any admissible one is a quotient with numerator in $U_i$ and nonzero denominator in $U$.
+
+If $m=\dim A'\ge2$, summing the remaining signed coefficients gives
+\[
+ \sum_{r=2}^m \genfrac{[}{]}{0pt}{}{m}{r}_q(-1)^r q^{\binom r2}=[m]_q-1\ge q .
+\]
+For $m<2$ the sum is zero. Thus each part has nonnegative total approximation. For any specified plane $T_*\le A$ the total is at least $q^{1-n}B_nF(T_*)$, by retaining just choices for which $T_*\le A'$.
+
+\paragraph{The quantity to estimate.}
+Keep the exact external plane terms, which are nonnegative because their Fourier sign is positive. Define
+\[
+ \mathcal M=\sum_{\mathrm{groups}}\left(
+ \sum_{T\ \mathrm{internal}}\widehat\Delta_T
+ +\sum_{\substack{T\ \mathrm{external}\\ \dim T=2}}\Delta_T\right)
+\]
+with all sums restricted to dimension at least two. For each fixed successful pivot let $Q_L$ denote the probability of completing the square. We will prove
+\[
+ \left|Q_L-B_{n-w}-\mathcal M\right|\le q^{-n+\Gamma-5R-6}.
+\]
+We then choose an order of the groups to give a useful lower bound on $\mathcal M$.
+
+\section{Counting polynomial relations across groups}\label{sec:counts}
+\subsection{Recording the polynomial relations}\label{sub:groups7}
+For a tuple $y$ of $m\le2R$ polynomials of degree below $n$, collect all rows $a$ with $a\cdot y=0$ whose entries belong to a common $U_i$, including the incoming group. Denote their $K$-span by $N_y$. Choose a basis from these rows and pad by zero rows to length $m$. The number of possible lists is at most
+\[
+ (1+nq^{2R^2})^{2R}\le q^H,\qquad
+ H=4R^3+2R\log_2(2n+2).
+\]
+The following count uses only these bounded sets of relations.
+
+\paragraph{Representation by free coordinates.}
+For a fixed list let $\ell=m-\dim_K N_y$. In the quotient $K^m/N_y$ write $c_a$ for the images of the coordinate vectors, using $\ell$ of them as a basis. A tuple with this list is determined by the $\ell$ corresponding entries of $y$, hence has at most $q^{\ell n}$ possibilities. Whenever the images of the first $r$ coordinates have $K$-rank $h$, choose the basis starting with $h$ of them. This gives at most $q^{hn}$ possibilities for the first $r$ entries.
+
+The evaluation map from the quotient to $K$ sending $c_a$ to $y_a$ is injective on each $\ff$-space $U_i\langle c_a:1\le a\le m\rangle_{\ff}$. Indeed, a kernel element in this space has a representative relation with all entries in $U_i$, so belongs to the recorded span. In particular, since $1\in U_i$, all $\ff$-linear independence and all the product dimensions in the proof can be read in the quotient.
+
+\paragraph{One relation.}
+For $v\in\mathcal V$ the row $f$ is recorded. Call $v$ regular if $\dim_K N_v=1$. Such a tuple is independent because no nonzero constant row can be proportional to $f$. All relations in $U_i^r$ are precisely the multiples of $f$ counted by $s_i$, giving $\rho_i=b_i r-s_i$. The other tuples number at most $q^{H+(r-2)n}$.
+
+\subsection{A distance found inside a relation}\label{sub:groups8}
+Consider a list for a nonregular independent tuple $v\in\mathcal V$. Write $e=\dim_K N_v\ge2$, $\ell=r-e\ge1$ and $C=\langle c_a\rangle_{\ff}\subset K^\ell$. Independence of the tuple gives $\dim_{\ff}C=r$. We need a distance $g<n$ that simultaneously improves the list count and controls the products $U_iC$.
+
+Choose a minimal $K$-dependent subset of the coordinate images, and take its unique relation up to scalar. Change the coordinates on this subset by an invertible matrix over $\ff$ so the nonzero relation coefficients have distinct degrees. This is possible by clearing denominators and ordinary elimination, acting by the inverse transpose on the coordinate images. The degree of a rational function is numerator degree minus denominator degree. The transformed subset still has just one $K$-relation up to scalar. Its support is a minimal dependence and has at least two entries since the images remain $\ff$-independent.
+
+Order the nonzero coefficients by decreasing degree. The gap $g$ between the first two satisfies
+\[
+ 1\le g<n .
+\]
+Indeed evaluate the transformed images at an independent tuple for this list. The resulting polynomials are all nonzero and have degree below $n$. If $g\ge n$ the first summand would have strictly largest degree and could not cancel.
+
+Choose a $K$-basis from the transformed images containing the support except for the second image, starting with the first. In this basis the omitted image has a first coefficient of degree $g$. Once the other $\ell-1$ basis values are fixed, changing the first value changes the omitted one by that coefficient times the difference. Both omitted values have degree below $n$. Hence a nonzero difference of first values has degree below $n-g$. There are at most $q^{n-g}$ possibilities for this value. The list count has therefore improved to
+\[
+ q^{\ell n-g}.
+\]
+All choices of basis here may be fixed once for each list, independently of the particular tuple.
+
+\subsection{Several relations cost extra tests}\label{sub:groups9}
+Filter $C$ by its first nonzero coordinate in the basis just chosen. The successive spaces of leading coordinates in $K$ have dimensions $r_1,\dots,r_\ell\ge1$ with sum $r$. The first space includes elements of degrees $0$ and $g$. In a finite $\ff$-space of rational functions the number of distinct leading degrees equals its dimension, by clearing denominators and eliminating.
+
+Choose two consecutive leading degrees of the first coordinate space inside $[0,g]$, with gap $g_0\le g$. Multiplying by $U_i$ gives at least $2b_i-K_{i,g_0}$ distinct degrees for these two. Each degree below this pair contributes one more using $\min A_i$, in decreasing order. Each degree above contributes one more using $\max A_i$, in increasing order. In each other coordinate the least degree supplies $b_i$ degrees and each further degree contributes at least one. Taking independent vectors in these successive coordinates yields
+\[
+ \rho_i\ge b_i\ell+(b_i-K_{i,g_0})+(e-1).
+\]
+
+\paragraph{A second count on the same list.}
+Let $g_f$ be the gap between the two highest degrees of the original $f_a$. It occurs in the incoming offsets and satisfies $g_f<n$ by evaluating $f\cdot v=0$. Choose a new basis from the original images beginning with the image of the highest term. Project $\sum_a f_a c_a=0$ to the first coordinate. Some other image must have first coefficient of degree at least $g_f$ to cancel the highest term. As in Section~\ref{sub:groups8}, fixing all basis values except the first gives a count at most $q^{\ell n-g_f}$ on this same list.
+
+Put $G=\max(g,g_f)$. We have
+\[
+ K_{g_0}-G\le\Gamma.
+\]
+If $K_{g_0}>0$, use $G\ge g_0$ and $g_0<n$. Otherwise use $\Gamma\ge K_{g_f}-g_f$. The product bound and the list count $q^{\ell n-G}$ can be used together because each bounds a quantity independent of the basis used to prove it.
+
+\subsection{The degree cost of multiplication}\label{sub:groups10}
+For each such list the exponent for all its independent tuples, before the Fourier constant, satisfies
+\[
+ \ell n-G-rd-\sum_{i\le j}\rho_i
+ \le -n+\Gamma+(\ell+1)w-(e-1)(d+j).
+\]
+This follows on substituting $\sum_{i\le j}b_i=n-w-d$ and $e=r-\ell$. Since $d+j\ge(n-w)/R$, the total absolute contribution of nonregular independent tuples for this $T$ is at most
+\[
+ q^{-n+\Gamma+H+2R^2-(n-w)/R}.
+\]
+
+\paragraph{Bounds for the regular terms.}
+Put $h=h(T)$ and let $\delta_1,\ldots,\delta_{r-1}$ be the successive gaps between the increasing leading degrees of the basis $f_a$. Write
+\[
+ m=\dim T H_n-n .
+\]
+We have both lower bounds
+\[
+ m\ge \min(n,h),\qquad m\ge\sum_{a=1}^{r-1}\min(n,\delta_a).
+\]
+For the first, start with a basis element of maximum degree. As each other element is added, let $u$ be the drop in degree of the running gcd. A multiple of the new element belonging to the old product space must have multiplier divisible by the old gcd divided by the new gcd. This adds at least $\min(n,u)$ dimensions. The drops sum to $h$. The second bound counts the union of the leading degree intervals of length $n$ from the individual basis elements.
+
+Restricting to $(L^\perp)^r$ loses at most $rw$ dimensions of image. It follows that
+\[
+ -D+E\le-m+rw,\qquad
+ |\mathcal V|\le q^{(r-1)n-m}.
+\]
+For every gap $g$ between two leading degrees of the $f_a$, the leading degrees of multipliers counted in $s_i$ must give two degrees in $A_i$ at distance $g$. Thus $s_i\le K_{ig}$ and $S\le K_g$.
+
+\subsection{Separating the large degree terms}\label{sub:groups11}
+For regular tuples the actual contribution, including its Fourier coefficient, is at most
+\[
+ q^{\binom r2-rd-r(n-w-d)+S}|\mathcal V|
+ \le q^{-n+S-m+2R^2}
+\]
+in absolute value. This is also a bound for the full approximation, since $B_n/B_{d-r}\le1$.
+
+\paragraph{External terms.}
+For an external $T$ of dimension $r\ge3$ with a nonzero contribution from independent tuples, the smallest successive gap $g$ is below $n$, by considering the two highest degrees in $f\cdot v=0$. Thus $S-g\le K_g-g\le\Gamma$. We also have $m\ge g+2\theta$. Indeed if $g\le2\theta$ use $h>4\theta$ and $m\ge\min(n,h)$. Otherwise use two gaps and $m\ge2g$. The actual regular contribution is therefore bounded by
+\[
+ q^{-n+\Gamma-2\theta+2R^2}.
+\]
+The exact external planes are already in the comparison sum.
+
+\paragraph{Internal terms.}
+For internal $T$ we have $h\le4R\theta<n$. Each gap $g$ in the chosen basis occurs in the incoming group and is at most $h$ since the common divisor can be factored out. Thus $S-h\le\Gamma$ and $m\ge h$. The nonregular tuples in the approximation, including dependent ones, cost at most
+\[
+ q^{-2n+\Gamma+4R\theta+H+2R^2}
+\]
+by their count and the prescribed costs. If $S-h<\Gamma-\theta$ both the actual regular contribution and its approximation are bounded in absolute value by $q^{-n+\Gamma-\theta+2R^2}$.
+
+We are left with internal $T$ satisfying $S-h\ge\Gamma-\theta$. For every positive $g\le h$ occurring in a free group,
+\[
+ K_g-S\le\Gamma+g-S\le\theta .
+\]
+
+\section{Conditional success and the lower bound}\label{sec:late}
+\subsection{Conditional success for regular tuples}\label{sub:groups12}
+Fix such an internal $T$. We compare the conditional success probability $\pi(v)$ for a regular tuple with
+\[
+ \prod_{i=1}^j\frac{B_{n_i-r}}{B_{n_i-r-b_i}}
+ =\frac{B_{n-w-r}}{B_{d-r}},
+ \qquad n_i=n-w-\sum_{h<i} b_h .
+\]
+The product differs from $B_n/B_{d-r}$ by at most $4q^{-n+2R}$, by the geometric tail sum. Here $n_i\ge b_i+d\ge b_i+r$.
+
+On previous success the current kernel $W_i$ contains $V$ and has dimension $n_i$. Under the conditioning each group's tape is uniform subject to killing $U_iV$. When $n_i\ge\theta$, any nonzero row combination $a\in U_i$ vanishes on $W_i$ with probability at most $q^{-n_i+R^2}$, by injectivity of multiplication by $a$ and $\dim U_i V\le R^2$. A union bound for each of the conditional and uniform failures bounds the step error by $2q^{R+R^2-\theta}$.
+
+For $n_i<\theta$ the conditional tests on $W_i/V$ are exactly uniform if the product map
+\[
+ U_i\otimes (W_i/V)\longrightarrow U_iW_i/U_iV
+\]
+is injective. Otherwise some $1\le a\le R$ vectors $y_1,\ldots,y_a\in W_i$ independent modulo $V$ satisfy
+\[
+ \sum_{\alpha=1}^a g_\alpha y_\alpha\in U_i V
+\]
+for independent $g_\alpha\in U_i$, by factoring a nonzero kernel tensor according to rank. The step error is at most the conditional probability of previous success with this event. Telescoping success probabilities against the uniform products incurs no amplification since each remaining uniform product is at most one.
+
+\subsection{The cost of an additional relation}\label{sub:groups13}
+Fix a late step $i$, a length $a$, and the combined tuple $(v,y)$ above. Use its recorded quotient. Write $C$ for the $\ff$-span of the first $r$ coordinate images $c_\alpha$ and $Y$ for that of the last $a$ images. The $K$-rank of $C$ is at most $r-1$ since $f$ was recorded. If it is smaller, the possible first tuples $v$ number at most $q^{H+(r-2)n}$. Charging the event probability as one for these tuples costs at most $q^{-2n+\Gamma+4R\theta+H+2R^2}$ in the Fourier sum.
+
+Suppose then that the $K$-rank is $r-1$. Let $l$ be the additional $K$-rank of $Y$ modulo the $K$-span of $C$. The relation involving the $g_\alpha$ implies $0\le l\le a-1$. For a fixed list there are at most $|\mathcal V|q^{ln}\le q^{(r-1+l)n-h(T)}$ pairs $(v,y)$, since fixing $v$ fixes the first $r-1$ basis values. Define, for $h<i$,
+\[
+ \eta_h=\dim U_h(C+Y)-\dim U_h C .
+\]
+The conditional probability that the earlier groups annihilate $y$ is exactly $q^{-\sum_{h<i}\eta_h}$ by the injectivity on recorded products. Ignoring the pivot restrictions on $y$ gives an upper bound.
+
+Choose $l$ of the last images as basis vectors for a complement of the $K$-span of $C$. Their products supply $b_hl$ dimensions, so $\eta_h\ge b_hl$. If any other image has a projection coefficient outside $\ff$ in this basis, then $\eta_h\ge b_hl+1$ for every $h<i$. Indeed, a multiplier preserving a nonzero finite dimensional polynomial space is algebraic over $\ff$ by iterating on any nonzero element. A rational function algebraic over $\ff$ lies in $\ff$.
+
+Otherwise subtract an $\ff$-combination of the chosen images from a remaining one to obtain $x\in(C+Y)\cap\operatorname{span}_K C$ outside $C$, by independence modulo $V$. For every $h$ with $\eta_h=b_hl$ we must have $U_h x\subseteq U_h C$.
+
+\subsection{A pair detecting the extra vector}\label{sub:groups14}
+Identify $\operatorname{span}_K C$ with $K^r/Kf$, with $c_\alpha$ the coordinate images. Write $x$ using a representative $(x_\alpha)$. There must be a pair $\alpha,\beta$ such that
+\[
+ X=x_\alpha f_\beta-x_\beta f_\alpha
+ \ \notin\ \langle f_\alpha,f_\beta\rangle_{\ff}.
+\]
+Otherwise write every such determinant as $a_{\alpha\beta} f_\beta-a_{\beta\alpha}f_\alpha$ with constants in $\ff$. For any triple, multiply the three cyclic determinants by the remaining $f$ and add. The result is zero. The three pairwise products have distinct leading degrees, so their coefficients vanish. Hence $a_{\alpha\beta}$ is independent of $\beta$ for each fixed $\alpha$. This also holds when $r=2$. Subtracting those constants from the coordinates leaves a multiple of $f$, contradicting $x\notin C$.
+
+Order the pair by increasing degree, say $m,m+g$. Subtract a constant combination of $f_\alpha,f_\beta$ from $X$ to eliminate these two leading degrees. The result is nonzero of degree $m+g'$ with $g'\ne 0,g$.
+
+\paragraph{Groups attaining the pair count.}
+Suppose $h<i$ satisfies $\eta_h=b_hl$ and $s_h=K_{hg}$. The determinant map just used takes $C$ onto $\langle f_\alpha,f_\beta\rangle_{\ff}$. Hence all $U_h$ multiples of the reduced determinant belong to $U_h\langle f_\alpha,f_\beta\rangle_{\ff}$. This last space has dimension exactly $2b_h-K_{hg}$. The lower bound counts the union of the two translates of $A_h$ by $m,m+g$. The upper bound uses the $s_h$ independent relations obtained from multipliers of $T$ by taking the two coordinates with opposite signs and swapping them. Thus those translates exhaust all leading degrees. In particular,
+\[
+ A_h+g'\ \subseteq\ A_h\cup(A_h+g).
+\]
+The endpoints force $0<g'<g$ whenever such a group exists.
+
+\subsection{Why extra tests accumulate}\label{sub:groups15}
+For a finite nonempty set $A$ satisfying $A+g'\subseteq A\cup(A+g)$ with $0<g'<g$, one has
+\[
+ |A\cap(A+g')|>|A\cap(A+g)|.
+\]
+Indeed $(A+g')\setminus A\subseteq (A+g)\setminus A$, and the right side contains $\max A+g$, which the left side misses. Comparing the two cardinalities proves the claim.
+
+Let $M$ count groups $h<i$ with $\eta_h>b_hl$. At most $\theta$ of the first $j$ groups have $s_h<K_{hg}$ because $K_g-S\le\theta$. At most $n_i<\theta$ groups among those $j$ are at or after $i$. Therefore at least $j-2\theta-M$ groups meet both conditions in Section~\ref{sub:groups14}.
+
+If there is such a group, $0<g'<g\le h(T)$ is fixed for all of them. The strict inequality gives $K_{g'}>0$, so $K_{g'}-S\le\theta$. They satisfy $K_{h,g'}-s_h\ge1$ by strictness, while all others have difference at least $-R$. Consequently
+\[
+ \theta\ge\sum_{h\le j}(K_{h,g'}-s_h)
+ \ge j-(R+1)(2\theta+M).
+\]
+If no such group exists then $M\ge j-2\theta$ directly. The case of a nonconstant projection coefficient gives $M=i-1\ge j-\theta$. In every case
+\[
+ M\ge \frac{j-\theta}{R+1}-2\theta\ge\frac{n}{8R^2},
+\]
+using $j\ge(n-w-\theta)/R\ge n/(2R)$, $\theta=n/(16R^3)$ and $R\ge2$. In particular, every list under consideration incurs a probability cost at most
+\[
+ q^{-\sum_{h<i}\eta_h}\le q^{-l(n-w-n_i)-n/(8R^2)} .
+\]
+
+\subsection{Summing the errors}\label{sub:groups16}
+For a regular tuple the absolute Fourier weight, including its annihilation probability, is at most $q^{\binom r2-r(n-w)+S}$. For one late $i$ and one $a$, multiply this by the combined list count and the survival cost. For lists with the first $r$ images of $K$-rank $r-1$, the resulting error is at most
+\[
+ \begin{aligned}
+ &q^{\binom r2-r(n-w)+S+H}
+ \max_{0\le l<a} q^{(r-1+l)n-h(T)-l(n-w-n_i)-n/(8R^2)}
+ \\[-2pt]
+ &\qquad\le q^{-n+\Gamma+H+3R^2+R\theta-n/(8R^2)} .
+ \end{aligned}
+\]
+The union bound counts every possible witness, including multiple witnesses for one failure. Lists of smaller initial rank cost at most $q^{-2n+\Gamma+4R\theta+H+2R^2}$ as shown earlier.
+
+\paragraph{Accounting.}
+Write $Z=q^{-n+\Gamma-\theta+H+4R^2}$. Nonregular errors are individually at most $Z$ since $(4R+1)\theta<n$. External regular terms of rank at least three and the two internal regular sums when $S-h(T)<\Gamma-\theta$ are also individually bounded by $Z$. For the remaining terms the error in replacing the uniform product by $B_n/B_{d-r}$ is at most $Z$, as is each early step error, after multiplying the bounds for regular tuples by $4q^{-n+2R}$ or $2q^{R+R^2-\theta}$ respectively. Each of the two late errors per $(i,a)$ is at most $Z$ since $(R+1)\theta\le n/(8R^2)$.
+
+Thus each subspace contributes at most $10nRZ$ to the error. There are at most $n$ incoming groups and at most $q^{R^2}$ subspaces per group, by representing a spanning list padded to length $R$. With $C_0=10R^3+10R\log_2(4n)$ this proves
+\[
+ |Q_L-B_{n-w}-\mathcal M|
+ \le q^{-n+\Gamma-\theta+C_0}.
+\]
+
+\subsection{A plane providing surplus}\label{sub:groups17}
+For $n\ge 2^{10}R^6$, $C_0+5R+6\le\theta$. At the threshold, $\theta=64R^3$ and $\log_2(4n)=12+6\log_2 R\le6+6R$. Substitution proves the inequality for $R\ge2$, and $\log_2(4n)/n$ decreases thereafter. This gives the promised error $q^{-n+\Gamma-5R-6}$.
+
+Assume $w=0$ or $\Gamma>0$. Choose an occurring distance $1\le g<n$ with $\Gamma=K_g-g$. Pick a group containing a pair at this distance. Place it so $3R$ to $4R$ rows follow it, by selecting other groups until their total first reaches $3R$. Thus $3R+2\le d\le5R$. Use $T_*=\langle z^a,z^{a+g}\rangle$ for the pair in the selected group. Then $s_i=K_{ig}$ and $S\ge K_g-d$, as at most $d$ pairs are outside the earlier groups.
+
+If the plane is internal, $-D+E\ge-g$ since the multiplication image lies in $z^a H_{n+g}$. Compensation within its part gives $\mathcal M\ge B_n q^{1-n+\Gamma-d}$.
+
+If it is external, all nonzero solutions are independent and have the form $(-z^g u,u)$ with $u\in H_{n-g}$, subject to the pivot. There are at least $\frac12 q^{n-g-2w}$ such solutions. Indeed $n-g-2w\ge1$ since when $w>0$ we have $g<K_g\le(n-w)(1-1/R)$ by counting at most $b_i-1$ pairs per group. Every such tuple has $\rho_i=2b_i-K_{ig}$ by cancellation of the common factor. The conditional failure union bound gives
+\[
+ 1-\pi(v)\le\sum_{i\le j}q^{3R-n_i}\le q^{3R-d}\le\tfrac14
+\]
+since now $\dim U_i V\le2R$. Using $\pi(v)\ge1/2$ in the exact term gives
+\[
+ \mathcal M\ge\Delta_{T_*}
+ \ge q^{1-2d}\tfrac14\,\tfrac12 q^{n-g-2w}
+ q^{-2(n-w-d)+S}\tfrac12
+ \ge \tfrac18 q^{-n+\Gamma-5R}.
+\]
+
+\subsection{The uniform lower bound}\label{sub:groups18}
+If $w=0$ or $\Gamma>0$, the preceding comparison gives
+\[
+ Q_L-B_{n-w}\ge \left(\tfrac18-q^{-6}\right)q^{-n+\Gamma-5R}
+ \ge \tfrac1{16}q^{-n+\Gamma-5R}.
+\]
+Averaging over pivot success, using $P_0\ge1/2$ and $P_0 B_{n-w}\ge B_n$, proves the claimed lower bound.
+
+If $w>0$ and $\Gamma=0$, use $\mathcal M\ge0$ to obtain $Q_L\ge B_{n-w}-q^{-n-5R-6}$. Now $P_0B_{n-w}\ge B_n+\tfrac18 q^{-n}$ by the pivot estimate, which completes the proof of Theorem~\ref{th:groups}.\hfill\(\square\)
+
+\begin{corollary}[Deficient histories]
+If a free group has an overlap, the hypotheses above give
+\[
+ J\ge B_n-P+q^{-1}+\tfrac1{32}q^{-n+\Gamma-5R}.
+\]
+For singleton free groups with a pivot the additional term can be taken as $\tfrac18q^{-n}$. For a wholly independent free array equality holds without an extra term.
+\end{corollary}
+\begin{proof}
+Apply~\eqref{eq:weighted} to the preceding bounds.
+\end{proof}
+
+The proof uses independent group tapes before and after conditioning on the annihilation tests. It provides no control for a connected set of starts with all successive distances less than $n$, or for groups exceeding the numerical size threshold. The number of runs alone does not determine applicability.

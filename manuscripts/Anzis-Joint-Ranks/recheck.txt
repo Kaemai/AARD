@@ -1,0 +1,15 @@
+All ten binary joint tables verified against the three first moments.
+q=2, r=1, raw tapes=8, Q=1/2, moments verified
+q=2, r=1, complementary pairs=4, Q=1/2
+q=2, r=2, raw tapes=128, Q=7/16, moments verified
+q=2, r=2, complementary pairs=64, Q=3/8
+q=2, r=3, raw tapes=2048, Q=25/64, moments verified
+q=2, r=3, complementary pairs=1024, Q=3/8
+q=2, r=4, raw tapes=32768, Q=45/128, moments verified
+q=2, r=4, complementary pairs=16384, Q=45/128
+q=3, r=1, raw tapes=27, Q=2/3, moments verified
+q=3, r=1, complementary pairs=9, Q=2/3
+q=3, r=2, raw tapes=2187, Q=148/243, moments verified
+q=3, r=2, complementary pairs=729, Q=16/27
+q=3, r=3, raw tapes=177147, Q=1270/2187, moments verified
+q=3, r=3, complementary pairs=59049, Q=142/243

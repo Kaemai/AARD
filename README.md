@@ -5,13 +5,18 @@ Arithmetic Abstraction and Relational Discovery
 
 [**Main findings and verification guide**](manuscripts/Review-Guide.pdf) · [Open questions](manuscripts/Open-Questions.pdf) · [Sources and checks](manuscripts/)
 
+Three papers dated 31 December 2026 study the Anzis inequality for overlapping windows. The [joint rank paper](manuscripts/Anzis-Joint-Ranks/Anzis-Joint-Ranks.pdf) proves a strict bound for starts $0,1,4,5,8,9,\ldots$ under the prescriptions in Theorem 1. The [binary tables](manuscripts/Anzis-Joint-Ranks/Anzis-Binary-Joint-Ranks.csv) give the complete joint distributions for one through ten pairs. **The general Anzis inequality remains open in this collection.**
+
 The [29 December 2026 manuscript](manuscripts/Cancellation-Order/Cancellation-Order.pdf) bounds how far one must expand two matrix products to detect a discrepancy. When the maximum determinant overlap is one, degree four suffices for products of any length.
 
-The 28 December 2026 collection presents proofs for two staircase conjectures, a formula for counting restrictions of partial linear maps, and an exponential width lower bound that survives invertible affine changes of variables. The general Anzis inequality, deterministic polynomial-time commutative rank for arbitrary pencils, and unrestricted polynomial identity testing remain open in these papers.
+The 28 December 2026 collection presents proofs for two staircase conjectures, a formula for counting restrictions of partial linear maps, and an exponential width lower bound that survives invertible affine changes of variables. Deterministic polynomial-time commutative rank for arbitrary pencils and unrestricted polynomial identity testing remain open in these papers.
 
 | Manuscript | Result and scope | Materials |
 | --- | --- | --- |
 | [Anzis and Hankel blocks](manuscripts/Anzis-Staircases/Anzis-Staircases.pdf) | Exact probabilities for arithmetic progressions and their conjugates, including the two staircase conjectures of Blasiak, Dwivedi and Grinberg. | [Proof files](manuscripts/Anzis-Staircases/) |
+| [Weighted dependent extensions](manuscripts/Anzis-Weighted-Extensions/Anzis-Weighted-Extensions.pdf) | Two bounds for dependent last rows prove the comparison for specified singleton tails, independent completions and common lattices. | [Proof and checks](manuscripts/Anzis-Weighted-Extensions/) |
+| [Polynomial relations for overlapping windows](manuscripts/Anzis-Polynomial-Relations/Anzis-Polynomial-Relations.pdf) | Four sufficient conditions cover sparse starts, short progressions, small overlaps and bounded independent groups. | [Proof and checks](manuscripts/Anzis-Polynomial-Relations/) |
+| [Joint ranks of repeated pairs](manuscripts/Anzis-Joint-Ranks/Anzis-Joint-Ranks.pdf) | A joint rank calculation proves a strict bound for repeated pairs with two free digits in the first row, and one free digit at even width. | [Proof and checks](manuscripts/Anzis-Joint-Ranks/) |
 | [Counting restrictions, Ram 2.7](manuscripts/Ram-Restrictions/Ram-Restrictions.pdf) | A quotient of integer determinants counts restrictions to a specified similarity type over every finite field. | [Proof files](manuscripts/Ram-Restrictions/) |
 | [The restriction order, Ram 2.8](manuscripts/Ram-Order/Ram-Order.pdf) | Comparability, least chains, shellings of intervals, and flag counts in the stated ranges. | [Proof files](manuscripts/Ram-Order/) |
 | [Width under affine changes](manuscripts/Affine-ROABP/Affine-ROABP.pdf) | Every nonzero multiple of the explicit polynomial requires exponential width in every variable order for read-once oblivious algebraic branching programs. | [Proof files](manuscripts/Affine-ROABP/) |
@@ -21,7 +26,7 @@ The 28 December 2026 collection presents proofs for two staircase conjectures, a
 
 The [project overview](manuscripts/AARD/AARD-Manuscript.pdf) connects the finite-field results. The [Edmonds companion paper](manuscripts/Edmonds-Profile/Edmonds-Comparison.pdf) compares response tests and calibration examples.
 
-These manuscripts are available for independent review. Page 2 of the [28 December guide](manuscripts/Review-Guide.pdf) describes the six Lean projects. The cancellation paper includes a written proof and reproducible checks. To check the files from the repository root, run the following commands.
+These manuscripts are available for independent review. Page 2 of the [28 December guide](manuscripts/Review-Guide.pdf) describes the six Lean projects. The cancellation paper and the three new Anzis papers include written proofs and reproducible checks. To check the files from the repository root, run the following commands.
 
 ```sh
 cd manuscripts
@@ -31,7 +36,7 @@ bash check-finite.sh
 
 The [reproduction instructions](manuscripts/#reproduce-the-evidence) cover the Lean 4.19.0 builds, finite checks, and PDF sources. [Citation metadata](manuscripts/CITATION.cff) is available for this collection.
 
-Kareem Ibrahem made extensive use of OpenAI tools and Claude throughout AARD, including the Anzis proof. He takes responsibility for the manuscripts.
+Kareem Ibrahem made extensive use of OpenAI tools and Claude throughout AARD, including the work on the Anzis conjectures. He takes responsibility for the manuscripts.
 
 ## Earlier findings
 
