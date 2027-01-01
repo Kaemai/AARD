@@ -1,6 +1,6 @@
 # Preservation, loss and recovery under parameterized transformations
 
-11 December 2026 · Kareem Ibrahem
+11 December 2026 · Kareem Ibrahem · [https://orcid.org/0009-0000-9561-9321](https://orcid.org/0009-0000-9561-9321)
 
 > **Repository copy.** This is the *Report* tab of the project's working document, revision 1172, exported on 19 December 2026. In the text a "tab" is one of the six files of this folder: [Report](report.md), [Proofs](proofs.md), [Theorem index](theorem-index.md), [General theorems](general-theorems.md), [Referee review](referee-review.md), [Recent work and avenues](recent-work.md). The Lean project that the text calls `aard_lean_project.zip` is the folder [`lean/`](../lean/); the test scripts E1 to E75 and their log belong to the folder `tests/`, and the top-level [README](../README.md) says what is in the repository. Display formulas are LaTeX, which GitHub renders; [pdf/report.pdf](pdf/report.pdf) is a paginated copy, in which they appear as LaTeX source.
 

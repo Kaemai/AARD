@@ -1,6 +1,8 @@
 # Arithmetic Abstraction and Relational Discovery
 
-**Kareem Ibrahem** · Research manuscripts for independent review · 28, 29 and 31 December 2026
+**Kareem Ibrahem** · ORCID <https://orcid.org/0009-0000-9561-9321>
+
+Research manuscripts for independent review · 28, 29 and 31 December 2026
 
 [28 December review guide](Review-Guide.pdf) · [28 December open questions](Open-Questions.pdf) · [AARD overview](AARD/AARD-Manuscript.pdf) · [Edmonds applications](Edmonds-Profile/Edmonds-Comparison.pdf)
 

@@ -4,6 +4,8 @@ title: "Arithmetic Abstraction and Relational Discovery (AARD)"
 authors:
   - family-names: "Ibrahem"
     given-names: "Kareem"
+    orcid: "https://orcid.org/0009-0000-9561-9321"
+url: "https://github.com/Kaemai/AARD"
 version: "2026.12.31"
 keywords:
   - finite fields

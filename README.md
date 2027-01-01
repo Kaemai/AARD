@@ -3,6 +3,8 @@ Arithmetic Abstraction and Relational Discovery
 
 ## Research manuscripts by Kareem Ibrahem
 
+ORCID <https://orcid.org/0009-0000-9561-9321>
+
 [**Main findings and verification guide**](manuscripts/Review-Guide.pdf) · [Open questions](manuscripts/Open-Questions.pdf) · [Sources and checks](manuscripts/)
 
 Three papers dated 31 December 2026 study the Anzis inequality for overlapping windows. The [joint rank paper](manuscripts/Anzis-Joint-Ranks/Anzis-Joint-Ranks.pdf) proves a strict bound for starts $0,1,4,5,8,9,\ldots$ under the prescriptions in Theorem 1. The [binary tables](manuscripts/Anzis-Joint-Ranks/Anzis-Binary-Joint-Ranks.csv) give the complete joint distributions for one through ten pairs. **The general Anzis inequality remains open in this collection.**
